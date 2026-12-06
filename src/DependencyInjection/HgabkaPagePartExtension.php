@@ -3,6 +3,7 @@
 namespace Hgabka\PagePartBundle\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
+use Hgabka\PagePartBundle\Api\PagePartNormalizerInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader;
@@ -22,6 +23,8 @@ class HgabkaPagePartExtension extends Extension
         $configs = $this->processConfiguration(new Configuration(), $configs);
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');
+
+        $container->registerForAutoconfiguration(PagePartNormalizerInterface::class)->addTag('hgabka_pagepart.normalizer');
 
         $container->setParameter('hgabka_page_part.extended', $configs['extended_pagepart_chooser']);
         $container->setParameter('hgabka_page_part.page_parts_presets', $configs['pageparts']);
