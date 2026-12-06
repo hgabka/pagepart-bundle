@@ -173,12 +173,13 @@ MIT, lásd: [LICENSE](LICENSE).
 
 ## Headless API
 
-`Hgabka\PagePartBundle\Api\PagePartSerializer` turns the pageparts of a page into JSON-ready arrays
-(`serializeAll($page, $locale)` → `['main' => [['type' => 'text', 'id' => 1, ...], ...], ...]`, keyed by pagepart context,
-template regions included).
+A `Hgabka\PagePartBundle\Api\PagePartSerializer` egy oldal oldalrészeit JSON-ba szerializálható tömbökké alakítja
+(`serializeAll($page, $locale)` → `['main' => [['type' => 'text', 'id' => 1, ...], ...], ...]`), a pagepart-contextek szerint
+csoportosítva; az oldalsablon régiói is benne vannak.
 
-* `type` defaults to the snake-cased class name without the `PagePart` suffix (`ProjectListPagePart` → `project_list`).
-* Pageparts without a dedicated normalizer are exposed by `FallbackPagePartNormalizer`: every scalar `getXxx()`/`isXxx()`/`hasXxx()` value.
-* A dedicated normalizer implements `PagePartNormalizerInterface` (autoconfigured, tag `hgabka_pagepart.normalizer`); the first one that
-  `supports()` the pagepart wins. It receives the page, so listing pageparts can read their data from it.
-* `PagePartNormalizeEvent` (`hgabka_pagepart.normalize`) can adjust any result.
+* A `type` alapértelmezetten az osztálynév snake_case alakja a `PagePart` végződés nélkül (`ProjectListPagePart` → `project_list`).
+* Az a pagepart, amelynek nincs saját normalizere, a `FallbackPagePartNormalizer`-en keresztül jelenik meg: minden skalár
+  `getXxx()` / `isXxx()` / `hasXxx()` érték.
+* Saját normalizer a `PagePartNormalizerInterface`-t valósítja meg (autoconfigure, `hgabka_pagepart.normalizer` tag); az első, amelyik
+  `supports()`-olja a pagepartot, nyer. A normalizer megkapja az oldalt is, így a listázó pagepartok az oldalból olvashatják az adataikat.
+* A `PagePartNormalizeEvent` (`hgabka_pagepart.normalize`) bármelyik eredményt módosíthatja.
