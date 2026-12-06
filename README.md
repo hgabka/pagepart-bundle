@@ -170,3 +170,15 @@ A PHPUnit verziója a PHP verziótól függ (a 12–13-as ág PHP 8.4-et kér). 
 ## Licenc
 
 MIT, lásd: [LICENSE](LICENSE).
+
+## Headless API
+
+`Hgabka\PagePartBundle\Api\PagePartSerializer` turns the pageparts of a page into JSON-ready arrays
+(`serializeAll($page, $locale)` → `['main' => [['type' => 'text', 'id' => 1, ...], ...], ...]`, keyed by pagepart context,
+template regions included).
+
+* `type` defaults to the snake-cased class name without the `PagePart` suffix (`ProjectListPagePart` → `project_list`).
+* Pageparts without a dedicated normalizer are exposed by `FallbackPagePartNormalizer`: every scalar `getXxx()`/`isXxx()`/`hasXxx()` value.
+* A dedicated normalizer implements `PagePartNormalizerInterface` (autoconfigured, tag `hgabka_pagepart.normalizer`); the first one that
+  `supports()` the pagepart wins. It receives the page, so listing pageparts can read their data from it.
+* `PagePartNormalizeEvent` (`hgabka_pagepart.normalize`) can adjust any result.

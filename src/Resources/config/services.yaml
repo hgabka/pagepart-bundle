@@ -105,3 +105,14 @@ services:
         autoconfigure: true
         arguments:
             $extended: '%hgabka_page_part.extended%'
+
+    Hgabka\PagePartBundle\Api\FallbackPagePartNormalizer: ~
+
+    Hgabka\PagePartBundle\Api\PagePartSerializer:
+        public: true
+        autowire: true
+        arguments:
+            $em: '@doctrine.orm.entity_manager'
+            $eventDispatcher: '@event_dispatcher'
+            $configurationReader: '@hgabka_page_part.page_part_configuration_reader'
+            $pageTemplateService: '@hgabka_page_part.page_template.page_template_configuration_service'
