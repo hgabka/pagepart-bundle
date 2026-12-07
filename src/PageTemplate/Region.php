@@ -49,9 +49,9 @@ class Region
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName(): string
+    public function getName(): ?string
     {
         return $this->name;
     }
@@ -89,9 +89,9 @@ class Region
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTemplate(): string
+    public function getTemplate(): ?string
     {
         return $this->template;
     }
@@ -109,9 +109,9 @@ class Region
     }
 
     /**
-     * @return Region[]
+     * @return Region[]|null
      */
-    public function getChildren(): array
+    public function getChildren(): ?array
     {
         return $this->children;
     }
@@ -129,9 +129,9 @@ class Region
     }
 
     /**
-     * @return Row[]
+     * @return Row[]|null
      */
-    public function getRows(): array
+    public function getRows(): ?array
     {
         return $this->rows;
     }

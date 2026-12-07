@@ -21,9 +21,9 @@ class Row
     }
 
     /**
-     * @return Region[]
+     * @return Region[]|null
      */
-    public function getRegions(): array
+    public function getRegions(): ?array
     {
         return $this->regions;
     }
