@@ -20,8 +20,6 @@ class PagePartAdminFactory
 
     /**
      * Constructor.
-     *
-     * @param ContainerInterface $container
      */
     public function __construct(EventDispatcherInterface $eventDispatcher)
     {
@@ -33,8 +31,6 @@ class PagePartAdminFactory
      * @param EntityManagerInterface             $em           The entity manager
      * @param HasPagePartsInterface              $page         The page
      * @param null|string                        $context      The context
-     *
-     * @return PagePartAdmin
      */
     public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, ?string $context = null): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin
     {

@@ -24,8 +24,6 @@ class PagePartRefRepository extends EntityRepository
      * @param int                   $sequencenumber     The sequence numer
      * @param string                $context            The context
      * @param bool                  $pushOtherPageParts Push other pageparts (sequence + 1)
-     *
-     * @return PagePartRef
      */
     public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): \Hgabka\PagePartBundle\Entity\PagePartRef
     {
@@ -139,8 +137,6 @@ class PagePartRefRepository extends EntityRepository
      * @param HasPagePartsInterface $page              The page
      * @param string                $pagepartClassname The classname of the pagepart
      * @param string                $context           The context
-     *
-     * @return mixed
      */
     public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, ?string $context = 'main'): mixed
     {
@@ -165,8 +161,6 @@ class PagePartRefRepository extends EntityRepository
      *
      * @param HasPagePartsInterface $page    The page
      * @param string                $context The context
-     *
-     * @return bool
      */
     public function hasPageParts(HasPagePartsInterface $page, string $context = 'main'): bool
     {

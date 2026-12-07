@@ -13,8 +13,6 @@ interface PagePartConfigurationParserInterface
      * @param PagePartAdminConfiguratorInterface[] $existing
      *
      * @throws \Exception
-     *
-     * @return PagePartAdminConfiguratorInterface
      */
     public function parse($name, array $existing = []): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 }

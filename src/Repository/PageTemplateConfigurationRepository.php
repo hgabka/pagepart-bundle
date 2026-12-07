@@ -15,8 +15,6 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 class PageTemplateConfigurationRepository extends EntityRepository
 {
     /**
-     * @param HasPageTemplateInterface $page
-     *
      * @return PageTemplateConfiguration
      */
     public function findFor(HasPageTemplateInterface $page): ?object

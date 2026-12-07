@@ -14,10 +14,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class LinkPagePartAdminType extends AbstractPagePartAdminType
 {
-    /**
-     * @param \Symfony\Component\Form\FormBuilderInterface $builder
-     * @param array                                        $options
-     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -35,17 +31,11 @@ class LinkPagePartAdminType extends AbstractPagePartAdminType
             ]);
     }
 
-    /**
-     * @return string
-     */
     public function getBlockPrefix(): string
     {
         return 'hgabka_pagepartbundle_linkpageparttype';
     }
 
-    /**
-     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

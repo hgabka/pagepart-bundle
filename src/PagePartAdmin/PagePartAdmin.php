@@ -66,7 +66,6 @@ class PagePartAdmin
      * @param EntityManagerInterface             $em           The entity manager
      * @param HasPagePartsInterface              $page         The page
      * @param null|string                        $context      The context
-     * @param null|ContainerInterface            $container    The container
      *
      * @throws \InvalidArgumentException
      */
@@ -94,17 +93,11 @@ class PagePartAdmin
         $this->initializePageParts();
     }
 
-    /**
-     * @return HasPagePartsInterface
-     */
     public function getPage(): HasPagePartsInterface
     {
         return $this->page;
     }
 
-    /**
-     * @param Request $request
-     */
     public function preBindRequest(Request $request): void
     {
         // Fetch all sub-entities that should be removed
@@ -188,16 +181,10 @@ class PagePartAdmin
         }
     }
 
-    /**
-     * @param Request $request
-     */
     public function bindRequest(Request $request)
     {
     }
 
-    /**
-     * @param FormBuilderInterface $formbuilder
-     */
     public function adaptForm(FormBuilderInterface $formbuilder): void
     {
         $data = $formbuilder->getData();
@@ -215,9 +202,6 @@ class PagePartAdmin
         $formbuilder->setData($data);
     }
 
-    /**
-     * @param Request $request
-     */
     public function persist(Request $request): void
     {
         /** @var PagePartRefRepository $ppRefRepo */
@@ -255,9 +239,6 @@ class PagePartAdmin
         }
     }
 
-    /**
-     * @return null|string
-     */
     public function getContext(): ?string
     {
         return $this->context;
@@ -266,8 +247,6 @@ class PagePartAdmin
     /**
      * This getter returns an array holding info on page part types that can be added to the page.
      * The types are filtererd here, based on the amount of page parts of a certain type that can be added to the page.
-     *
-     * @return array
      */
     public function getPossiblePagePartTypes(): array
     {
@@ -299,35 +278,21 @@ class PagePartAdmin
         return $result;
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->configurator->getName();
     }
 
-    /**
-     * @return array|null
-     */
     public function getConfig(): ?array
     {
         return $this->configurator->getConfig();
     }
 
-    /**
-     * @return array
-     */
     public function getPagePartMap(): array
     {
         return $this->pageParts;
     }
 
-    /**
-     * @param PagePartInterface $pagepart
-     *
-     * @return string
-     */
     public function getType(PagePartInterface $pagepart): string
     {
         $possiblePagePartTypes = $this->configurator->getPossiblePagePartTypes();
@@ -341,9 +306,6 @@ class PagePartAdmin
     }
 
     /**
-     * @param int $id
-     * @param int $sequenceNumber
-     *
      * @return PagePartInterface|null
      */
     public function getPagePart(int $id, int $sequenceNumber): ?object
@@ -356,8 +318,6 @@ class PagePartAdmin
 
     /**
      * @param object $pagepart
-     *
-     * @return string
      */
     public function getClassName($pagepart): string
     {

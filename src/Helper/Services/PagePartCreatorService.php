@@ -47,8 +47,6 @@ class PagePartCreatorService
 
     /**
      * Sets the EntityManager dependency.
-     *
-     * @param EntityManagerInterface $em
      */
     public function setEntityManager(EntityManagerInterface $em): void
     {
@@ -60,9 +58,6 @@ class PagePartCreatorService
         $this->nodeRepo = $em->getRepository(Node::class);
     }
 
-    /**
-     * @return EntityManagerInterface|null
-     */
     public function getEntityManager(): ?EntityManagerInterface
     {
         return $this->em;
@@ -168,8 +163,6 @@ class PagePartCreatorService
 
     /**
      * @param mixed(Node|string) $nodeOrInternalName
-     * @param string $language
-     * @param string $templateName
      */
     public function setPageTemplate($nodeOrInternalName, string $language, string $templateName): void
     {

@@ -21,17 +21,11 @@ class PagePartTwigExtension extends AbstractExtension
      */
     protected $em;
 
-    /**
-     * @param EntityManager $em
-     */
     public function __construct(EntityManager $em)
     {
         $this->em = $em;
     }
 
-    /**
-     * @return array
-     */
     public function getFunctions(): array
     {
         return [
@@ -46,8 +40,6 @@ class PagePartTwigExtension extends AbstractExtension
      * @param HasPagePartsInterface $page        The page
      * @param string                $contextName The pagepart context
      * @param array                 $parameters  Some extra parameters
-     *
-     * @return string
      */
     public function renderPageParts(Environment $env, array $twigContext, HasPagePartsInterface $page, $contextName = 'main', array $parameters = []): string
     {

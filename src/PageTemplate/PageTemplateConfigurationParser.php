@@ -18,10 +18,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     /** @var HgabkaUtils */
     private $utils;
 
-    /**
-     * @param KernelInterface $kernel
-     * @param array           $presets
-     */
     public function __construct(KernelInterface $kernel, HgabkaUtils $utils, array $presets = [])
     {
         $this->kernel = $kernel;
@@ -63,10 +59,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
 
     /**
      * This builds a Region out of the rawRegion from the Yaml.
-     *
-     * @param array $rawRegion
-     *
-     * @return Region
      */
     private function buildRegion(array $rawRegion): \Hgabka\PagePartBundle\PageTemplate\Region
     {
@@ -93,10 +85,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
 
     /**
      * This builds a Row out of the rawRow from the Yaml.
-     *
-     * @param array $rawRow
-     *
-     * @return Row
      */
     private function buildRow(array $rawRow): \Hgabka\PagePartBundle\PageTemplate\Row
     {
@@ -110,8 +98,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     }
 
     /**
-     * @param $name
-     *
      * @throws \Exception
      *
      * @return array

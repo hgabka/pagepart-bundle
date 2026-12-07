@@ -15,9 +15,6 @@ use Hgabka\PagePartBundle\Entity\ToTopPagePart;
  */
 class Builder
 {
-    /**
-     * @return array
-     */
     public function getPageParts(): array
     {
         $pageParts = [['name' => 'Header', 'class' => HeaderPagePart::class],

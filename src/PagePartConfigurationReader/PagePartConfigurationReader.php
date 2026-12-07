@@ -23,8 +23,6 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
     }
 
     /**
-     * @param HasPagePartsInterface $page
-     *
      * @throws \Exception
      *
      * @return PagePartAdminConfiguratorInterface[]
@@ -49,8 +47,6 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
     }
 
     /**
-     * @param HasPagePartsInterface $page
-     *
      * @throws \Exception
      *
      * @return string[]
