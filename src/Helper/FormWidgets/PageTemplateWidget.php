@@ -185,7 +185,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param string $name
      *
-     * @return PagePartAdmin
+     * @return PagePartAdmin|null
      */
     public function getFormWidget($name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
     {

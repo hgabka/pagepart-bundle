@@ -38,7 +38,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     protected $config;
 
     /**
-     * @return array
+     * @return array|null
      */
     public function getPossiblePagePartTypes(): ?array
     {
@@ -54,7 +54,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     }
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getName(): ?string
     {
@@ -86,7 +86,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     }
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getContext(): ?string
     {
@@ -102,7 +102,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     }
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getWidgetTemplate(): ?string
     {
@@ -118,7 +118,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     }
 
     /**
-     * @return array
+     * @return array|null
      */
     public function getConfig(): ?array
     {

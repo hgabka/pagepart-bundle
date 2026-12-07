@@ -95,9 +95,9 @@ class PagePartAdmin
     }
 
     /**
-     * @return EntityInterface
+     * @return HasPagePartsInterface
      */
-    public function getPage(): EntityInterface
+    public function getPage(): HasPagePartsInterface
     {
         return $this->page;
     }
@@ -300,17 +300,17 @@ class PagePartAdmin
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName(): string
+    public function getName(): ?string
     {
         return $this->configurator->getName();
     }
 
     /**
-     * @return string
+     * @return array|null
      */
-    public function getConfig(): string
+    public function getConfig(): ?array
     {
         return $this->configurator->getConfig();
     }

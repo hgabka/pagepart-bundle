@@ -29,7 +29,7 @@ class PageTemplate implements PageTemplateInterface
     protected $rows;
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getName(): ?string
     {
@@ -49,7 +49,7 @@ class PageTemplate implements PageTemplateInterface
     }
 
     /**
-     * @return array
+     * @return array|null
      */
     public function getRows(): ?array
     {
@@ -69,7 +69,7 @@ class PageTemplate implements PageTemplateInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getTemplate(): ?string
     {

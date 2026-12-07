@@ -57,7 +57,7 @@ class PageTemplateTwigExtension extends AbstractExtension
     /**
      * @param HasPageTemplateInterface $page The page
      *
-     * @return string
+     * @return string|null
      */
     public function getPageTemplate(HasPageTemplateInterface $page): ?string
     {
