@@ -20,6 +20,9 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 
+use function array_key_exists;
+use function count;
+
 /**
  * PageTemplateWidget.
  */
@@ -32,7 +35,7 @@ class PageTemplateWidget extends FormWidget
      */
     private array $widgets = [];
 
-private array $pageTemplates = [];
+    private array $pageTemplates = [];
 
     /**
      * @var PagePartAdminConfiguratorInterface[]
@@ -132,11 +135,11 @@ private array $pageTemplates = [];
     }
 
     /**
-     * @return PagePartAdmin|null
+     * @return null|PagePartAdmin
      */
-    public function getFormWidget(string $name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
+    public function getFormWidget(string $name): ?PagePartWidget
     {
-        if (\array_key_exists($name, $this->widgets)) {
+        if (array_key_exists($name, $this->widgets)) {
             return $this->widgets[$name];
         }
 
@@ -153,7 +156,7 @@ private array $pageTemplates = [];
      */
     private function processRegion(Region $region): void
     {
-        if (\count($region->getChildren())) {
+        if (count($region->getChildren())) {
             foreach ($region->getChildren() as $child) {
                 $this->processRegion($child);
             }

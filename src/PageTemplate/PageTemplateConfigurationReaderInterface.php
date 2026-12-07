@@ -2,12 +2,13 @@
 
 namespace Hgabka\PagePartBundle\PageTemplate;
 
+use Exception;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 
 interface PageTemplateConfigurationReaderInterface
 {
     /**
-     * @throws \Exception
+     * @throws Exception
      *
      * @return PageTemplateInterface[]
      */

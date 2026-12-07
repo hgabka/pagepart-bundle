@@ -7,13 +7,16 @@ use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use Twig_Environment;
 
 /**
  * PagePartTwigExtension.
  */
 class PageTemplateTwigExtension extends AbstractExtension
 {
-    public function __construct(private PageTemplateConfigurationService $templateConfiguration) {}
+    public function __construct(private PageTemplateConfigurationService $templateConfiguration)
+    {
+    }
 
     public function getFunctions(): array
     {
@@ -25,7 +28,7 @@ class PageTemplateTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param \Twig_Environment        $env
+     * @param Twig_Environment $env
      */
     public function renderPageTemplate(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
@@ -46,7 +49,7 @@ class PageTemplateTwigExtension extends AbstractExtension
         return $this->templateConfiguration->findOrCreateFor($page)->getPageTemplate();
     }
 
-    public function renderPageTemplateConfiguration(\Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
+    public function renderPageTemplateConfiguration(Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);
 

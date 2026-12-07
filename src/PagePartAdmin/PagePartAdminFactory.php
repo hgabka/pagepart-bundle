@@ -4,8 +4,6 @@ namespace Hgabka\PagePartBundle\PagePartAdmin;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -16,7 +14,9 @@ class PagePartAdminFactory
     /**
      * Constructor.
      */
-    public function __construct(private EventDispatcherInterface $eventDispatcher) {}
+    public function __construct(private EventDispatcherInterface $eventDispatcher)
+    {
+    }
 
     /**
      * @param PagePartAdminConfiguratorInterface $configurator The configurator
@@ -24,7 +24,7 @@ class PagePartAdminFactory
      * @param HasPagePartsInterface              $page         The page
      * @param null|string                        $context      The context
      */
-    public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, ?string $context = null): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin
+    public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, ?string $context = null): PagePartAdmin
     {
         return new PagePartAdmin($configurator, $em, $page, $context, $this->eventDispatcher);
     }

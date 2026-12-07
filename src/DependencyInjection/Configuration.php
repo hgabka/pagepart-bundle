@@ -7,6 +7,8 @@ use Symfony\Component\Config\Definition\Builder\NodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
+use function is_array;
+
 /**
  * This is the class that validates and merges configuration from your app/config files.
  *
@@ -61,7 +63,7 @@ class Configuration implements ConfigurationInterface
                 ->scalarNode('span')->defaultValue(12)->end()
                 ->scalarNode('template')->end()
                 ->variableNode('rows')
-                    ->validate()->ifTrue(function ($element) { return !\is_array($element); })->thenInvalid('The rows element must be an array.')->end()
+                    ->validate()->ifTrue(static function ($element) { return !is_array($element); })->thenInvalid('The rows element must be an array.')->end()
                     ->validate()->always(function ($children) {
                         array_walk($children, [$this, 'evaluateRows']);
 
@@ -87,7 +89,7 @@ class Configuration implements ConfigurationInterface
         return $definition->getNode(true);
     }
 
-    protected function buildRowNode(NodeDefinition $node): \Symfony\Component\Config\Definition\Builder\NodeDefinition
+    protected function buildRowNode(NodeDefinition $node): NodeDefinition
     {
         return $node
                 ->validate()->always(function ($children) {
@@ -119,7 +121,7 @@ class Configuration implements ConfigurationInterface
                 ->scalarNode('name')->isRequired()->end()
                 ->scalarNode('span')->defaultValue(12)->end()
                 ->variableNode('rows')
-                    ->validate()->ifTrue(function ($element) { return !\is_array($element); })->thenInvalid('The rows element must be an array.')->end()
+                    ->validate()->ifTrue(static function ($element) { return !is_array($element); })->thenInvalid('The rows element must be an array.')->end()
                     ->validate()->always(function ($children) {
                         array_walk($children, [$this, 'evaluateRows']);
 

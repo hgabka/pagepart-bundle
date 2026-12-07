@@ -2,14 +2,19 @@
 
 namespace Hgabka\PagePartBundle\PageTemplate;
 
+use Exception;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
+
+use function is_string;
 
 class PageTemplateConfigurationReader implements PageTemplateConfigurationReaderInterface
 {
-    public function __construct(protected PageTemplateConfigurationParserInterface $parser) {}
+    public function __construct(protected PageTemplateConfigurationParserInterface $parser)
+    {
+    }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      *
      * @return PageTemplateInterface[]
      */
@@ -17,12 +22,12 @@ class PageTemplateConfigurationReader implements PageTemplateConfigurationReader
     {
         $pageTemplates = [];
         foreach ($page->getPageTemplates() as $pageTemplate) {
-            if (\is_string($pageTemplate)) {
+            if (is_string($pageTemplate)) {
                 $pt = $this->parser->parse($pageTemplate);
             } elseif ($pageTemplate instanceof PageTemplateInterface) {
                 $pt = $pageTemplate;
             } else {
-                throw new \Exception("don't know how to handle the pageTemplate " . \get_class($pageTemplate));
+                throw new Exception("don't know how to handle the pageTemplate " . $pageTemplate::class);
             }
 
             $pageTemplates[$pt->getName()] = $pt;

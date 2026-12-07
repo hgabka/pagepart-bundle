@@ -5,13 +5,14 @@ namespace Hgabka\PagePartBundle\Api;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Event\PagePartNormalizeEvent;
-use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
+use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
 use Hgabka\PagePartBundle\PageTemplate\Region;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
+use ReflectionClass;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -31,8 +32,9 @@ class PagePartSerializer
         private readonly FallbackPagePartNormalizer $fallback,
         private readonly ?EventDispatcherInterface $eventDispatcher = null,
         private readonly ?PagePartConfigurationReaderInterface $configurationReader = null,
-        private readonly ?PageTemplateConfigurationService $pageTemplateService = null
-    ) {}
+        private readonly ?PageTemplateConfigurationService $pageTemplateService = null,
+    ) {
+    }
 
     /**
      * The pageparts of every context of the page: ["main" => [...], "sidebar" => [...]].
@@ -68,22 +70,6 @@ class PagePartSerializer
         }
 
         return array_values(array_unique($contexts));
-    }
-
-    /**
-     * @param list<string> $names
-     */
-    private function collectRegionNames(Region $region, array &$names): void
-    {
-        $names[] = $region->getName();
-        foreach ($region->getChildren() ?? [] as $child) {
-            $this->collectRegionNames($child, $names);
-        }
-        foreach ($region->getRows() ?? [] as $row) {
-            foreach ($row->getRegions() as $inner) {
-                $this->collectRegionNames($inner, $names);
-            }
-        }
     }
 
     /**
@@ -126,10 +112,26 @@ class PagePartSerializer
      */
     public function getDefaultType(PagePartInterface $pagePart): string
     {
-        $name = (new \ReflectionClass($pagePart))->getShortName();
+        $name = (new ReflectionClass($pagePart))->getShortName();
         $name = preg_replace('/PagePart$/', '', $name) ?: $name;
 
         return strtolower((string) preg_replace('/(?<!^)[A-Z]/', '_$0', $name));
+    }
+
+    /**
+     * @param list<string> $names
+     */
+    private function collectRegionNames(Region $region, array &$names): void
+    {
+        $names[] = $region->getName();
+        foreach ($region->getChildren() ?? [] as $child) {
+            $this->collectRegionNames($child, $names);
+        }
+        foreach ($region->getRows() ?? [] as $row) {
+            foreach ($row->getRegions() as $inner) {
+                $this->collectRegionNames($inner, $names);
+            }
+        }
     }
 
     private function getNormalizer(PagePartInterface $pagePart): PagePartNormalizerInterface

@@ -10,13 +10,16 @@ use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use Twig_Environment;
 
 /**
  * PagePartTwigExtension.
  */
 class PagePartTwigExtension extends AbstractExtension
 {
-    public function __construct(protected EntityManager $em) {}
+    public function __construct(protected EntityManager $em)
+    {
+    }
 
     public function getFunctions(): array
     {
@@ -27,7 +30,7 @@ class PagePartTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param \Twig_Environment     $env
+     * @param Twig_Environment      $env
      * @param array                 $twigContext The twig context
      * @param HasPagePartsInterface $page        The page
      * @param string                $contextName The pagepart context

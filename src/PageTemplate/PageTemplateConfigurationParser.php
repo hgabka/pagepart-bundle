@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\PageTemplate;
 
+use Exception;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Yaml\Yaml;
@@ -12,18 +13,19 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
         private KernelInterface $kernel,
         private HgabkaUtils $utils,
         private array $presets = [],
-    ) {}
+    ) {
+    }
 
     /**
      * This will read the $name file and parse it to the PageTemplate.
      *
      * @param string $name
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return PageTemplateInterface
      */
-    public function parse($name): \Hgabka\PagePartBundle\PageTemplate\PageTemplate
+    public function parse($name): PageTemplate
     {
         $rawData = $this->getRawData($name);
 
@@ -49,7 +51,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     /**
      * This builds a Region out of the rawRegion from the Yaml.
      */
-    private function buildRegion(array $rawRegion): \Hgabka\PagePartBundle\PageTemplate\Region
+    private function buildRegion(array $rawRegion): Region
     {
         $children = [];
         $rows = [];
@@ -75,7 +77,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     /**
      * This builds a Row out of the rawRow from the Yaml.
      */
-    private function buildRow(array $rawRow): \Hgabka\PagePartBundle\PageTemplate\Row
+    private function buildRow(array $rawRow): Row
     {
         $regions = [];
 
@@ -87,7 +89,9 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     }
 
     /**
-     * @throws \Exception
+     * @param mixed $name
+     *
+     * @throws Exception
      *
      * @return array
      */
@@ -97,7 +101,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
             return $this->presets[$name];
         }
 
-        if (false === strpos($name, ':')) {
+        if (!str_contains($name, ':')) {
             $path = $this->kernel->getProjectDir() . '/config/pagetemplates/' . $name . '.yaml';
         } else {
             [$namespace, $name] = explode(':', $name, 2);

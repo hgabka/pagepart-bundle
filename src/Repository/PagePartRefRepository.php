@@ -25,7 +25,7 @@ class PagePartRefRepository extends EntityRepository
      * @param string                $context            The context
      * @param bool                  $pushOtherPageParts Push other pageparts (sequence + 1)
      */
-    public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): \Hgabka\PagePartBundle\Entity\PagePartRef
+    public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): PagePartRef
     {
         if ($pushOtherPageParts) {
             $pagepartrefs = $this->getPagePartRefs($page, $context);
@@ -94,9 +94,9 @@ class PagePartRefRepository extends EntityRepository
         }
 
         // Order the pageparts
-        usort($pageparts, function (EntityInterface $a, EntityInterface $b) use ($order) {
-            $aPosition = $order[\get_class($a) . $a->getId()];
-            $bPosition = $order[\get_class($b) . $b->getId()];
+        usort($pageparts, static function (EntityInterface $a, EntityInterface $b) use ($order) {
+            $aPosition = $order[$a::class . $a->getId()];
+            $bPosition = $order[$b::class . $b->getId()];
 
             if ($aPosition < $bPosition) {
                 return -1;
@@ -183,7 +183,7 @@ class PagePartRefRepository extends EntityRepository
      * @param string $context        The context
      * @param int    $sequenceNumber The sequence number
      *
-     * @return PagePartInterface|null
+     * @return null|PagePartInterface
      */
     public function getPagePart(int $id, string $context, int $sequenceNumber): ?object
     {

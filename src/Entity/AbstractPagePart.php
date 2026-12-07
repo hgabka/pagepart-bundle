@@ -13,7 +13,9 @@ abstract class AbstractPagePart implements PagePartInterface
 {
     /**
      * @ORM\Id
+     *
      * @ORM\Column(type="integer", name="id")
+     *
      * @ORM\GeneratedValue(strategy="AUTO")
      */
     #[ORM\Id]

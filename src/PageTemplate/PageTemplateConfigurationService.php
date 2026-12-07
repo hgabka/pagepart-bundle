@@ -12,7 +12,8 @@ class PageTemplateConfigurationService
     public function __construct(
         private PageTemplateConfigurationRepository $repo,
         private PageTemplateConfigurationReaderInterface $reader,
-    ) {}
+    ) {
+    }
 
     /**
      * For convenience.

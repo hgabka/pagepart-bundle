@@ -2,7 +2,6 @@
 
 namespace Hgabka\PagePartBundle\PagePartAdmin;
 
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Event\Events;
@@ -12,9 +11,15 @@ use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
+use InvalidArgumentException;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+
+use function array_key_exists;
+use function call_user_func;
+use function count;
+use function is_array;
 
 /**
  * PagePartAdmin.
@@ -23,14 +28,14 @@ class PagePartAdmin
 {
     protected ?string $context = null;
 
-protected array $pageParts = [];
+    protected array $pageParts = [];
 
     /**
      * @var PagePartRef[]
      */
     protected array $pagePartRefs = [];
 
-protected array $newPageParts = [];
+    protected array $newPageParts = [];
 
     /**
      * @param PagePartAdminConfiguratorInterface $configurator The configurator
@@ -38,7 +43,7 @@ protected array $newPageParts = [];
      * @param HasPagePartsInterface              $page         The page
      * @param null|string                        $context      The context
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public function __construct(
         protected PagePartAdminConfiguratorInterface $configurator,
@@ -47,8 +52,8 @@ protected array $newPageParts = [];
         $context,
         protected EventDispatcherInterface $eventDispatcher,
     ) {
-        if (!($page instanceof EntityInterface)) {
-            throw new \InvalidArgumentException('Page must be an instance of EntityInterface.');
+        if (!$page instanceof EntityInterface) {
+            throw new InvalidArgumentException('Page must be an instance of EntityInterface.');
         }
 
         if ($context) {
@@ -94,11 +99,11 @@ protected array $newPageParts = [];
             }
 
             // Remove sub-entities from pageparts
-            if (\array_key_exists($pagePartRef->getId(), $subPagePartsToDelete)) {
+            if (array_key_exists($pagePartRef->getId(), $subPagePartsToDelete)) {
                 $pagePart = $this->pageParts[$pagePartRef->getId()];
                 foreach ($subPagePartsToDelete[$pagePartRef->getId()] as $deleteInfo) {
                     /** @var EntityInterface[] $objects */
-                    $objects = \call_user_func([$pagePart, 'get' . ucfirst($deleteInfo['name'])]);
+                    $objects = call_user_func([$pagePart, 'get' . ucfirst($deleteInfo['name'])]);
 
                     foreach ($objects as $object) {
                         if ($object->getId() === $deleteInfo['id']) {
@@ -118,7 +123,7 @@ protected array $newPageParts = [];
         $this->newPageParts = [];
         $newRefIds = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_new');
 
-        if (\is_array($newRefIds)) {
+        if (is_array($newRefIds)) {
             foreach ($newRefIds as $newId) {
                 $type = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_type_' . $newId);
                 $this->newPageParts[$newId] = new $type();
@@ -136,9 +141,9 @@ protected array $newPageParts = [];
                     continue;
                 }
 
-                if (\array_key_exists($sequence, $this->newPageParts)) {
+                if (array_key_exists($sequence, $this->newPageParts)) {
                     $this->pageParts[$sequence] = $this->newPageParts[$sequence];
-                } elseif (\array_key_exists($sequence, $tempPageparts)) {
+                } elseif (array_key_exists($sequence, $tempPageparts)) {
                     $this->pageParts[$sequence] = $tempPageparts[$sequence];
                 } else {
                     $pagePart = $this->getPagePart($sequence, array_search($sequence, $sequences, true) + 1);
@@ -152,7 +157,9 @@ protected array $newPageParts = [];
         }
     }
 
-    public function bindRequest(Request $request) {}
+    public function bindRequest(Request $request): void
+    {
+    }
 
     public function adaptForm(FormBuilderInterface $formbuilder): void
     {
@@ -179,17 +186,17 @@ protected array $newPageParts = [];
         // Add new pageparts on the correct position + Re-order and save pageparts if needed
         $sequences = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_sequence');
 
-        $sequencescount = $sequences ? \count($sequences) : 0;
+        $sequencescount = $sequences ? count($sequences) : 0;
         for ($i = 0; $i < $sequencescount; ++$i) {
             $pagePartRefId = $sequences[$i];
 
-            if (\array_key_exists($pagePartRefId, $this->newPageParts)) {
+            if (array_key_exists($pagePartRefId, $this->newPageParts)) {
                 $pagePart = $this->newPageParts[$pagePartRefId];
                 $this->em->persist($pagePart);
                 $this->em->flush($pagePart);
 
-                $ppRefRepo->addPagePart($this->page, $pagePart, ($i + 1), $this->context, false);
-            } elseif (\array_key_exists($pagePartRefId, $this->pagePartRefs)) {
+                $ppRefRepo->addPagePart($this->page, $pagePart, $i + 1, $this->context, false);
+            } elseif (array_key_exists($pagePartRefId, $this->pagePartRefs)) {
                 $pagePartRef = $this->pagePartRefs[$pagePartRefId];
                 if ($pagePartRef instanceof PagePartRef && $pagePartRef->getSequencenumber() !== ($i + 1)) {
                     $pagePartRef->setSequencenumber($i + 1);
@@ -226,7 +233,7 @@ protected array $newPageParts = [];
         // to achieve this, provide a 'pagelimit' parameter when adding the pp type in your PagePartAdminConfiguration
         if (!empty($possiblePPTypes)) {
             foreach ($possiblePPTypes as $possibleTypeData) {
-                if (\array_key_exists('pagelimit', $possibleTypeData)) {
+                if (array_key_exists('pagelimit', $possibleTypeData)) {
                     $pageLimit = $possibleTypeData['pagelimit'];
                     /** @var PagePartRefRepository $entityRepository */
                     $entityRepository = $this->em->getRepository(PagePartRef::class);
@@ -275,7 +282,7 @@ protected array $newPageParts = [];
     }
 
     /**
-     * @return PagePartInterface|null
+     * @return null|PagePartInterface
      */
     public function getPagePart(int $id, int $sequenceNumber): ?object
     {
@@ -290,7 +297,7 @@ protected array $newPageParts = [];
      */
     public function getClassName($pagepart): string
     {
-        return \get_class($pagepart);
+        return $pagepart::class;
     }
 
     /**

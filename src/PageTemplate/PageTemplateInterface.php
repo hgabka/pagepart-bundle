@@ -7,7 +7,7 @@ interface PageTemplateInterface
     public function getName(): ?string;
 
     /**
-     * @return Row[]|null
+     * @return null|Row[]
      */
     public function getRows(): ?array;
 

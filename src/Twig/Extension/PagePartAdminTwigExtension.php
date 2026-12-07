@@ -6,6 +6,7 @@ use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use Twig_Environment;
 
 /**
  * PagePartAdminTwigExtension.
@@ -34,11 +35,11 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      *     {{ pagepartadmin_widget(ppAdmin, {'separator': '+++++'}) }}
      *
-     * @param \Twig_Environment $env
-     * @param PagePartAdmin     $ppAdmin      The pagepart admin to render
-     * @param Form              $form         The form
-     * @param array             $parameters   Additional variables passed to the template
-     * @param string            $templateName
+     * @param Twig_Environment $env
+     * @param PagePartAdmin    $ppAdmin      The pagepart admin to render
+     * @param Form             $form         The form
+     * @param array            $parameters   Additional variables passed to the template
+     * @param string           $templateName
      *
      * @return string The html markup
      */
@@ -73,6 +74,7 @@ class PagePartAdminTwigExtension extends AbstractExtension
      * Set usesExtendedPagePartChooser.
      *
      * @param usesExtendedPagePartChooser the value to set
+     * @param mixed $usesExtendedPagePartChooser
      */
     public function setUsesExtendedPagePartChooser($usesExtendedPagePartChooser): void
     {
