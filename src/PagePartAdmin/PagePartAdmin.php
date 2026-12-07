@@ -346,7 +346,7 @@ class PagePartAdmin
      *
      * @return PagePartInterface|null
      */
-    public function getPagePart($id, $sequenceNumber): ?object
+    public function getPagePart(int $id, int $sequenceNumber): ?object
     {
         /** @var PagePartRefRepository $ppRefRepo */
         $ppRefRepo = $this->em->getRepository(PagePartRef::class);

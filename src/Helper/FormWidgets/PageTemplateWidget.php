@@ -187,7 +187,7 @@ class PageTemplateWidget extends FormWidget
      *
      * @return PagePartAdmin|null
      */
-    public function getFormWidget($name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
+    public function getFormWidget(string $name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
     {
         if (\array_key_exists($name, $this->widgets)) {
             return $this->widgets[$name];
@@ -209,7 +209,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Region $region The region
      */
-    private function processRegion($region): void
+    private function processRegion(Region $region): void
     {
         if (\count($region->getChildren())) {
             foreach ($region->getChildren() as $child) {
@@ -223,7 +223,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Region $region The region
      */
-    private function loadWidgets($region): void
+    private function loadWidgets(Region $region): void
     {
         $pagePartAdminConfiguration = null;
         foreach ($this->pagePartAdminConfigurations as $ppac) {

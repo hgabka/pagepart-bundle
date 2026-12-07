@@ -61,7 +61,7 @@ class Region
      *
      * @return Region
      */
-    public function setName($name): static
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -101,7 +101,7 @@ class Region
      *
      * @return Region
      */
-    public function setTemplate($template): static
+    public function setTemplate(?string $template): static
     {
         $this->template = $template;
 
@@ -121,7 +121,7 @@ class Region
      *
      * @return Region
      */
-    public function setChildren($children): static
+    public function setChildren(array $children): static
     {
         $this->children = $children;
 
@@ -141,7 +141,7 @@ class Region
      *
      * @return Region
      */
-    public function setRows($rows): static
+    public function setRows(array $rows): static
     {
         $this->rows = $rows;
 

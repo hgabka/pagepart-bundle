@@ -64,7 +64,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @param string $name
      */
-    public function setName($name): void
+    public function setName(string $name): void
     {
         $this->name = $name;
     }
@@ -80,7 +80,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @param string $internalName
      */
-    public function setInternalName($internalName): void
+    public function setInternalName(string $internalName): void
     {
         $this->internalName = $internalName;
     }
@@ -96,7 +96,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @param string $context
      */
-    public function setContext($context): void
+    public function setContext(string $context): void
     {
         $this->context = $context;
     }
@@ -112,7 +112,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @param string $widgetTemplate
      */
-    public function setWidgetTemplate($widgetTemplate): void
+    public function setWidgetTemplate(string $widgetTemplate): void
     {
         $this->widgetTemplate = $widgetTemplate;
     }
@@ -130,7 +130,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
      *
      * @return PagePartAdminConfigurator
      */
-    public function setConfig($config): static
+    public function setConfig(?array $config): static
     {
         $this->config = $config;
 

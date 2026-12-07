@@ -41,7 +41,7 @@ class PageTemplate implements PageTemplateInterface
      *
      * @return PageTemplate
      */
-    public function setName($name): static
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -81,7 +81,7 @@ class PageTemplate implements PageTemplateInterface
      *
      * @return PageTemplate
      */
-    public function setTemplate($templatePath): static
+    public function setTemplate(string $templatePath): static
     {
         $this->templatePath = $templatePath;
 

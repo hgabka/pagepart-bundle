@@ -68,7 +68,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      *
      * @return Region
      */
-    private function buildRegion($rawRegion): \Hgabka\PagePartBundle\PageTemplate\Region
+    private function buildRegion(array $rawRegion): \Hgabka\PagePartBundle\PageTemplate\Region
     {
         $children = [];
         $rows = [];
@@ -98,7 +98,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      *
      * @return Row
      */
-    private function buildRow($rawRow): \Hgabka\PagePartBundle\PageTemplate\Row
+    private function buildRow(array $rawRow): \Hgabka\PagePartBundle\PageTemplate\Row
     {
         $regions = [];
 
