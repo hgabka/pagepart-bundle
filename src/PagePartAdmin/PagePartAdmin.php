@@ -105,7 +105,7 @@ class PagePartAdmin
     /**
      * @param Request $request
      */
-    public function preBindRequest(Request $request)
+    public function preBindRequest(Request $request): void
     {
         // Fetch all sub-entities that should be removed
         $subPagePartsToDelete = [];
@@ -198,7 +198,7 @@ class PagePartAdmin
     /**
      * @param FormBuilderInterface $formbuilder
      */
-    public function adaptForm(FormBuilderInterface $formbuilder)
+    public function adaptForm(FormBuilderInterface $formbuilder): void
     {
         $data = $formbuilder->getData();
 
@@ -218,7 +218,7 @@ class PagePartAdmin
     /**
      * @param Request $request
      */
-    public function persist(Request $request)
+    public function persist(Request $request): void
     {
         /** @var PagePartRefRepository $ppRefRepo */
         $ppRefRepo = $this->em->getRepository(PagePartRef::class);
@@ -269,7 +269,7 @@ class PagePartAdmin
      *
      * @return array
      */
-    public function getPossiblePagePartTypes()
+    public function getPossiblePagePartTypes(): array
     {
         $possiblePPTypes = $this->configurator->getPossiblePagePartTypes();
         $result = [];
@@ -346,7 +346,7 @@ class PagePartAdmin
      *
      * @return PagePartInterface|null
      */
-    public function getPagePart($id, $sequenceNumber)
+    public function getPagePart($id, $sequenceNumber): ?object
     {
         /** @var PagePartRefRepository $ppRefRepo */
         $ppRefRepo = $this->em->getRepository(PagePartRef::class);
@@ -359,7 +359,7 @@ class PagePartAdmin
      *
      * @return string
      */
-    public function getClassName($pagepart)
+    public function getClassName($pagepart): string
     {
         return \get_class($pagepart);
     }
@@ -367,7 +367,7 @@ class PagePartAdmin
     /**
      * Get all pageparts from the database, and store them.
      */
-    private function initializePageParts()
+    private function initializePageParts(): void
     {
         // Get all the pagepartrefs
         /** @var PagePartRefRepository $ppRefRepo */

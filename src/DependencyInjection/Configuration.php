@@ -78,7 +78,7 @@ class Configuration implements ConfigurationInterface
         $child = $this->getRowNode($name)->finalize($child);
     }
 
-    protected function getRowNode($name = '')
+    protected function getRowNode($name = ''): \Symfony\Component\Config\Definition\NodeInterface
     {
         $treeBuilder = new TreeBuilder($name);
         $definition = $treeBuilder->getRootNode();
@@ -87,7 +87,7 @@ class Configuration implements ConfigurationInterface
         return $definition->getNode(true);
     }
 
-    protected function buildRowNode(NodeDefinition $node)
+    protected function buildRowNode(NodeDefinition $node): \Symfony\Component\Config\Definition\Builder\NodeDefinition
     {
         return $node
                 ->validate()->always(function ($children) {
@@ -103,7 +103,7 @@ class Configuration implements ConfigurationInterface
         $child = $this->getRegionNode($name)->finalize($child);
     }
 
-    protected function getRegionNode($name = '')
+    protected function getRegionNode($name = ''): \Symfony\Component\Config\Definition\NodeInterface
     {
         $treeBuilder = new TreeBuilder($name);
         $definition = $treeBuilder->getRootNode();

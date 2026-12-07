@@ -29,7 +29,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
      *
      * @return PagePartAdminConfiguratorInterface[]
      */
-    public function getPagePartAdminConfigurators(HasPagePartsInterface $page)
+    public function getPagePartAdminConfigurators(HasPagePartsInterface $page): array
     {
         $pagePartAdminConfigurators = [];
         foreach ($page->getPagePartAdminConfigurations() as $value) {
@@ -55,7 +55,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
      *
      * @return string[]
      */
-    public function getPagePartContexts(HasPagePartsInterface $page)
+    public function getPagePartContexts(HasPagePartsInterface $page): array
     {
         $result = [];
 

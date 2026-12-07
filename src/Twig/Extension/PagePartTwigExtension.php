@@ -49,7 +49,7 @@ class PagePartTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderPageParts(Environment $env, array $twigContext, HasPagePartsInterface $page, $contextName = 'main', array $parameters = [])
+    public function renderPageParts(Environment $env, array $twigContext, HasPagePartsInterface $page, $contextName = 'main', array $parameters = []): string
     {
         $template = $env->load('@HgabkaPagePart/PagePartTwigExtension/widget.html.twig');
         // @var $entityRepository PagePartRefRepository

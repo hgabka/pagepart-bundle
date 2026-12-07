@@ -36,7 +36,7 @@ class PagePartAdminFactory
      *
      * @return PagePartAdmin
      */
-    public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, $context = null)
+    public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, $context = null): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin
     {
         return new PagePartAdmin($configurator, $em, $page, $context, $this->eventDispatcher);
     }

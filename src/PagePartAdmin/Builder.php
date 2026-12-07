@@ -18,7 +18,7 @@ class Builder
     /**
      * @return array
      */
-    public function getPageParts()
+    public function getPageParts(): array
     {
         $pageParts = [['name' => 'Header', 'class' => HeaderPagePart::class],
                            ['name' => 'Text', 'class' => TextPagePart::class],

@@ -44,7 +44,7 @@ class CloneListener
     /**
      * @param DeepCloneAndSaveEvent $event
      */
-    public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event)
+    public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {
         $originalEntity = $event->getEntity();
 

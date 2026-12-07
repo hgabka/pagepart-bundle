@@ -70,7 +70,7 @@ class PagePartWidget extends FormWidget
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder)
+    public function buildForm(FormBuilderInterface $builder): void
     {
         parent::buildForm($builder);
 
@@ -81,7 +81,7 @@ class PagePartWidget extends FormWidget
     /**
      * @param Request $request
      */
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         parent::bindRequest($request);
 
@@ -91,7 +91,7 @@ class PagePartWidget extends FormWidget
     /**
      * @param EntityManager $em The entity manager
      */
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         parent::persist($em);
 

@@ -42,7 +42,7 @@ class PagePartEvent extends Event
     /**
      * @param PagePartInterface $pagePart
      */
-    public function setPagePart(PagePartInterface $pagePart)
+    public function setPagePart(PagePartInterface $pagePart): void
     {
         $this->pagePart = $pagePart;
     }
@@ -58,7 +58,7 @@ class PagePartEvent extends Event
     /**
      * @param Response $response
      */
-    public function setResponse(Response $response)
+    public function setResponse(Response $response): void
     {
         $this->response = $response;
     }

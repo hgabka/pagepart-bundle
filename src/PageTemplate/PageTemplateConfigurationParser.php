@@ -38,7 +38,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      *
      * @return PageTemplateInterface
      */
-    public function parse($name)
+    public function parse($name): \Hgabka\PagePartBundle\PageTemplate\PageTemplate
     {
         $rawData = $this->getRawData($name);
 
@@ -68,7 +68,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      *
      * @return Region
      */
-    private function buildRegion($rawRegion)
+    private function buildRegion($rawRegion): \Hgabka\PagePartBundle\PageTemplate\Region
     {
         $children = [];
         $rows = [];
@@ -98,7 +98,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      *
      * @return Row
      */
-    private function buildRow($rawRow)
+    private function buildRow($rawRow): \Hgabka\PagePartBundle\PageTemplate\Row
     {
         $regions = [];
 
