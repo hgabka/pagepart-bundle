@@ -13,6 +13,8 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 
 /**
  * PagePartRefRepository.
+ *
+ * @extends EntityRepository<PagePartRef>
  */
 class PagePartRefRepository extends EntityRepository
 {

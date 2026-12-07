@@ -3,8 +3,8 @@
 namespace Hgabka\PagePartBundle\Entity;
 
 use DateTimeImmutable;
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Persistence\ObjectManager;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 
@@ -170,7 +170,7 @@ class PagePartRef
         return $this;
     }
 
-    public function getPagePart(EntityManager $em): ?PagePartInterface
+    public function getPagePart(ObjectManager $em): ?PagePartInterface
     {
         return $em->getRepository($this->getPagePartEntityname())->find($this->getPagePartId());
     }
