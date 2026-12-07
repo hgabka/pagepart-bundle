@@ -20,8 +20,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
  */
 class PagePartAdminController extends AbstractController
 {
-    /** @var PagePartConfigurationReader */
-    protected $pagepartConfigurationReader;
+    protected ?PagePartConfigurationReader $pagepartConfigurationReader = null;
 
     public function __construct(
         PagePartConfigurationReader $pagePartConfigurationReader,

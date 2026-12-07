@@ -7,35 +7,17 @@ namespace Hgabka\PagePartBundle\PagePartAdmin;
  */
 class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
 {
-    /**
-     * @var string
-     */
-    protected $name;
+    protected ?string $name = null;
 
-    /**
-     * @var string
-     */
-    protected $internalName;
+    protected ?string $internalName = null;
 
-    /**
-     * @var string
-     */
-    protected $context;
+    protected ?string $context = null;
 
-    /**
-     * @var array
-     */
-    protected $pagePartTypes;
+    protected ?array $pagePartTypes = null;
 
-    /**
-     * @var string
-     */
-    protected $widgetTemplate;
+    protected ?string $widgetTemplate = null;
 
-    /**
-     * @var array
-     */
-    protected $config;
+    protected ?array $config = null;
 
     public function getPossiblePagePartTypes(): ?array
     {

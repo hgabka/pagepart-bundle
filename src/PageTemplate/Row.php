@@ -10,7 +10,7 @@ class Row
     /**
      * @var Region[]
      */
-    protected $regions;
+    protected ?array $regions = null;
 
     /**
      * @param Region[] $regions

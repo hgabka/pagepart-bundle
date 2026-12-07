@@ -21,10 +21,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
  */
 class PagePartAdmin
 {
-    /**
-     * @var string
-     */
-    protected $context;
+    protected ?string $context = null;
 
     /**
      * @var PagePartInterface[]
@@ -34,7 +31,7 @@ class PagePartAdmin
     /**
      * @var PagePartRef[]
      */
-    protected $pagePartRefs = [];
+    protected array $pagePartRefs = [];
 
     /**
      * @var PagePartInterface[]

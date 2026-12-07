@@ -10,7 +10,7 @@ use Symfony\Component\Yaml\Yaml;
 
 class PagePartConfigurationParser implements PagePartConfigurationParserInterface
 {
-    private $stack = [];
+    private array $stack = [];
 
     public function __construct(
         private KernelInterface $kernel,

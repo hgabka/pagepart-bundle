@@ -25,15 +25,12 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class PageTemplateWidget extends FormWidget
 {
-    /**
-     * @var PageTemplateConfiguration
-     */
-    protected $pageTemplateConfiguration;
+    protected ?PageTemplateConfiguration $pageTemplateConfiguration = null;
 
     /**
      * @var PagePartWidget[]
      */
-    private $widgets = [];
+    private array $widgets = [];
 
     /**
      * @var PageTemplateInterface[]
@@ -43,7 +40,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @var PagePartAdminConfiguratorInterface[]
      */
-    private $pagePartAdminConfigurations = [];
+    private array $pagePartAdminConfigurations = [];
 
     public function __construct(
         private HasPageTemplateInterface $page,

@@ -11,10 +11,7 @@ use Symfony\Contracts\EventDispatcher\Event;
  */
 class PagePartEvent extends Event
 {
-    /**
-     * @var Response
-     */
-    private $response;
+    private ?Response $response = null;
 
     /**
      * PagePartEvent constructor.

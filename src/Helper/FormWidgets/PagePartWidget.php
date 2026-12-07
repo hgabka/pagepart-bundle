@@ -16,10 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 class PagePartWidget extends FormWidget
 {
-    /**
-     * @var PagePartAdmin
-     */
-    protected $pagePartAdmin;
+    protected ?PagePartAdmin $pagePartAdmin = null;
 
     /**
      * @param HasPagePartsInterface              $page                      The page

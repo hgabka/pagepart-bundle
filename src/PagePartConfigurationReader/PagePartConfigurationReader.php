@@ -10,7 +10,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
     /**
      * @var PagePartAdminConfiguratorInterface[]
      */
-    protected $configurators = [];
+    protected array $configurators = [];
 
     public function __construct(protected PagePartConfigurationParserInterface $parser) {}
 
