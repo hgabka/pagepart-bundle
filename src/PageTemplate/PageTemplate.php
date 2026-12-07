@@ -13,20 +13,14 @@ namespace Hgabka\PagePartBundle\PageTemplate;
  */
 class PageTemplate implements PageTemplateInterface
 {
-    /**
-     * @var string
-     */
-    protected $name;
+    protected ?string $name = null;
 
-    /**
-     * @var string
-     */
-    protected $templatePath;
+    protected ?string $templatePath = null;
 
     /**
      * @var Row[]
      */
-    protected $rows;
+    protected ?array $rows = null;
 
     public function getName(): ?string
     {

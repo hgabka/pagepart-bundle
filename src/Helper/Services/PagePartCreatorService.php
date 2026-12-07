@@ -30,20 +30,11 @@ class PagePartCreatorService
      */
     protected $em;
 
-    /**
-     * @var PagePartRefRepository
-     */
-    protected $pagePartRepo;
+    protected ?PagePartRefRepository $pagePartRepo = null;
 
-    /**
-     * @var NodeTranslationRepository
-     */
-    protected $translationRepo;
+    protected ?NodeTranslationRepository $translationRepo = null;
 
-    /**
-     * @var NodeRepository
-     */
-    protected $nodeRepo;
+    protected ?NodeRepository $nodeRepo = null;
 
     /**
      * Sets the EntityManager dependency.

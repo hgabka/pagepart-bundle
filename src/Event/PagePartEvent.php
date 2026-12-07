@@ -11,23 +11,12 @@ use Symfony\Contracts\EventDispatcher\Event;
  */
 class PagePartEvent extends Event
 {
-    /**
-     * @var PagePartInterface
-     */
-    protected $pagePart;
-
-    /**
-     * @var Response
-     */
-    private $response;
+    private ?Response $response = null;
 
     /**
      * PagePartEvent constructor.
      */
-    public function __construct(PagePartInterface $pagePart)
-    {
-        $this->pagePart = $pagePart;
-    }
+    public function __construct(protected PagePartInterface $pagePart) {}
 
     public function getPagePart(): PagePartInterface
     {

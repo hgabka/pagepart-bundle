@@ -12,7 +12,7 @@ use Twig\TwigFunction;
  */
 class PagePartAdminTwigExtension extends AbstractExtension
 {
-    private $usesExtendedPagePartChooser = false;
+    private bool $usesExtendedPagePartChooser = false;
 
     public function getFunctions(): array
     {

@@ -20,44 +20,13 @@ use Hgabka\UtilsBundle\Helper\FormWidgets\Tabs\Tab;
  */
 class NodeListener
 {
-    /**
-     * @var EntityManagerInterface
-     */
-    private $em;
-
-    /**
-     * @var PagePartAdminFactory
-     */
-    private $pagePartAdminFactory;
-
-    /**
-     * @var PageTemplateConfigurationReaderInterface
-     */
-    private $templateReader;
-
-    /**
-     * @var PagePartConfigurationReaderInterface
-     */
-    private $pagePartReader;
-
-    /**
-     * @var PageTemplateConfigurationService
-     */
-    private $pageTemplateConfiguratiorService;
-
     public function __construct(
-        EntityManagerInterface $em,
-        PagePartAdminFactory $pagePartAdminFactory,
-        PageTemplateConfigurationReaderInterface $templateReader,
-        PagePartConfigurationReaderInterface $pagePartReader,
-        PageTemplateConfigurationService $pageTemplateConfiguratiorService
-    ) {
-        $this->em = $em;
-        $this->pagePartAdminFactory = $pagePartAdminFactory;
-        $this->templateReader = $templateReader;
-        $this->pagePartReader = $pagePartReader;
-        $this->pageTemplateConfiguratiorService = $pageTemplateConfiguratiorService;
-    }
+        private EntityManagerInterface $em,
+        private PagePartAdminFactory $pagePartAdminFactory,
+        private PageTemplateConfigurationReaderInterface $templateReader,
+        private PagePartConfigurationReaderInterface $pagePartReader,
+        private PageTemplateConfigurationService $pageTemplateConfiguratiorService,
+    ) {}
 
     public function adaptForm(AdaptFormEvent $event): void
     {

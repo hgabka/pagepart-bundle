@@ -16,30 +16,11 @@ use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
  */
 class CloneListener
 {
-    /**
-     * @var EntityManager|EntityManagerInterface
-     */
-    private $em;
-
-    /**
-     * @var PagePartConfigurationReaderInterface
-     */
-    private $pagePartReader;
-
-    /**
-     * @var PageTemplateConfigurationService
-     */
-    private $pageTemplateConfiguratiorService;
-
     public function __construct(
-        EntityManagerInterface $em,
-        PagePartConfigurationReaderInterface $pagePartReader,
-        PageTemplateConfigurationService $pageTemplateConfiguratiorService
-    ) {
-        $this->em = $em;
-        $this->pagePartReader = $pagePartReader;
-        $this->pageTemplateConfiguratiorService = $pageTemplateConfiguratiorService;
-    }
+        private EntityManagerInterface $em,
+        private PagePartConfigurationReaderInterface $pagePartReader,
+        private PageTemplateConfigurationService $pageTemplateConfiguratiorService,
+    ) {}
 
     public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {

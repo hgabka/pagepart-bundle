@@ -25,61 +25,30 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class PageTemplateWidget extends FormWidget
 {
-    /**
-     * @var PageTemplateConfiguration
-     */
-    protected $pageTemplateConfiguration;
-
-    /**
-     * @var EntityManagerInterface
-     */
-    private $em;
-
-    /**
-     * @var PagePartAdminFactory
-     */
-    private $pagePartAdminFactory;
-
-    /**
-     * @var PageInterface
-     */
-    private $page;
-
-    /**
-     * @var Request
-     */
-    private $request;
+    protected ?PageTemplateConfiguration $pageTemplateConfiguration = null;
 
     /**
      * @var PagePartWidget[]
      */
-    private $widgets = [];
+    private array $widgets = [];
 
-    /**
-     * @var PageTemplateInterface[]
-     */
-    private $pageTemplates = [];
+private array $pageTemplates = [];
 
     /**
      * @var PagePartAdminConfiguratorInterface[]
      */
-    private $pagePartAdminConfigurations = [];
+    private array $pagePartAdminConfigurations = [];
 
     public function __construct(
-        HasPageTemplateInterface $page,
-        Request $request,
-        EntityManagerInterface $em,
-        PagePartAdminFactory $pagePartAdminFactory,
+        private HasPageTemplateInterface $page,
+        private Request $request,
+        private EntityManagerInterface $em,
+        private PagePartAdminFactory $pagePartAdminFactory,
         PageTemplateConfigurationReaderInterface $templateReader,
         PagePartConfigurationReaderInterface $pagePartReader,
-        PageTemplateConfigurationService $pageTemplateConfigurationService
+        PageTemplateConfigurationService $pageTemplateConfigurationService,
     ) {
         parent::__construct();
-
-        $this->page = $page;
-        $this->em = $em;
-        $this->request = $request;
-        $this->pagePartAdminFactory = $pagePartAdminFactory;
 
         $this->pageTemplates = $templateReader->getPageTemplates($page);
         $this->pagePartAdminConfigurations = $pagePartReader->getPagePartAdminConfigurators($page);

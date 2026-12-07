@@ -7,30 +7,24 @@ namespace Hgabka\PagePartBundle\PageTemplate;
  */
 class Region
 {
-    /**
-     * @var string
-     */
-    protected $name;
+    protected ?string $name = null;
 
     /**
      * @var number
      */
     protected $span;
 
-    /**
-     * @var string
-     */
-    protected $template;
+    protected ?string $template = null;
 
     /**
      * @var Region[]
      */
-    protected $children;
+    protected ?array $children = null;
 
     /**
      * @var Row[]
      */
-    protected $rows;
+    protected ?array $rows = null;
 
     /**
      * @param string $name

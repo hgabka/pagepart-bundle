@@ -6,15 +6,7 @@ use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 
 class PageTemplateConfigurationReader implements PageTemplateConfigurationReaderInterface
 {
-    /**
-     * @var PageTemplateConfigurationParserInterface
-     */
-    protected $parser;
-
-    public function __construct(PageTemplateConfigurationParserInterface $parser)
-    {
-        $this->parser = $parser;
-    }
+    public function __construct(protected PageTemplateConfigurationParserInterface $parser) {}
 
     /**
      * @throws \Exception

@@ -195,3 +195,9 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 - Nullable, mert a mögöttes tulajdonság beállításig `null`: `PageTemplateInterface::getName(): ?string`, `getRows(): ?array`, `getTemplate(): ?string`, `PagePartAdminConfiguratorInterface::getPossiblePagePartTypes(): ?array`, `getName(): ?string`, `getContext(): ?string`, `getConfig(): ?array` (a docblock tévesen `string`-et írt), `getWidgetTemplate(): ?string`, ugyanígy `PagePartAdmin::getName(): ?string` és `getConfig(): ?array`.
 - `PagePartAdmin::getPage()` mostantól `HasPagePartsInterface`-t ad (a docblock `EntityInterface`-t írt, a tulajdonság viszont `HasPagePartsInterface`).
 - A típusok a docblockokból jönnek, de csak ahol a PHPStan (9-es szint, Doctrine-bővítménnyel) nem talált ellentmondást a kóddal.
+
+## 8.4.0: PHP 8.4 és típusos property-k
+
+- Minimum PHP 8.4.
+- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
+- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
