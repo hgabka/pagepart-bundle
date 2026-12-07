@@ -12,5 +12,5 @@ interface HasPageTemplateInterface extends HasPagePartsInterface
     /**
      * @return (PageTemplateInterface|string)[]
      */
-    public function getPageTemplates();
+    public function getPageTemplates(): array;
 }

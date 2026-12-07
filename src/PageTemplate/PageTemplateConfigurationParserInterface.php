@@ -9,5 +9,5 @@ interface PageTemplateConfigurationParserInterface
      *
      * @return PageTemplateInterface
      */
-    public function parse($name);
+    public function parse($name): PageTemplateInterface;
 }

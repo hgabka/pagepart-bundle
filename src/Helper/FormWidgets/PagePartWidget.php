@@ -103,7 +103,7 @@ class PagePartWidget extends FormWidget
      *
      * @return array
      */
-    public function getFormErrors(FormView $formView)
+    public function getFormErrors(FormView $formView): array
     {
         $errors = parent::getFormErrors($formView);
 
@@ -119,7 +119,7 @@ class PagePartWidget extends FormWidget
     /**
      * @return PagePartAdmin
      */
-    public function getPagePartAdmin()
+    public function getPagePartAdmin(): PagePartAdmin
     {
         return $this->pagePartAdmin;
     }
@@ -129,7 +129,7 @@ class PagePartWidget extends FormWidget
      *
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         $params = [];
         $editPagePart = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'edit');
@@ -143,7 +143,7 @@ class PagePartWidget extends FormWidget
     /**
      * @return PagePartAdminConfiguratorInterface
      */
-    public function getPagePartAdminConfigurator()
+    public function getPagePartAdminConfigurator(): PagePartAdminConfiguratorInterface
     {
         return $this->pagePartAdminConfigurator;
     }

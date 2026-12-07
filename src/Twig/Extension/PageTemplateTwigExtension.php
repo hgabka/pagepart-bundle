@@ -72,7 +72,7 @@ class PageTemplateTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderPageTemplateConfiguration(\Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = [])
+    public function renderPageTemplateConfiguration(\Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);
 

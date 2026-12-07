@@ -7,15 +7,15 @@ interface PageTemplateInterface
     /**
      * @return string
      */
-    public function getName();
+    public function getName(): ?string;
 
     /**
      * @return Row[]
      */
-    public function getRows();
+    public function getRows(): ?array;
 
     /**
      * @return string
      */
-    public function getTemplate();
+    public function getTemplate(): ?string;
 }

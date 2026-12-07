@@ -13,5 +13,5 @@ interface PageTemplateConfigurationReaderInterface
      *
      * @return PageTemplateInterface[]
      */
-    public function getPageTemplates(HasPageTemplateInterface $page);
+    public function getPageTemplates(HasPageTemplateInterface $page): array;
 }

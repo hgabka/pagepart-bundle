@@ -102,12 +102,12 @@ YAML);
                 return 1;
             }
 
-            public function getPagePartAdminConfigurations()
+            public function getPagePartAdminConfigurations(): array
             {
                 return [];
             }
 
-            public function getPageTemplates()
+            public function getPageTemplates(): array
             {
                 return $this->templates;
             }

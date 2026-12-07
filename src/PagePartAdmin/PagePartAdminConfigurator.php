@@ -40,7 +40,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @return array
      */
-    public function getPossiblePagePartTypes()
+    public function getPossiblePagePartTypes(): ?array
     {
         return $this->pagePartTypes;
     }
@@ -56,7 +56,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->name;
     }
@@ -72,7 +72,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @return string
      */
-    public function getInternalName()
+    public function getInternalName(): string
     {
         return $this->internalName;
     }
@@ -88,7 +88,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @return string
      */
-    public function getContext()
+    public function getContext(): ?string
     {
         return $this->context;
     }
@@ -104,7 +104,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @return string
      */
-    public function getWidgetTemplate()
+    public function getWidgetTemplate(): ?string
     {
         return $this->widgetTemplate;
     }
@@ -120,7 +120,7 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     /**
      * @return array
      */
-    public function getConfig()
+    public function getConfig(): ?array
     {
         return $this->config;
     }

@@ -31,7 +31,7 @@ class PageTemplate implements PageTemplateInterface
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->name;
     }
@@ -51,7 +51,7 @@ class PageTemplate implements PageTemplateInterface
     /**
      * @return array
      */
-    public function getRows()
+    public function getRows(): ?array
     {
         return $this->rows;
     }
@@ -71,7 +71,7 @@ class PageTemplate implements PageTemplateInterface
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): ?string
     {
         return $this->templatePath;
     }

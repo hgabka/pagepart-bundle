@@ -34,7 +34,7 @@ class PagePartEvent extends Event
     /**
      * @return PagePartInterface
      */
-    public function getPagePart()
+    public function getPagePart(): PagePartInterface
     {
         return $this->pagePart;
     }
@@ -50,7 +50,7 @@ class PagePartEvent extends Event
     /**
      * @return Response
      */
-    public function getResponse()
+    public function getResponse(): Response
     {
         return $this->response;
     }

@@ -7,25 +7,25 @@ interface PagePartAdminConfiguratorInterface
     /**
      * @return array
      */
-    public function getPossiblePagePartTypes();
+    public function getPossiblePagePartTypes(): ?array;
 
     /**
      * @return string
      */
-    public function getName();
+    public function getName(): ?string;
 
     /**
      * @return string
      */
-    public function getContext();
+    public function getContext(): ?string;
 
     /**
      * @return string
      */
-    public function getConfig();
+    public function getConfig(): ?array;
 
     /**
      * @return string
      */
-    public function getWidgetTemplate();
+    public function getWidgetTemplate(): ?string;
 }
