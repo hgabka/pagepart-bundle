@@ -9,6 +9,8 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 
 /**
  * PageTemplateConfigurationRepository.
+ *
+ * @extends EntityRepository<PageTemplateConfiguration>
  */
 class PageTemplateConfigurationRepository extends EntityRepository
 {
