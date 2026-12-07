@@ -37,7 +37,6 @@ class Region
      * @param number $span
      * @param string $template
      * @param array  $children
-     * @param mixed  $rows
      */
     public function __construct($name, $span, $template = null, $children = [], $rows = [])
     {
@@ -48,20 +47,15 @@ class Region
         $this->setRows($rows);
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
     }
 
     /**
-     * @param string $name
-     *
      * @return Region
      */
-    public function setName($name): static
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -88,20 +82,15 @@ class Region
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemplate(): ?string
     {
         return $this->template;
     }
 
     /**
-     * @param string $template
-     *
      * @return Region
      */
-    public function setTemplate($template): static
+    public function setTemplate(?string $template): static
     {
         $this->template = $template;
 
@@ -121,7 +110,7 @@ class Region
      *
      * @return Region
      */
-    public function setChildren($children): static
+    public function setChildren(array $children): static
     {
         $this->children = $children;
 
@@ -141,7 +130,7 @@ class Region
      *
      * @return Region
      */
-    public function setRows($rows): static
+    public function setRows(array $rows): static
     {
         $this->rows = $rows;
 

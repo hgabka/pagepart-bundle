@@ -52,9 +52,6 @@ class HeaderPagePart extends AbstractPagePart
         return $this->title;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultView(): string
     {
         return '@HgabkaPagePart/HeaderPagePart/view.html.twig';

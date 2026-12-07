@@ -22,10 +22,6 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
     /** @var HgabkaUtils */
     private $utils;
 
-    /**
-     * @param KernelInterface $kernel
-     * @param array           $presets
-     */
     public function __construct(KernelInterface $kernel, HgabkaUtils $utils, array $presets = [])
     {
         $this->kernel = $kernel;

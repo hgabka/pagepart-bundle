@@ -26,11 +26,6 @@ abstract class AbstractPagePart implements PagePartInterface
         return $this->id;
     }
 
-    /**
-     * @param int $id
-     *
-     * @return AbstractPagePart
-     */
     public function setId(?int $id): self
     {
         $this->id = $id;
@@ -41,8 +36,6 @@ abstract class AbstractPagePart implements PagePartInterface
     /**
      * In most cases, the backend view will not differ from the default one.
      * Also, this implementation guarantees backwards compatibility.
-     *
-     * @return string
      */
     public function getAdminView(): ?string
     {
@@ -52,8 +45,6 @@ abstract class AbstractPagePart implements PagePartInterface
     /**
      * Use this method to override the default view for a specific page type.
      * Also, this implementation guarantees backwards compatibility.
-     *
-     * @return string
      */
     public function getView(?HasPagePartsInterface $page = null): ?string
     {

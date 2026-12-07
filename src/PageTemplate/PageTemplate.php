@@ -28,29 +28,21 @@ class PageTemplate implements PageTemplateInterface
      */
     protected $rows;
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
     }
 
     /**
-     * @param string $name
-     *
      * @return PageTemplate
      */
-    public function setName($name): static
+    public function setName(string $name): static
     {
         $this->name = $name;
 
         return $this;
     }
 
-    /**
-     * @return array|null
-     */
     public function getRows(): ?array
     {
         return $this->rows;
@@ -68,20 +60,15 @@ class PageTemplate implements PageTemplateInterface
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemplate(): ?string
     {
         return $this->templatePath;
     }
 
     /**
-     * @param string $templatePath
-     *
      * @return PageTemplate
      */
-    public function setTemplate($templatePath): static
+    public function setTemplate(string $templatePath): static
     {
         $this->templatePath = $templatePath;
 

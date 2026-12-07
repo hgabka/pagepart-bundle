@@ -65,15 +65,6 @@ class PageTemplateWidget extends FormWidget
      */
     private $pagePartAdminConfigurations = [];
 
-    /**
-     * @param HasPageTemplateInterface                 $page
-     * @param Request                                  $request
-     * @param EntityManagerInterface                   $em
-     * @param PagePartAdminFactory                     $pagePartAdminFactory
-     * @param PageTemplateConfigurationReaderInterface $templateReader
-     * @param PagePartConfigurationReaderInterface     $pagePartReader
-     * @param PageTemplateConfigurationService         $pageTemplateConfigurationService
-     */
     public function __construct(
         HasPageTemplateInterface $page,
         Request $request,
@@ -135,9 +126,6 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
-    /**
-     * @param Request $request
-     */
     public function bindRequest(Request $request): void
     {
         $configurationname = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'pagetemplate_template');
@@ -158,11 +146,6 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
-    /**
-     * @param FormView $formView
-     *
-     * @return array
-     */
     public function getFormErrors(FormView $formView): array
     {
         $errors = [];
@@ -174,20 +157,15 @@ class PageTemplateWidget extends FormWidget
         return $errors;
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string
     {
         return '@HgabkaPagePart/FormWidgets/PageTemplateWidget/widget.html.twig';
     }
 
     /**
-     * @param string $name
-     *
      * @return PagePartAdmin|null
      */
-    public function getFormWidget($name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
+    public function getFormWidget(string $name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
     {
         if (\array_key_exists($name, $this->widgets)) {
             return $this->widgets[$name];
@@ -196,11 +174,6 @@ class PageTemplateWidget extends FormWidget
         return null;
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return array
-     */
     public function getExtraParams(Request $request): array
     {
         return [];
@@ -209,7 +182,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Region $region The region
      */
-    private function processRegion($region): void
+    private function processRegion(Region $region): void
     {
         if (\count($region->getChildren())) {
             foreach ($region->getChildren() as $child) {
@@ -223,7 +196,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Region $region The region
      */
-    private function loadWidgets($region): void
+    private function loadWidgets(Region $region): void
     {
         $pagePartAdminConfiguration = null;
         foreach ($this->pagePartAdminConfigurations as $ppac) {

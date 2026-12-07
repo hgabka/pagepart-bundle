@@ -14,9 +14,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
 {
     private $usesExtendedPagePartChooser = false;
 
-    /**
-     * @return array
-     */
     public function getFunctions(): array
     {
         return [
@@ -76,7 +73,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
      * Set usesExtendedPagePartChooser.
      *
      * @param usesExtendedPagePartChooser the value to set
-     * @param mixed $usesExtendedPagePartChooser
      */
     public function setUsesExtendedPagePartChooser($usesExtendedPagePartChooser): void
     {

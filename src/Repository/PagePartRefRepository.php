@@ -2,7 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Repository;
 
-use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
@@ -24,10 +24,8 @@ class PagePartRefRepository extends EntityRepository
      * @param int                   $sequencenumber     The sequence numer
      * @param string                $context            The context
      * @param bool                  $pushOtherPageParts Push other pageparts (sequence + 1)
-     *
-     * @return PagePartRef
      */
-    public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, $sequencenumber, $context = 'main', $pushOtherPageParts = true): \Hgabka\PagePartBundle\Entity\PagePartRef
+    public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): \Hgabka\PagePartBundle\Entity\PagePartRef
     {
         if ($pushOtherPageParts) {
             $pagepartrefs = $this->getPagePartRefs($page, $context);
@@ -60,7 +58,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartRef[]
      */
-    public function getPagePartRefs(HasPagePartsInterface $page, $context = 'main'): array
+    public function getPagePartRefs(HasPagePartsInterface $page, string $context = 'main'): array
     {
         return $this->findBy([
             'pageId' => $page->getId(),
@@ -75,7 +73,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartInterface[]
      */
-    public function getPageParts(HasPagePartsInterface $page, $context = 'main'): array
+    public function getPageParts(HasPagePartsInterface $page, string $context = 'main'): array
     {
         $pagepartrefs = $this->getPagePartRefs($page, $context);
 
@@ -118,7 +116,7 @@ class PagePartRefRepository extends EntityRepository
      * @param HasPagePartsInterface $toPage   The page to where you want to copy the pageparts
      * @param string                $context  The pagepart context
      */
-    public function copyPageParts(EntityManager $em, HasPagePartsInterface $fromPage, HasPagePartsInterface $toPage, $context = 'main'): void
+    public function copyPageParts(EntityManagerInterface $em, HasPagePartsInterface $fromPage, HasPagePartsInterface $toPage, string $context = 'main'): void
     {
         $fromPageParts = $this->getPageParts($fromPage, $context);
         $sequenceNumber = 1;
@@ -139,10 +137,8 @@ class PagePartRefRepository extends EntityRepository
      * @param HasPagePartsInterface $page              The page
      * @param string                $pagepartClassname The classname of the pagepart
      * @param string                $context           The context
-     *
-     * @return mixed
      */
-    public function countPagePartsOfType(HasPagePartsInterface $page, $pagepartClassname, $context = 'main'): mixed
+    public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, ?string $context = 'main'): mixed
     {
         $em = $this->getEntityManager();
         $pageClassname = ClassLookup::getClass($page);
@@ -165,10 +161,8 @@ class PagePartRefRepository extends EntityRepository
      *
      * @param HasPagePartsInterface $page    The page
      * @param string                $context The context
-     *
-     * @return bool
      */
-    public function hasPageParts(HasPagePartsInterface $page, $context = 'main'): bool
+    public function hasPageParts(HasPagePartsInterface $page, string $context = 'main'): bool
     {
         $em = $this->getEntityManager();
         $pageClassname = ClassLookup::getClass($page);
@@ -191,7 +185,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartInterface|null
      */
-    public function getPagePart($id, $context, $sequenceNumber): ?object
+    public function getPagePart(int $id, string $context, int $sequenceNumber): ?object
     {
         $ppRef = $this->find($id);
         if (null === $ppRef) {

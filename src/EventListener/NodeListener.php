@@ -59,9 +59,6 @@ class NodeListener
         $this->pageTemplateConfiguratiorService = $pageTemplateConfiguratiorService;
     }
 
-    /**
-     * @param AdaptFormEvent $event
-     */
     public function adaptForm(AdaptFormEvent $event): void
     {
         $page = $event->getPage();

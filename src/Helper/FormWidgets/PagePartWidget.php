@@ -78,9 +78,6 @@ class PagePartWidget extends FormWidget
         $this->pagePartAdmin->adaptForm($builder);
     }
 
-    /**
-     * @param Request $request
-     */
     public function bindRequest(Request $request): void
     {
         parent::bindRequest($request);
@@ -98,11 +95,6 @@ class PagePartWidget extends FormWidget
         $this->pagePartAdmin->persist($this->request);
     }
 
-    /**
-     * @param FormView $formView
-     *
-     * @return array
-     */
     public function getFormErrors(FormView $formView): array
     {
         $errors = parent::getFormErrors($formView);
@@ -116,19 +108,11 @@ class PagePartWidget extends FormWidget
         return $errors;
     }
 
-    /**
-     * @return PagePartAdmin|null
-     */
     public function getPagePartAdmin(): ?PagePartAdmin
     {
         return $this->pagePartAdmin;
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return array
-     */
     public function getExtraParams(Request $request): array
     {
         $params = [];
@@ -140,9 +124,6 @@ class PagePartWidget extends FormWidget
         return $params;
     }
 
-    /**
-     * @return PagePartAdminConfiguratorInterface
-     */
     public function getPagePartAdminConfigurator(): PagePartAdminConfiguratorInterface
     {
         return $this->pagePartAdminConfigurator;

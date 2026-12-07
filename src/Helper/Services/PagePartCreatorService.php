@@ -47,8 +47,6 @@ class PagePartCreatorService
 
     /**
      * Sets the EntityManager dependency.
-     *
-     * @param EntityManagerInterface $em
      */
     public function setEntityManager(EntityManagerInterface $em): void
     {
@@ -60,9 +58,6 @@ class PagePartCreatorService
         $this->nodeRepo = $em->getRepository(Node::class);
     }
 
-    /**
-     * @return EntityManagerInterface|null
-     */
     public function getEntityManager(): ?EntityManagerInterface
     {
         return $this->em;
@@ -87,7 +82,7 @@ class PagePartCreatorService
      *                                                It won't override pageparts but it will rather inject itself in that position and
      *                                                push the other pageparts down.
      */
-    public function addPagePartToPage($nodeOrInternalName, PagePartInterface $pagePart, $language, $context = 'main', $position = null): void
+    public function addPagePartToPage($nodeOrInternalName, PagePartInterface $pagePart, string $language, string $context = 'main', $position = null): void
     {
         // Find the correct page instance.
         $node = $this->getNode($nodeOrInternalName);
@@ -133,7 +128,7 @@ class PagePartCreatorService
      *
      * @throws \LogicException
      */
-    public function addPagePartsToPage($nodeOrInternalName, array $structure, $language): void
+    public function addPagePartsToPage($nodeOrInternalName, array $structure, string $language): void
     {
         $node = $this->getNode($nodeOrInternalName);
 
@@ -168,10 +163,8 @@ class PagePartCreatorService
 
     /**
      * @param mixed(Node|string) $nodeOrInternalName
-     * @param string $language
-     * @param string $templateName
      */
-    public function setPageTemplate($nodeOrInternalName, $language, $templateName): void
+    public function setPageTemplate($nodeOrInternalName, string $language, string $templateName): void
     {
         $node = $this->getNode($nodeOrInternalName);
         /** @var $translation NodeTranslation */
@@ -207,7 +200,7 @@ class PagePartCreatorService
      *
      * @return callable the function that will instantiate a pagepart
      */
-    public function getCreatorArgumentsForPagePartAndProperties($pagePartClassName, ?array $setters = null)
+    public function getCreatorArgumentsForPagePartAndProperties(string $pagePartClassName, ?array $setters = null)
     {
         return function () use ($pagePartClassName, $setters) {
             $pp = new $pagePartClassName();
