@@ -5,27 +5,27 @@ namespace Hgabka\PagePartBundle\PagePartAdmin;
 interface PagePartAdminConfiguratorInterface
 {
     /**
-     * @return array
+     * @return array|null
      */
-    public function getPossiblePagePartTypes();
+    public function getPossiblePagePartTypes(): ?array;
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName();
+    public function getName(): ?string;
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getContext();
+    public function getContext(): ?string;
 
     /**
-     * @return string
+     * @return array|null
      */
-    public function getConfig();
+    public function getConfig(): ?array;
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getWidgetTemplate();
+    public function getWidgetTemplate(): ?string;
 }

@@ -215,7 +215,7 @@ class FakePage implements HasPagePartsInterface, EntityInterface
         return $this;
     }
 
-    public function getPagePartAdminConfigurations()
+    public function getPagePartAdminConfigurations(): array
     {
         return [];
     }

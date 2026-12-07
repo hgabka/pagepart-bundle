@@ -14,5 +14,5 @@ interface HasPagePartsInterface
     /**
      * @return (PagePartAdminConfiguratorInterface|string)[]
      */
-    public function getPagePartAdminConfigurations();
+    public function getPagePartAdminConfigurations(): array;
 }

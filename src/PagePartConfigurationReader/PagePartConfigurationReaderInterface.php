@@ -14,7 +14,7 @@ interface PagePartConfigurationReaderInterface
      *
      * @return AbstractPagePartAdminConfigurator[]
      */
-    public function getPagePartAdminConfigurators(HasPagePartsInterface $page);
+    public function getPagePartAdminConfigurators(HasPagePartsInterface $page): array;
 
     /**
      * @param HasPagePartsInterface $page
@@ -23,5 +23,5 @@ interface PagePartConfigurationReaderInterface
      *
      * @return string[]
      */
-    public function getPagePartContexts(HasPagePartsInterface $page);
+    public function getPagePartContexts(HasPagePartsInterface $page): array;
 }

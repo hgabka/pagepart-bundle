@@ -187,3 +187,11 @@ csoportosítva; az oldalsablon régiói is benne vannak.
 ## 8.2.0: `\DateTimeImmutable` (nem visszafelé kompatibilis)
 
 A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ezért a mezők `datetime_immutable` típusúak lettek (az SQL oszloptípus ugyanaz, migráció nem kell). Az `Entity\PagePartRef` `getCreated()`/`setCreated()` és `getUpdated()`/`setUpdated()` metódusa `\DateTimeImmutable`-t ad, illetve vár. A `hgabka/utils-bundle` és a `hgabka/media-bundle` minimum verziója `^8.2`.
+
+## 8.3.0: visszatérési típusok (az interfészeken is)
+
+- A korábban típus nélküli metódusok közül 50 natív visszatérési típust kapott (63 → 13 típus nélküli), az interfészeken is. **Aki ezeket az interfészeket implementálja vagy az osztályokat örökli és felülírja, annak a metódusnak kompatibilis visszatérési típust kell adnia.** A hgabka projektekben ilyen implementáció csak a `HasPageTemplateInterface::getPageTemplates()` és a `HasPagePartsInterface::getPagePartAdminConfigurations()` oldal-osztályokban van, ezek mind `: array`-t adnak (48 osztály a portfolio-ban, bap-sf8-ban, autowallis-sf8-ban, tranzit-sf8-ban és sf8scratch-ben).
+- Új interfész-típusok: `HasPageTemplateInterface::getPageTemplates(): array`, `HasPagePartsInterface::getPagePartAdminConfigurations(): array`, `PageTemplateConfigurationReaderInterface::getPageTemplates(): array`, `PageTemplateConfigurationParserInterface::parse(): PageTemplateInterface`, `PagePartConfigurationParserInterface::parse(): PagePartAdminConfiguratorInterface`, `PagePartConfigurationReaderInterface::getPagePartAdminConfigurators()` és `getPagePartContexts(): array`.
+- Nullable, mert a mögöttes tulajdonság beállításig `null`: `PageTemplateInterface::getName(): ?string`, `getRows(): ?array`, `getTemplate(): ?string`, `PagePartAdminConfiguratorInterface::getPossiblePagePartTypes(): ?array`, `getName(): ?string`, `getContext(): ?string`, `getConfig(): ?array` (a docblock tévesen `string`-et írt), `getWidgetTemplate(): ?string`, ugyanígy `PagePartAdmin::getName(): ?string` és `getConfig(): ?array`.
+- `PagePartAdmin::getPage()` mostantól `HasPagePartsInterface`-t ad (a docblock `EntityInterface`-t írt, a tulajdonság viszont `HasPagePartsInterface`).
+- A típusok a docblockokból jönnek, de csak ahol a PHPStan (9-es szint, Doctrine-bővítménnyel) nem talált ellentmondást a kóddal.

@@ -22,7 +22,7 @@ class PagePartConfigurationReaderTest extends TestCase
                 return 1;
             }
 
-            public function getPagePartAdminConfigurations()
+            public function getPagePartAdminConfigurations(): array
             {
                 return $this->configurations;
             }

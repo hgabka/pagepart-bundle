@@ -69,7 +69,7 @@ class PagePartTwigExtension extends AbstractExtension
      *
      * @return PagePartInterface[]
      */
-    public function getPageParts(HasPagePartsInterface $page, $context = 'main')
+    public function getPageParts(HasPagePartsInterface $page, $context = 'main'): array
     {
         // @var $entityRepository PagePartRefRepository
         $entityRepository = $this->em->getRepository(PagePartRef::class);

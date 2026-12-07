@@ -5,17 +5,17 @@ namespace Hgabka\PagePartBundle\PageTemplate;
 interface PageTemplateInterface
 {
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName();
+    public function getName(): ?string;
 
     /**
-     * @return Row[]
+     * @return Row[]|null
      */
-    public function getRows();
+    public function getRows(): ?array;
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTemplate();
+    public function getTemplate(): ?string;
 }

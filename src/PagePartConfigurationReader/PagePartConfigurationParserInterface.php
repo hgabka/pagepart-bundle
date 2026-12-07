@@ -16,5 +16,5 @@ interface PagePartConfigurationParserInterface
      *
      * @return PagePartAdminConfiguratorInterface
      */
-    public function parse($name, array $existing = []);
+    public function parse($name, array $existing = []): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 }

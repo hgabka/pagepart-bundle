@@ -57,7 +57,7 @@ class PageTemplateTwigExtension extends AbstractExtension
     /**
      * @param HasPageTemplateInterface $page The page
      *
-     * @return string
+     * @return string|null
      */
     public function getPageTemplate(HasPageTemplateInterface $page): ?string
     {
@@ -72,7 +72,7 @@ class PageTemplateTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderPageTemplateConfiguration(\Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = [])
+    public function renderPageTemplateConfiguration(\Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);
 

@@ -95,9 +95,9 @@ class PagePartAdmin
     }
 
     /**
-     * @return EntityInterface
+     * @return HasPagePartsInterface
      */
-    public function getPage()
+    public function getPage(): HasPagePartsInterface
     {
         return $this->page;
     }
@@ -258,7 +258,7 @@ class PagePartAdmin
     /**
      * @return null|string
      */
-    public function getContext()
+    public function getContext(): ?string
     {
         return $this->context;
     }
@@ -300,17 +300,17 @@ class PagePartAdmin
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->configurator->getName();
     }
 
     /**
-     * @return string
+     * @return array|null
      */
-    public function getConfig()
+    public function getConfig(): ?array
     {
         return $this->configurator->getConfig();
     }
@@ -318,7 +318,7 @@ class PagePartAdmin
     /**
      * @return array
      */
-    public function getPagePartMap()
+    public function getPagePartMap(): array
     {
         return $this->pageParts;
     }
@@ -328,7 +328,7 @@ class PagePartAdmin
      *
      * @return string
      */
-    public function getType(PagePartInterface $pagepart)
+    public function getType(PagePartInterface $pagepart): string
     {
         $possiblePagePartTypes = $this->configurator->getPossiblePagePartTypes();
         foreach ($possiblePagePartTypes as &$pageparttype) {

@@ -29,9 +29,9 @@ class PageTemplate implements PageTemplateInterface
     protected $rows;
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->name;
     }
@@ -49,9 +49,9 @@ class PageTemplate implements PageTemplateInterface
     }
 
     /**
-     * @return array
+     * @return array|null
      */
-    public function getRows()
+    public function getRows(): ?array
     {
         return $this->rows;
     }
@@ -69,9 +69,9 @@ class PageTemplate implements PageTemplateInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTemplate()
+    public function getTemplate(): ?string
     {
         return $this->templatePath;
     }

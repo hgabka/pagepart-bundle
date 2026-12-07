@@ -36,7 +36,7 @@ class PageTemplateConfigurationService
      *
      * @return PageTemplateInterface[]
      */
-    public function getPageTemplates(HasPageTemplateInterface $page)
+    public function getPageTemplates(HasPageTemplateInterface $page): array
     {
         return $this->reader->getPageTemplates($page);
     }
@@ -46,7 +46,7 @@ class PageTemplateConfigurationService
      *
      * @return PageTemplateConfiguration
      */
-    public function findOrCreateFor(HasPageTemplateInterface $page)
+    public function findOrCreateFor(HasPageTemplateInterface $page): PageTemplateConfiguration
     {
         $pageTemplateConfiguration = $this->repo->findFor($page);
 

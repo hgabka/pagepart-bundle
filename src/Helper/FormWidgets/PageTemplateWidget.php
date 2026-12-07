@@ -112,7 +112,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @return PageTemplateInterface[]
      */
-    public function getPageTemplates()
+    public function getPageTemplates(): array
     {
         return $this->pageTemplates;
     }
@@ -163,7 +163,7 @@ class PageTemplateWidget extends FormWidget
      *
      * @return array
      */
-    public function getFormErrors(FormView $formView)
+    public function getFormErrors(FormView $formView): array
     {
         $errors = [];
 
@@ -177,7 +177,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return '@HgabkaPagePart/FormWidgets/PageTemplateWidget/widget.html.twig';
     }
@@ -185,7 +185,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param string $name
      *
-     * @return PagePartAdmin
+     * @return PagePartAdmin|null
      */
     public function getFormWidget($name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
     {
@@ -201,7 +201,7 @@ class PageTemplateWidget extends FormWidget
      *
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         return [];
     }
