@@ -61,9 +61,9 @@ class PagePartCreatorService
     }
 
     /**
-     * @return EntityManagerInterface
+     * @return EntityManagerInterface|null
      */
-    public function getEntityManager(): EntityManagerInterface
+    public function getEntityManager(): ?EntityManagerInterface
     {
         return $this->em;
     }

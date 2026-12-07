@@ -117,9 +117,9 @@ class PagePartWidget extends FormWidget
     }
 
     /**
-     * @return PagePartAdmin
+     * @return PagePartAdmin|null
      */
-    public function getPagePartAdmin(): PagePartAdmin
+    public function getPagePartAdmin(): ?PagePartAdmin
     {
         return $this->pagePartAdmin;
     }

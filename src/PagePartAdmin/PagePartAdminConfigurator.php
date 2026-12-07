@@ -70,9 +70,9 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getInternalName(): string
+    public function getInternalName(): ?string
     {
         return $this->internalName;
     }
