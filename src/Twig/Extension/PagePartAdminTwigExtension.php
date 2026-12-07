@@ -45,7 +45,7 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      * @return string The html markup
      */
-    public function renderWidget(Environment $env, PagePartAdmin $ppAdmin, $form = null, array $parameters = [], $templateName = null)
+    public function renderWidget(Environment $env, PagePartAdmin $ppAdmin, $form = null, array $parameters = [], $templateName = null): string
     {
         if (null === $templateName) {
             $templateName = '@HgabkaPagePart/PagePartAdminTwigExtension/widget.html.twig';
@@ -78,7 +78,7 @@ class PagePartAdminTwigExtension extends AbstractExtension
      * @param usesExtendedPagePartChooser the value to set
      * @param mixed $usesExtendedPagePartChooser
      */
-    public function setUsesExtendedPagePartChooser($usesExtendedPagePartChooser)
+    public function setUsesExtendedPagePartChooser($usesExtendedPagePartChooser): void
     {
         $this->usesExtendedPagePartChooser = $usesExtendedPagePartChooser;
     }

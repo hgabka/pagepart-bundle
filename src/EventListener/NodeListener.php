@@ -62,7 +62,7 @@ class NodeListener
     /**
      * @param AdaptFormEvent $event
      */
-    public function adaptForm(AdaptFormEvent $event)
+    public function adaptForm(AdaptFormEvent $event): void
     {
         $page = $event->getPage();
         $tabPane = $event->getTabPane();

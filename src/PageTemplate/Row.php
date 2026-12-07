@@ -31,7 +31,7 @@ class Row
     /**
      * @param array $regions
      */
-    public function setRegions(array $regions)
+    public function setRegions(array $regions): void
     {
         $this->regions = $regions;
     }

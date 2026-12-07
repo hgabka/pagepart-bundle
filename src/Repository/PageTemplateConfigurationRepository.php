@@ -17,7 +17,7 @@ class PageTemplateConfigurationRepository extends EntityRepository
      *
      * @return PageTemplateConfiguration
      */
-    public function findFor(HasPageTemplateInterface $page)
+    public function findFor(HasPageTemplateInterface $page): ?object
     {
         return $this->findOneBy(['pageId' => $page->getId(), 'pageEntityName' => ClassLookup::getClass($page)]);
     }

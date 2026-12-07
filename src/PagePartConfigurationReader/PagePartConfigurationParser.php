@@ -43,7 +43,7 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
      *
      * @return PagePartAdminConfiguratorInterface
      */
-    public function parse($name, array $existing = [])
+    public function parse($name, array $existing = []): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator
     {
         if (\in_array($name, $this->stack, true)) {
             throw new \RuntimeException(sprintf('Recursion detected when parsing %s -> %s', implode(' -> ', $this->stack), $name));

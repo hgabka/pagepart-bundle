@@ -50,7 +50,7 @@ class PagePartCreatorService
      *
      * @param EntityManagerInterface $em
      */
-    public function setEntityManager(EntityManagerInterface $em)
+    public function setEntityManager(EntityManagerInterface $em): void
     {
         $this->em = $em;
         // Because these repositories are shared between the different functions it's
@@ -87,7 +87,7 @@ class PagePartCreatorService
      *                                                It won't override pageparts but it will rather inject itself in that position and
      *                                                push the other pageparts down.
      */
-    public function addPagePartToPage($nodeOrInternalName, PagePartInterface $pagePart, $language, $context = 'main', $position = null)
+    public function addPagePartToPage($nodeOrInternalName, PagePartInterface $pagePart, $language, $context = 'main', $position = null): void
     {
         // Find the correct page instance.
         $node = $this->getNode($nodeOrInternalName);
@@ -133,7 +133,7 @@ class PagePartCreatorService
      *
      * @throws \LogicException
      */
-    public function addPagePartsToPage($nodeOrInternalName, array $structure, $language)
+    public function addPagePartsToPage($nodeOrInternalName, array $structure, $language): void
     {
         $node = $this->getNode($nodeOrInternalName);
 
@@ -171,7 +171,7 @@ class PagePartCreatorService
      * @param string $language
      * @param string $templateName
      */
-    public function setPageTemplate($nodeOrInternalName, $language, $templateName)
+    public function setPageTemplate($nodeOrInternalName, $language, $templateName): void
     {
         $node = $this->getNode($nodeOrInternalName);
         /** @var $translation NodeTranslation */

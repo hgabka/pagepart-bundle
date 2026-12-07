@@ -61,7 +61,7 @@ class Region
      *
      * @return Region
      */
-    public function setName($name)
+    public function setName($name): static
     {
         $this->name = $name;
 
@@ -81,7 +81,7 @@ class Region
      *
      * @return Region
      */
-    public function setSpan($span)
+    public function setSpan($span): static
     {
         $this->span = $span;
 
@@ -101,7 +101,7 @@ class Region
      *
      * @return Region
      */
-    public function setTemplate($template)
+    public function setTemplate($template): static
     {
         $this->template = $template;
 
@@ -121,7 +121,7 @@ class Region
      *
      * @return Region
      */
-    public function setChildren($children)
+    public function setChildren($children): static
     {
         $this->children = $children;
 
@@ -141,7 +141,7 @@ class Region
      *
      * @return Region
      */
-    public function setRows($rows)
+    public function setRows($rows): static
     {
         $this->rows = $rows;
 

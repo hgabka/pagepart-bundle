@@ -128,7 +128,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder)
+    public function buildForm(FormBuilderInterface $builder): void
     {
         foreach ($this->widgets as $widget) {
             $widget->buildForm($builder);
@@ -138,7 +138,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Request $request
      */
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         $configurationname = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'pagetemplate_template');
         $this->pageTemplateConfiguration->setPageTemplate($configurationname);
@@ -150,7 +150,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param EntityManager $em The entity manager
      */
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         $em->persist($this->pageTemplateConfiguration);
         foreach ($this->widgets as $widget) {
@@ -187,7 +187,7 @@ class PageTemplateWidget extends FormWidget
      *
      * @return PagePartAdmin
      */
-    public function getFormWidget($name)
+    public function getFormWidget($name): ?\Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget
     {
         if (\array_key_exists($name, $this->widgets)) {
             return $this->widgets[$name];
@@ -209,7 +209,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Region $region The region
      */
-    private function processRegion($region)
+    private function processRegion($region): void
     {
         if (\count($region->getChildren())) {
             foreach ($region->getChildren() as $child) {
@@ -223,7 +223,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @param Region $region The region
      */
-    private function loadWidgets($region)
+    private function loadWidgets($region): void
     {
         $pagePartAdminConfiguration = null;
         foreach ($this->pagePartAdminConfigurations as $ppac) {

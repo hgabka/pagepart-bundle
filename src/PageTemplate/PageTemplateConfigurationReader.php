@@ -26,7 +26,7 @@ class PageTemplateConfigurationReader implements PageTemplateConfigurationReader
      *
      * @return PageTemplateInterface[]
      */
-    public function getPageTemplates(HasPageTemplateInterface $page)
+    public function getPageTemplates(HasPageTemplateInterface $page): array
     {
         $pageTemplates = [];
         foreach ($page->getPageTemplates() as $pageTemplate) {

@@ -25,7 +25,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartRef
      */
-    public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, $sequencenumber, $context = 'main', $pushOtherPageParts = true)
+    public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, $sequencenumber, $context = 'main', $pushOtherPageParts = true): \Hgabka\PagePartBundle\Entity\PagePartRef
     {
         if ($pushOtherPageParts) {
             $pagepartrefs = $this->getPagePartRefs($page, $context);
@@ -58,7 +58,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartRef[]
      */
-    public function getPagePartRefs(HasPagePartsInterface $page, $context = 'main')
+    public function getPagePartRefs(HasPagePartsInterface $page, $context = 'main'): array
     {
         return $this->findBy([
             'pageId' => $page->getId(),
@@ -73,7 +73,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartInterface[]
      */
-    public function getPageParts(HasPagePartsInterface $page, $context = 'main')
+    public function getPageParts(HasPagePartsInterface $page, $context = 'main'): array
     {
         $pagepartrefs = $this->getPagePartRefs($page, $context);
 
@@ -116,7 +116,7 @@ class PagePartRefRepository extends EntityRepository
      * @param HasPagePartsInterface $toPage   The page to where you want to copy the pageparts
      * @param string                $context  The pagepart context
      */
-    public function copyPageParts(EntityManager $em, HasPagePartsInterface $fromPage, HasPagePartsInterface $toPage, $context = 'main')
+    public function copyPageParts(EntityManager $em, HasPagePartsInterface $fromPage, HasPagePartsInterface $toPage, $context = 'main'): void
     {
         $fromPageParts = $this->getPageParts($fromPage, $context);
         $sequenceNumber = 1;
@@ -140,7 +140,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return mixed
      */
-    public function countPagePartsOfType(HasPagePartsInterface $page, $pagepartClassname, $context = 'main')
+    public function countPagePartsOfType(HasPagePartsInterface $page, $pagepartClassname, $context = 'main'): mixed
     {
         $em = $this->getEntityManager();
         $pageClassname = ClassLookup::getClass($page);
@@ -166,7 +166,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return bool
      */
-    public function hasPageParts(HasPagePartsInterface $page, $context = 'main')
+    public function hasPageParts(HasPagePartsInterface $page, $context = 'main'): bool
     {
         $em = $this->getEntityManager();
         $pageClassname = ClassLookup::getClass($page);
@@ -189,7 +189,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return PagePartInterface|null
      */
-    public function getPagePart($id, $context, $sequenceNumber)
+    public function getPagePart($id, $context, $sequenceNumber): ?object
     {
         $ppRef = $this->find($id);
         if (null === $ppRef) {
