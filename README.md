@@ -183,3 +183,7 @@ csoportosítva; az oldalsablon régiói is benne vannak.
 * Saját normalizer a `PagePartNormalizerInterface`-t valósítja meg (autoconfigure, `hgabka_pagepart.normalizer` tag); az első, amelyik
   `supports()`-olja a pagepartot, nyer. A normalizer megkapja az oldalt is, így a listázó pagepartok az oldalból olvashatják az adataikat.
 * A `PagePartNormalizeEvent` (`hgabka_pagepart.normalize`) bármelyik eredményt módosíthatja.
+
+## 8.2.0: `\DateTimeImmutable` (nem visszafelé kompatibilis)
+
+A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ezért a mezők `datetime_immutable` típusúak lettek (az SQL oszloptípus ugyanaz, migráció nem kell). Az `Entity\PagePartRef` `getCreated()`/`setCreated()` és `getUpdated()`/`setUpdated()` metódusa `\DateTimeImmutable`-t ad, illetve vár. A `hgabka/utils-bundle` és a `hgabka/media-bundle` minimum verziója `^8.2`.
