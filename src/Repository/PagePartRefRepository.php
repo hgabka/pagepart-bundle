@@ -142,7 +142,7 @@ class PagePartRefRepository extends EntityRepository
      *
      * @return mixed
      */
-    public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, string $context = 'main'): mixed
+    public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, ?string $context = 'main'): mixed
     {
         $em = $this->getEntityManager();
         $pageClassname = ClassLookup::getClass($page);
