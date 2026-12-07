@@ -2,7 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping as ORM;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
@@ -37,16 +37,16 @@ class PagePartRef
     #[ORM\Column(name: 'page_part_entityname', type: 'string')]
     protected ?string $pagePartEntityname = null;
 
-    #[ORM\Column(name: 'created', type: 'datetime')]
-    protected ?DateTime $created = null;
+    #[ORM\Column(name: 'created', type: 'datetime_immutable')]
+    protected ?DateTimeImmutable $created = null;
 
-    #[ORM\Column(name: 'updated', type: 'datetime')]
-    protected ?DateTime $updated = null;
+    #[ORM\Column(name: 'updated', type: 'datetime_immutable')]
+    protected ?DateTimeImmutable $updated = null;
 
     public function __construct()
     {
-        $this->setCreated(new DateTime());
-        $this->setUpdated(new DateTime());
+        $this->setCreated(new DateTimeImmutable());
+        $this->setUpdated(new DateTimeImmutable());
     }
 
     public function __toString(): string
@@ -138,24 +138,24 @@ class PagePartRef
         return $this;
     }
 
-    public function getCreated(): ?DateTime
+    public function getCreated(): ?DateTimeImmutable
     {
         return $this->created;
     }
 
-    public function setCreated(?DateTime $created): self
+    public function setCreated(?DateTimeImmutable $created): self
     {
         $this->created = $created;
 
         return $this;
     }
 
-    public function getUpdated(): ?DateTime
+    public function getUpdated(): ?DateTimeImmutable
     {
         return $this->updated;
     }
 
-    public function setUpdated(?DateTime $updated): self
+    public function setUpdated(?DateTimeImmutable $updated): self
     {
         $this->updated = $updated;
 
@@ -165,7 +165,7 @@ class PagePartRef
     #[ORM\PreUpdate]
     public function setUpdatedValue(): self
     {
-        $this->setUpdated(new DateTime());
+        $this->setUpdated(new DateTimeImmutable());
 
         return $this;
     }
