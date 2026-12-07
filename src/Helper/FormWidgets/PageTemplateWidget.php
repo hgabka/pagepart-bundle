@@ -32,10 +32,7 @@ class PageTemplateWidget extends FormWidget
      */
     private array $widgets = [];
 
-    /**
-     * @var PageTemplateInterface[]
-     */
-    private $pageTemplates = [];
+private array $pageTemplates = [];
 
     /**
      * @var PagePartAdminConfiguratorInterface[]

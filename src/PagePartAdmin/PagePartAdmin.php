@@ -23,20 +23,14 @@ class PagePartAdmin
 {
     protected ?string $context = null;
 
-    /**
-     * @var PagePartInterface[]
-     */
-    protected $pageParts = [];
+protected array $pageParts = [];
 
     /**
      * @var PagePartRef[]
      */
     protected array $pagePartRefs = [];
 
-    /**
-     * @var PagePartInterface[]
-     */
-    protected $newPageParts = [];
+protected array $newPageParts = [];
 
     /**
      * @param PagePartAdminConfiguratorInterface $configurator The configurator
