@@ -14,17 +14,9 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 class PagePartAdminFactory
 {
     /**
-     * @var EventDispatcher
-     */
-    private $eventDispatcher;
-
-    /**
      * Constructor.
      */
-    public function __construct(EventDispatcherInterface $eventDispatcher)
-    {
-        $this->eventDispatcher = $eventDispatcher;
-    }
+    public function __construct(private EventDispatcherInterface $eventDispatcher) {}
 
     /**
      * @param PagePartAdminConfiguratorInterface $configurator The configurator

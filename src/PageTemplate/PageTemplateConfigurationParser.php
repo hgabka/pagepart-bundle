@@ -8,22 +8,11 @@ use Symfony\Component\Yaml\Yaml;
 
 class PageTemplateConfigurationParser implements PageTemplateConfigurationParserInterface
 {
-    /**
-     * @var KernelInterface
-     */
-    private $kernel;
-
-    private $presets = [];
-
-    /** @var HgabkaUtils */
-    private $utils;
-
-    public function __construct(KernelInterface $kernel, HgabkaUtils $utils, array $presets = [])
-    {
-        $this->kernel = $kernel;
-        $this->utils = $utils;
-        $this->presets = $presets;
-    }
+    public function __construct(
+        private KernelInterface $kernel,
+        private HgabkaUtils $utils,
+        private array $presets = [],
+    ) {}
 
     /**
      * This will read the $name file and parse it to the PageTemplate.

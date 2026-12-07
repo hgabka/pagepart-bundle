@@ -16,15 +16,7 @@ use Twig\TwigFunction;
  */
 class PagePartTwigExtension extends AbstractExtension
 {
-    /**
-     * @var EntityManager
-     */
-    protected $em;
-
-    public function __construct(EntityManager $em)
-    {
-        $this->em = $em;
-    }
+    public function __construct(protected EntityManager $em) {}
 
     public function getFunctions(): array
     {

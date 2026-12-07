@@ -23,25 +23,14 @@ class PagePartAdminController extends AbstractController
     /** @var PagePartConfigurationReader */
     protected $pagepartConfigurationReader;
 
-    /** @var FormFactoryInterface */
-    protected $formFactory;
-
-    /** @var EventDispatcherInterface */
-    protected $eventDispatcher;
-
-    /** @var bool */
-    protected $extended;
-
-    /** @var ManagerRegistry */
-    protected $doctrine;
-
-    public function __construct(PagePartConfigurationReader $pagePartConfigurationReader, FormFactoryInterface $formFactory, EventDispatcherInterface $eventDispatcher, ManagerRegistry $doctrine, bool $extended)
-    {
+    public function __construct(
+        PagePartConfigurationReader $pagePartConfigurationReader,
+        protected FormFactoryInterface $formFactory,
+        protected EventDispatcherInterface $eventDispatcher,
+        protected ManagerRegistry $doctrine,
+        protected bool $extended,
+    ) {
         $this->pagepartConfigurationReader = $pagePartConfigurationReader;
-        $this->formFactory = $formFactory;
-        $this->extended = $extended;
-        $this->eventDispatcher = $eventDispatcher;
-        $this->doctrine = $doctrine;
     }
 
     #[Route('/newPagePart', name: 'HgabkaPagePartBundle_admin_newpagepart')]

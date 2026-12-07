@@ -9,21 +9,10 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 
 class PageTemplateConfigurationService
 {
-    /**
-     * @var PageTemplateConfigurationRepository
-     */
-    private $repo;
-
-    /**
-     * @var PageTemplateConfigurationReaderInterface
-     */
-    private $reader;
-
-    public function __construct(PageTemplateConfigurationRepository $repo, PageTemplateConfigurationReaderInterface $reader)
-    {
-        $this->repo = $repo;
-        $this->reader = $reader;
-    }
+    public function __construct(
+        private PageTemplateConfigurationRepository $repo,
+        private PageTemplateConfigurationReaderInterface $reader,
+    ) {}
 
     /**
      * For convenience.

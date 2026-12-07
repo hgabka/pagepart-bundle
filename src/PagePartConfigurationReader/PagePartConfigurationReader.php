@@ -12,15 +12,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
      */
     protected $configurators = [];
 
-    /**
-     * @var PagePartConfigurationParserInterface
-     */
-    protected $parser;
-
-    public function __construct(PagePartConfigurationParserInterface $parser)
-    {
-        $this->parser = $parser;
-    }
+    public function __construct(protected PagePartConfigurationParserInterface $parser) {}
 
     /**
      * @throws \Exception

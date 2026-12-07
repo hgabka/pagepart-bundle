@@ -13,15 +13,7 @@ use Twig\TwigFunction;
  */
 class PageTemplateTwigExtension extends AbstractExtension
 {
-    /**
-     * @var PageTemplateConfigurationService
-     */
-    private $templateConfiguration;
-
-    public function __construct(PageTemplateConfigurationService $templateConfiguration)
-    {
-        $this->templateConfiguration = $templateConfiguration;
-    }
+    public function __construct(private PageTemplateConfigurationService $templateConfiguration) {}
 
     public function getFunctions(): array
     {

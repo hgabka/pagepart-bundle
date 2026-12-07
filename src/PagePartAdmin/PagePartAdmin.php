@@ -22,29 +22,9 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 class PagePartAdmin
 {
     /**
-     * @var PagePartAdminConfiguratorInterface
-     */
-    protected $configurator;
-
-    /**
-     * @var EntityManager|EntityManagerInterface
-     */
-    protected $em;
-
-    /**
-     * @var HasPagePartsInterface
-     */
-    protected $page;
-
-    /**
      * @var string
      */
     protected $context;
-
-    /**
-     * @var EventDispatcherInterfaceInterface
-     */
-    protected $eventDispatcher;
 
     /**
      * @var PagePartInterface[]
@@ -69,16 +49,16 @@ class PagePartAdmin
      *
      * @throws \InvalidArgumentException
      */
-    public function __construct(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, $context, EventDispatcherInterface $eventDispatcher)
-    {
+    public function __construct(
+        protected PagePartAdminConfiguratorInterface $configurator,
+        protected EntityManagerInterface $em,
+        protected HasPagePartsInterface $page,
+        $context,
+        protected EventDispatcherInterface $eventDispatcher,
+    ) {
         if (!($page instanceof EntityInterface)) {
             throw new \InvalidArgumentException('Page must be an instance of EntityInterface.');
         }
-
-        $this->configurator = $configurator;
-        $this->em = $em;
-        $this->page = $page;
-        $this->eventDispatcher = $eventDispatcher;
 
         if ($context) {
             $this->context = $context;
@@ -181,9 +161,7 @@ class PagePartAdmin
         }
     }
 
-    public function bindRequest(Request $request)
-    {
-    }
+    public function bindRequest(Request $request) {}
 
     public function adaptForm(FormBuilderInterface $formbuilder): void
     {
@@ -233,7 +211,7 @@ class PagePartAdmin
             if (isset($pagePart)) {
                 $this->eventDispatcher->dispatch(
                     new PagePartEvent($pagePart),
-                    Events::POST_PERSIST
+                    Events::POST_PERSIST,
                 );
             }
         }
@@ -264,7 +242,7 @@ class PagePartAdmin
                     $formPPCount = $entityRepository->countPagePartsOfType(
                         $this->page,
                         $possibleTypeData['class'],
-                        $this->configurator->getContext()
+                        $this->configurator->getContext(),
                     );
                     if ($formPPCount < $pageLimit) {
                         $result[] = $possibleTypeData;

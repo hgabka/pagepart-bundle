@@ -17,34 +17,9 @@ use Symfony\Component\HttpFoundation\Request;
 class PagePartWidget extends FormWidget
 {
     /**
-     * @var EntityManagerInterface
-     */
-    protected $em;
-
-    /**
-     * @var PagePartAdminFactory
-     */
-    protected $pagePartAdminFactory;
-
-    /**
      * @var PagePartAdmin
      */
     protected $pagePartAdmin;
-
-    /**
-     * @var HasNodeInterface
-     */
-    protected $page;
-
-    /**
-     * @var Request
-     */
-    protected $request;
-
-    /**
-     * @var PagePartAdminConfiguratorInterface
-     */
-    protected $pagePartAdminConfigurator;
 
     /**
      * @param HasPagePartsInterface              $page                      The page
@@ -53,15 +28,14 @@ class PagePartWidget extends FormWidget
      * @param PagePartAdminConfiguratorInterface $pagePartAdminConfigurator The page part admin configurator
      * @param PagePartAdminFactory               $pagePartAdminFactory      The page part admin factory
      */
-    public function __construct(HasPagePartsInterface $page, Request $request, EntityManagerInterface $em, PagePartAdminConfiguratorInterface $pagePartAdminConfigurator, PagePartAdminFactory $pagePartAdminFactory)
-    {
+    public function __construct(
+        protected HasPagePartsInterface $page,
+        protected Request $request,
+        protected EntityManagerInterface $em,
+        protected PagePartAdminConfiguratorInterface $pagePartAdminConfigurator,
+        protected PagePartAdminFactory $pagePartAdminFactory,
+    ) {
         parent::__construct();
-
-        $this->page = $page;
-        $this->em = $em;
-        $this->pagePartAdminFactory = $pagePartAdminFactory;
-        $this->request = $request;
-        $this->pagePartAdminConfigurator = $pagePartAdminConfigurator;
 
         $this->pagePartAdmin = $pagePartAdminFactory->createList($pagePartAdminConfigurator, $em, $page, null);
         $this->setTemplate('@HgabkaPagePart/FormWidgets/PagePartWidget/widget.html.twig');
