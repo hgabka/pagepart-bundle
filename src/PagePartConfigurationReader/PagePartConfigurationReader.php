@@ -2,8 +2,12 @@
 
 namespace Hgabka\PagePartBundle\PagePartConfigurationReader;
 
+use Exception;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
+
+use function in_array;
+use function is_string;
 
 class PagePartConfigurationReader implements PagePartConfigurationReaderInterface
 {
@@ -12,10 +16,12 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
      */
     protected array $configurators = [];
 
-    public function __construct(protected PagePartConfigurationParserInterface $parser) {}
+    public function __construct(protected PagePartConfigurationParserInterface $parser)
+    {
+    }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      *
      * @return PagePartAdminConfiguratorInterface[]
      */
@@ -25,13 +31,13 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
         foreach ($page->getPagePartAdminConfigurations() as $value) {
             if ($value instanceof PagePartAdminConfiguratorInterface) {
                 $pagePartAdminConfigurators[] = $value;
-            } elseif (\is_string($value) && isset($this->configurators[$value])) {
+            } elseif (is_string($value) && isset($this->configurators[$value])) {
                 $pagePartAdminConfigurators[] = $this->configurators[$value];
-            } elseif (\is_string($value)) {
+            } elseif (is_string($value)) {
                 $this->configurators[$value] = $this->parser->parse($value, $this->configurators);
                 $pagePartAdminConfigurators[] = $this->configurators[$value];
             } else {
-                throw new \Exception("don't know how to handle the pagePartAdminConfiguration " . \get_class($value));
+                throw new Exception("don't know how to handle the pagePartAdminConfiguration " . $value::class);
             }
         }
 
@@ -39,7 +45,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      *
      * @return string[]
      */
@@ -50,7 +56,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
         $pagePartAdminConfigurators = $this->getPagePartAdminConfigurators($page);
         foreach ($pagePartAdminConfigurators as $pagePartAdminConfigurator) {
             $context = $pagePartAdminConfigurator->getContext();
-            if (!\in_array($context, $result, true)) {
+            if (!in_array($context, $result, true)) {
                 $result[] = $context;
             }
         }

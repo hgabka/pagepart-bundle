@@ -17,8 +17,9 @@ class PagePartNormalizeEvent extends Event
         private readonly PagePartInterface $pagePart,
         private readonly ?HasPagePartsInterface $page,
         private readonly string $locale,
-        private array $data
-    ) {}
+        private array $data,
+    ) {
+    }
 
     public function getPagePart(): PagePartInterface
     {

@@ -2,7 +2,6 @@
 
 namespace Hgabka\PagePartBundle\EventListener;
 
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
@@ -20,7 +19,8 @@ class CloneListener
         private EntityManagerInterface $em,
         private PagePartConfigurationReaderInterface $pagePartReader,
         private PageTemplateConfigurationService $pageTemplateConfiguratiorService,
-    ) {}
+    ) {
+    }
 
     public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {

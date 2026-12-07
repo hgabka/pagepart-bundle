@@ -2,11 +2,17 @@
 
 namespace Hgabka\PagePartBundle\PagePartConfigurationReader;
 
+use Exception;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use RuntimeException;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Yaml\Yaml;
+
+use function array_key_exists;
+use function count;
+use function in_array;
 
 class PagePartConfigurationParser implements PagePartConfigurationParserInterface
 {
@@ -16,7 +22,8 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         private KernelInterface $kernel,
         private HgabkaUtils $utils,
         private array $presets = [],
-    ) {}
+    ) {
+    }
 
     /**
      * This will read the $name file and parse it to the PageTemplate.
@@ -24,31 +31,31 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
      * @param string                               $name
      * @param PagePartAdminConfiguratorInterface[] $existing
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return PagePartAdminConfiguratorInterface
      */
-    public function parse($name, array $existing = []): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator
+    public function parse($name, array $existing = []): PagePartAdminConfigurator
     {
-        if (\in_array($name, $this->stack, true)) {
-            throw new \RuntimeException(sprintf('Recursion detected when parsing %s -> %s', implode(' -> ', $this->stack), $name));
+        if (in_array($name, $this->stack, true)) {
+            throw new RuntimeException(sprintf('Recursion detected when parsing %s -> %s', implode(' -> ', $this->stack), $name));
         }
         $this->stack[] = $name;
 
         $value = $this->getValue($name);
 
-        if (!\array_key_exists('types', $value)) {
+        if (!array_key_exists('types', $value)) {
             $value['types'] = [];
         }
 
-        if (\array_key_exists('extends', $value)) {
+        if (array_key_exists('extends', $value)) {
             $namespace = '';
-            if (false !== strpos($name, ':')) {
+            if (str_contains($name, ':')) {
                 $namespace = substr($name, 0, strpos($name, ':') + 1);
             }
 
             foreach ((array) $value['extends'] as $extend) {
-                if (false === strpos($extend, ':')) {
+                if (!str_contains($extend, ':')) {
                     $extend = $namespace . $extend;
                 }
 
@@ -68,7 +75,7 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
                 continue;
             }
 
-            $types[$type['name']] = ['name' => $type['name'], 'class' => $type['class'], 'preview' => \array_key_exists('preview', $type) ? $type['preview'] : ''];
+            $types[$type['name']] = ['name' => $type['name'], 'class' => $type['class'], 'preview' => array_key_exists('preview', $type) ? $type['preview'] : ''];
             if (isset($type['pagelimit'])) {
                 $types[$type['name']]['pagelimit'] = $type['pagelimit'];
             }
@@ -97,7 +104,7 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         }
 
         $nameParts = explode(':', $name);
-        if (2 !== \count($nameParts)) {
+        if (2 !== count($nameParts)) {
             $path = $this->kernel->getProjectDir() . '/config/pageparts/' . $name . '.yaml';
         } else {
             [$namespace, $name] = $nameParts;

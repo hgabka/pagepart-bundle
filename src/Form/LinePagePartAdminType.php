@@ -25,8 +25,8 @@ class LinePagePartAdminType extends AbstractPagePartAdminType
         parent::configureOptions($resolver);
         $resolver->setDefaults(
             [
-            'data_class' => LinePagePart::class,
-          ]
+                'data_class' => LinePagePart::class,
+            ]
         );
     }
 }

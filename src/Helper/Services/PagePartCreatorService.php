@@ -17,6 +17,12 @@ use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Hgabka\PagePartBundle\Repository\PageTemplateConfigurationRepository;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
+use LogicException;
+
+use function call_user_func;
+use function count;
+use function is_callable;
+use function is_string;
 
 /**
  * A class to facilitate the adding of PageParts to existing pages.
@@ -61,12 +67,12 @@ class PagePartCreatorService
      *                                                A Node instance or the internal name.
      *                                                When the internal name is passed we'll get the node instance.
      *                                                Based on the language we'll locate the correct Page instance.
-     * @param pagePartInterface $pagePart
-     *                                    A completely configured pagepart for this language
-     * @param string            $language
-     *                                    The languagecode. nl|fr|en|.. . Just one.
-     * @param string            $context
-     *                                    Where you want the pagepart to be
+     * @param PagePartInterface   $pagePart
+     *                                                A completely configured pagepart for this language
+     * @param string              $language
+     *                                                The languagecode. nl|fr|en|.. . Just one.
+     * @param string              $context
+     *                                                Where you want the pagepart to be
      * @param mixed(integer\NULL) $position
      *                                                Leave null if you want to append at the end.
      *                                                Otherwise set a position you would like and it'll inject the pagepart in that position.
@@ -77,7 +83,7 @@ class PagePartCreatorService
     {
         // Find the correct page instance.
         $node = $this->getNode($nodeOrInternalName);
-        /** @var $translation NodeTranslation */
+        /** @var NodeTranslation $translation */
         $translation = $node->getNodeTranslation($language, true);
         /** @var HasPagePartsInterface $page */
         $page = $translation->getRef($this->em);
@@ -85,7 +91,7 @@ class PagePartCreatorService
         // Find latest position.
         if (null === $position) {
             $pageParts = $this->pagePartRepo->getPagePartRefs($page, $context);
-            $position = \count($pageParts) + 1;
+            $position = count($pageParts) + 1;
         }
 
         $this->em->persist($pagePart);
@@ -99,8 +105,8 @@ class PagePartCreatorService
      *
      * @param mixed(Node|string) $nodeOrInternalName
      *                                               The node that you'd like to append the pageparts to. It's also possible to provide an internalname.
-     * @param array $structure
-     *                         The structure array is something like this:
+     * @param array              $structure
+     *                                               The structure array is something like this:
      *
      *      array('main' => array(
      *          function() { return new DummyPagePart('A') }, function() { return new DummyPagePart('B') }
@@ -117,7 +123,7 @@ class PagePartCreatorService
      * @param string $language
      *                         The language of the translation you want to append to
      *
-     * @throws \LogicException
+     * @throws LogicException
      */
     public function addPagePartsToPage($nodeOrInternalName, array $structure, string $language): void
     {
@@ -129,15 +135,15 @@ class PagePartCreatorService
             $instantiatedPageParts[$context] = [];
 
             foreach ($pageParts as $pagePartOrFunction) {
-                if (\is_callable($pagePartOrFunction)) {
+                if (is_callable($pagePartOrFunction)) {
                     $pagePartOrFunction = $pagePartOrFunction();
 
                     if (!isset($pagePartOrFunction) || (null === $pagePartOrFunction)) {
-                        throw new \LogicException('A function returned nothing for a pagepart. Make sure you return your instantiated pageparts in your anonymous functions.');
+                        throw new LogicException('A function returned nothing for a pagepart. Make sure you return your instantiated pageparts in your anonymous functions.');
                     }
                 }
                 if (!$pagePartOrFunction instanceof PagePartInterface) {
-                    throw new \LogicException('Detected a supposed pagepart that did not implement the PagePartInterface.');
+                    throw new LogicException('Detected a supposed pagepart that did not implement the PagePartInterface.');
                 }
 
                 $instantiatedPageParts[$context][] = $pagePartOrFunction;
@@ -158,7 +164,7 @@ class PagePartCreatorService
     public function setPageTemplate($nodeOrInternalName, string $language, string $templateName): void
     {
         $node = $this->getNode($nodeOrInternalName);
-        /** @var $translation NodeTranslation */
+        /** @var NodeTranslation $translation */
         $translation = $node->getNodeTranslation($language, true);
         /** @var EntityInterface|HasPageTemplateInterface $page */
         $page = $translation->getRef($this->em);
@@ -193,12 +199,12 @@ class PagePartCreatorService
      */
     public function getCreatorArgumentsForPagePartAndProperties(string $pagePartClassName, ?array $setters = null)
     {
-        return function () use ($pagePartClassName, $setters) {
+        return static function () use ($pagePartClassName, $setters) {
             $pp = new $pagePartClassName();
 
             if (null !== $setters) {
                 foreach ($setters as $setter => $value) {
-                    \call_user_func([$pp, $setter], $value);
+                    call_user_func([$pp, $setter], $value);
                 }
             }
 
@@ -207,13 +213,13 @@ class PagePartCreatorService
     }
 
     /**
-     * @param mixed(string|Node) $nodeOrInternalName
+     * @param mixed(Node|string) $nodeOrInternalName
      *
      * @return object
      */
     private function getNode($nodeOrInternalName)
     {
-        if (\is_string($nodeOrInternalName)) {
+        if (is_string($nodeOrInternalName)) {
             return $this->nodeRepo->findOneBy(['internalName' => $nodeOrInternalName]);
         }
 

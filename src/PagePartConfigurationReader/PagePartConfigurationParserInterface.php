@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\PagePartConfigurationReader;
 
+use Exception;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 
 interface PagePartConfigurationParserInterface
@@ -12,7 +13,7 @@ interface PagePartConfigurationParserInterface
      * @param string                               $name
      * @param PagePartAdminConfiguratorInterface[] $existing
      *
-     * @throws \Exception
+     * @throws Exception
      */
-    public function parse($name, array $existing = []): \Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
+    public function parse($name, array $existing = []): PagePartAdminConfiguratorInterface;
 }

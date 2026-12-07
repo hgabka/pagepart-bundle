@@ -15,6 +15,8 @@ use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
 use Hgabka\UtilsBundle\Helper\FormWidgets\ListWidget;
 use Hgabka\UtilsBundle\Helper\FormWidgets\Tabs\Tab;
 
+use function count;
+
 /**
  * NodeListener.
  */
@@ -26,7 +28,8 @@ class NodeListener
         private PageTemplateConfigurationReaderInterface $templateReader,
         private PagePartConfigurationReaderInterface $pagePartReader,
         private PageTemplateConfigurationService $pageTemplateConfiguratiorService,
-    ) {}
+    ) {
+    }
 
     public function adaptForm(AdaptFormEvent $event): void
     {
@@ -63,7 +66,7 @@ class NodeListener
                         continue;
                     }
                 }
-                $tabPane->addTab(new Tab($pagePartAdminConfiguration->getName(), $pagePartWidget), \count($tabPane->getTabs()));
+                $tabPane->addTab(new Tab($pagePartAdminConfiguration->getName(), $pagePartWidget), count($tabPane->getTabs()));
             }
         }
     }

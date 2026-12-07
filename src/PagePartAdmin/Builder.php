@@ -18,12 +18,12 @@ class Builder
     public function getPageParts(): array
     {
         $pageParts = [['name' => 'Header', 'class' => HeaderPagePart::class],
-                           ['name' => 'Text', 'class' => TextPagePart::class],
-                           ['name' => 'Link', 'class' => LinkPagePart::class],
-                           ['name' => 'Raw HTML', 'class' => RawHTMLPagePart::class],
-                           ['name' => 'Line', 'class' => LinePagePart::class],
-                           ['name' => 'TOC', 'class' => TocPagePart::class],
-                           ['name' => 'Link To Top', 'class' => ToTopPagePart::class], ];
+            ['name' => 'Text', 'class' => TextPagePart::class],
+            ['name' => 'Link', 'class' => LinkPagePart::class],
+            ['name' => 'Raw HTML', 'class' => RawHTMLPagePart::class],
+            ['name' => 'Line', 'class' => LinePagePart::class],
+            ['name' => 'TOC', 'class' => TocPagePart::class],
+            ['name' => 'Link To Top', 'class' => ToTopPagePart::class], ];
 
         return $pageParts;
     }

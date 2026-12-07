@@ -31,6 +31,7 @@ class Region
      * @param number $span
      * @param string $template
      * @param array  $children
+     * @param mixed  $rows
      */
     public function __construct($name, $span, $template = null, $children = [], $rows = [])
     {
@@ -92,7 +93,7 @@ class Region
     }
 
     /**
-     * @return Region[]|null
+     * @return null|Region[]
      */
     public function getChildren(): ?array
     {
@@ -112,7 +113,7 @@ class Region
     }
 
     /**
-     * @return Row[]|null
+     * @return null|Row[]
      */
     public function getRows(): ?array
     {

@@ -21,7 +21,7 @@ class Row
     }
 
     /**
-     * @return Region[]|null
+     * @return null|Region[]
      */
     public function getRegions(): ?array
     {

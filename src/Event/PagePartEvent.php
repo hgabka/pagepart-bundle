@@ -16,7 +16,9 @@ class PagePartEvent extends Event
     /**
      * PagePartEvent constructor.
      */
-    public function __construct(protected PagePartInterface $pagePart) {}
+    public function __construct(protected PagePartInterface $pagePart)
+    {
+    }
 
     public function getPagePart(): PagePartInterface
     {

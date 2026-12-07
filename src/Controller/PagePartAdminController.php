@@ -7,6 +7,7 @@ use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReader;
+use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -46,7 +47,7 @@ class PagePartAdminController extends AbstractController
         $page = $em->getRepository($pageClassName)->find($pageId);
 
         if (false === $page instanceof HasPagePartsInterface) {
-            throw new \RuntimeException(sprintf('Given page (%s:%d) has no pageparts', $pageClassName, $pageId));
+            throw new RuntimeException(sprintf('Given page (%s:%d) has no pageparts', $pageClassName, $pageId));
         }
 
         $pagePartConfigurationReader = $this->pagepartConfigurationReader;
@@ -60,7 +61,7 @@ class PagePartAdminController extends AbstractController
         }
 
         if (null === $pagePartAdminConfigurator) {
-            throw new \RuntimeException(sprintf('No page part admin configurator found for context "%s".', $context));
+            throw new RuntimeException(sprintf('No page part admin configurator found for context "%s".', $context));
         }
 
         $pagePartAdmin = new PagePartAdmin($pagePartAdminConfigurator, $em->getManager(), $page, $context, $this->eventDispatcher);
@@ -68,7 +69,7 @@ class PagePartAdminController extends AbstractController
         $pagePart = new $pagePartClass();
 
         if (false === $pagePart instanceof PagePartInterface) {
-            throw new \RuntimeException(sprintf('Given pagepart expected to implement PagePartInterface, %s given', $pagePartClass));
+            throw new RuntimeException(sprintf('Given pagepart expected to implement PagePartInterface, %s given', $pagePartClass));
         }
 
         $formFactory = $this->formFactory;
