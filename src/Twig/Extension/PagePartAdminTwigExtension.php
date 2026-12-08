@@ -65,7 +65,7 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      * @return usesExtendedPagePartChooser
      */
-    public function getUsesExtendedPagePartChooser()
+    public function getUsesExtendedPagePartChooser(): bool
     {
         return $this->usesExtendedPagePartChooser;
     }
@@ -74,7 +74,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
      * Set usesExtendedPagePartChooser.
      *
      * @param usesExtendedPagePartChooser the value to set
-     * @param mixed $usesExtendedPagePartChooser
      */
     public function setUsesExtendedPagePartChooser($usesExtendedPagePartChooser): void
     {

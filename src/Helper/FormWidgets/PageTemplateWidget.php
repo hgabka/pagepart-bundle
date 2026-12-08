@@ -83,7 +83,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @return HasPageTemplateInterface|PageInterface
      */
-    public function getPage()
+    public function getPage(): \Hgabka\PagePartBundle\Helper\HasPageTemplateInterface
     {
         return $this->page;
     }
