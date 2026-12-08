@@ -93,7 +93,7 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      *
      * @return array
      */
-    private function getRawData($name)
+    private function getRawData(string $name)
     {
         if (isset($this->presets[$name])) {
             return $this->presets[$name];
