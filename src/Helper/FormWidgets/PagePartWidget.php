@@ -18,11 +18,7 @@ class PagePartWidget extends FormWidget
     protected ?PagePartAdmin $pagePartAdmin = null;
 
     /**
-     * @param HasPagePartsInterface              $page                      The page
-     * @param Request                            $request                   The request
-     * @param EntityManagerInterface             $em                        The entity manager
-     * @param PagePartAdminConfiguratorInterface $pagePartAdminConfigurator The page part admin configurator
-     * @param PagePartAdminFactory               $pagePartAdminFactory      The page part admin factory
+     * @param EntityManagerInterface $em The entity manager
      */
     public function __construct(
         protected HasPagePartsInterface $page,

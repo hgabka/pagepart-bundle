@@ -10,7 +10,6 @@ use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
-use Twig_Environment;
 
 /**
  * PagePartTwigExtension.
@@ -24,17 +23,14 @@ class PagePartTwigExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('render_pageparts', [$this, 'renderPageParts'], ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
+            new TwigFunction('render_pageparts', $this->renderPageParts(...), ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
             new TwigFunction('getpageparts', ['needs_environment' => true, $this, 'getPageParts']),
         ];
     }
 
     /**
-     * @param Twig_Environment      $env
-     * @param array                 $twigContext The twig context
-     * @param HasPagePartsInterface $page        The page
-     * @param string                $contextName The pagepart context
-     * @param array                 $parameters  Some extra parameters
+     * @param string $contextName The pagepart context
+     * @param array  $parameters  Some extra parameters
      */
     public function renderPageParts(Environment $env, array $twigContext, HasPagePartsInterface $page, string $contextName = 'main', array $parameters = []): string
     {
@@ -51,8 +47,7 @@ class PagePartTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param HasPagePartsInterface $page    The page
-     * @param string                $context The pagepart context
+     * @param string $context The pagepart context
      *
      * @return PagePartInterface[]
      */

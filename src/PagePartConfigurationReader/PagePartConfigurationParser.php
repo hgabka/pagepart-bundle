@@ -31,8 +31,6 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
      * @param PagePartAdminConfiguratorInterface[] $existing
      *
      * @throws Exception
-     *
-     * @return PagePartAdminConfiguratorInterface
      */
     public function parse(string $name, array $existing = []): PagePartAdminConfigurator
     {

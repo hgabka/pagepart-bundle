@@ -4,10 +4,8 @@ namespace Hgabka\PagePartBundle\Helper\FormWidgets;
 
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Hgabka\NodeBundle\Entity\PageInterface;
 use Hgabka\PagePartBundle\Entity\PageTemplateConfiguration;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
-use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminFactory;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
@@ -80,9 +78,6 @@ class PageTemplateWidget extends FormWidget
         return $this->pageTemplates;
     }
 
-    /**
-     * @return HasPageTemplateInterface|PageInterface
-     */
     public function getPage(): HasPageTemplateInterface
     {
         return $this->page;
@@ -134,9 +129,6 @@ class PageTemplateWidget extends FormWidget
         return '@HgabkaPagePart/FormWidgets/PageTemplateWidget/widget.html.twig';
     }
 
-    /**
-     * @return null|PagePartAdmin
-     */
     public function getFormWidget(string $name): ?PagePartWidget
     {
         if (array_key_exists($name, $this->widgets)) {
@@ -151,9 +143,6 @@ class PageTemplateWidget extends FormWidget
         return [];
     }
 
-    /**
-     * @param Region $region The region
-     */
     private function processRegion(Region $region): void
     {
         if (count($region->getChildren())) {
@@ -165,9 +154,6 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
-    /**
-     * @param Region $region The region
-     */
     private function loadWidgets(Region $region): void
     {
         $pagePartAdminConfiguration = null;

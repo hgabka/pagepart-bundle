@@ -74,9 +74,6 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
         return $this->config;
     }
 
-    /**
-     * @return PagePartAdminConfigurator
-     */
     public function setConfig(?array $config): static
     {
         $this->config = $config;

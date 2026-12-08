@@ -6,7 +6,6 @@ use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
-use Twig_Environment;
 
 /**
  * PagePartAdminTwigExtension.
@@ -18,7 +17,7 @@ class PagePartAdminTwigExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('pagepartadmin_widget', [$this, 'renderWidget'], ['needs_environment' => true, 'is_safe' => ['html']]),
+            new TwigFunction('pagepartadmin_widget', $this->renderWidget(...), ['needs_environment' => true, 'is_safe' => ['html']]),
         ];
     }
 
@@ -35,10 +34,9 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      *     {{ pagepartadmin_widget(ppAdmin, {'separator': '+++++'}) }}
      *
-     * @param Twig_Environment $env
-     * @param PagePartAdmin    $ppAdmin    The pagepart admin to render
-     * @param Form             $form       The form
-     * @param array            $parameters Additional variables passed to the template
+     * @param PagePartAdmin $ppAdmin    The pagepart admin to render
+     * @param Form          $form       The form
+     * @param array         $parameters Additional variables passed to the template
      *
      * @return string The html markup
      */
@@ -61,8 +59,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
 
     /**
      * Get usesExtendedPagePartChooser.
-     *
-     * @return usesExtendedPagePartChooser
      */
     public function getUsesExtendedPagePartChooser(): bool
     {
@@ -71,9 +67,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
 
     /**
      * Set usesExtendedPagePartChooser.
-     *
-     * @param usesExtendedPagePartChooser the value to set
-     * @param mixed $usesExtendedPagePartChooser
      */
     public function setUsesExtendedPagePartChooser(bool $usesExtendedPagePartChooser): void
     {

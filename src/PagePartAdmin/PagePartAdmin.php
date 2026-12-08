@@ -38,10 +38,7 @@ class PagePartAdmin
     protected array $newPageParts = [];
 
     /**
-     * @param PagePartAdminConfiguratorInterface $configurator The configurator
-     * @param EntityManagerInterface             $em           The entity manager
-     * @param HasPagePartsInterface              $page         The page
-     * @param null|string                        $context      The context
+     * @param EntityManagerInterface $em The entity manager
      *
      * @throws InvalidArgumentException
      */

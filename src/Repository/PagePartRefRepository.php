@@ -19,11 +19,8 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 class PagePartRefRepository extends EntityRepository
 {
     /**
-     * @param HasPagePartsInterface $page               The page
-     * @param PagePartInterface     $pagepart           The pagepart
-     * @param int                   $sequencenumber     The sequence numer
-     * @param string                $context            The context
-     * @param bool                  $pushOtherPageParts Push other pageparts (sequence + 1)
+     * @param int  $sequencenumber     The sequence numer
+     * @param bool $pushOtherPageParts Push other pageparts (sequence + 1)
      */
     public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): PagePartRef
     {
@@ -53,8 +50,7 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param HasPagePartsInterface $page    The page
-     * @param string                $context The string
+     * @param string $context The string
      *
      * @return PagePartRef[]
      */
@@ -68,8 +64,7 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param HasPagePartsInterface $page    The page
-     * @param string                $context The pagepart context
+     * @param string $context The pagepart context
      *
      * @return PagePartInterface[]
      */
@@ -111,7 +106,6 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param EntityManager         $em       The entity manager
      * @param HasPagePartsInterface $fromPage The page from where you copy the pageparts
      * @param HasPagePartsInterface $toPage   The page to where you want to copy the pageparts
      * @param string                $context  The pagepart context
@@ -133,11 +127,6 @@ class PagePartRefRepository extends EntityRepository
         }
     }
 
-    /**
-     * @param HasPagePartsInterface $page              The page
-     * @param string                $pagepartClassname The classname of the pagepart
-     * @param string                $context           The context
-     */
     public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, ?string $context = 'main'): mixed
     {
         $em = $this->getEntityManager();
@@ -158,9 +147,6 @@ class PagePartRefRepository extends EntityRepository
 
     /**
      * Test if entity has pageparts for the specified context.
-     *
-     * @param HasPagePartsInterface $page    The page
-     * @param string                $context The context
      */
     public function hasPageParts(HasPagePartsInterface $page, string $context = 'main'): bool
     {
@@ -179,10 +165,6 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param int    $id             The id
-     * @param string $context        The context
-     * @param int    $sequenceNumber The sequence number
-     *
      * @return null|PagePartInterface
      */
     public function getPagePart(int $id, string $context, int $sequenceNumber): ?object

@@ -20,8 +20,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
      * This will read the $name file and parse it to the PageTemplate.
      *
      * @throws Exception
-     *
-     * @return PageTemplateInterface
      */
     public function parse(string $name): PageTemplate
     {
@@ -87,8 +85,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     }
 
     /**
-     * @param mixed $name
-     *
      * @throws Exception
      *
      * @return array
