@@ -28,7 +28,6 @@ class Region
 
     /**
      * @param number $span
-     * @param mixed  $rows
      */
     public function __construct(string $name, $span, ?string $template = null, array $children = [], $rows = [])
     {
@@ -57,7 +56,7 @@ class Region
     /**
      * @return number
      */
-    public function getSpan()
+    public function getSpan(): int|float|null
     {
         return $this->span;
     }

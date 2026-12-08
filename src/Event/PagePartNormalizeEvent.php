@@ -11,7 +11,7 @@ use Symfony\Contracts\EventDispatcher\Event;
  */
 class PagePartNormalizeEvent extends Event
 {
-    public const NAME = 'hgabka_pagepart.normalize';
+    public const string NAME = 'hgabka_pagepart.normalize';
 
     public function __construct(
         private readonly PagePartInterface $pagePart,
