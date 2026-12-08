@@ -7,7 +7,7 @@ use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\Repository\PageTemplateConfigurationRepository;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
 
-class PageTemplateConfigurationService
+readonly class PageTemplateConfigurationService
 {
     public function __construct(
         private PageTemplateConfigurationRepository $repo,

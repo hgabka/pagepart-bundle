@@ -7,7 +7,7 @@ use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Yaml\Yaml;
 
-class PageTemplateConfigurationParser implements PageTemplateConfigurationParserInterface
+readonly class PageTemplateConfigurationParser implements PageTemplateConfigurationParserInterface
 {
     public function __construct(
         private KernelInterface $kernel,

@@ -20,19 +20,19 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
  * Serializes the pageparts of a page (in order) for the headless API:
  * [{"type": "text", "id": 12, ...}, ...].
  */
-class PagePartSerializer
+readonly class PagePartSerializer
 {
     /**
      * @param iterable<PagePartNormalizerInterface> $normalizers
      */
     public function __construct(
-        private readonly EntityManagerInterface $em,
+        private EntityManagerInterface $em,
         #[AutowireIterator('hgabka_pagepart.normalizer')]
-        private readonly iterable $normalizers,
-        private readonly FallbackPagePartNormalizer $fallback,
-        private readonly ?EventDispatcherInterface $eventDispatcher = null,
-        private readonly ?PagePartConfigurationReaderInterface $configurationReader = null,
-        private readonly ?PageTemplateConfigurationService $pageTemplateService = null,
+        private iterable $normalizers,
+        private FallbackPagePartNormalizer $fallback,
+        private ?EventDispatcherInterface $eventDispatcher = null,
+        private ?PagePartConfigurationReaderInterface $configurationReader = null,
+        private ?PageTemplateConfigurationService $pageTemplateService = null,
     ) {
     }
 

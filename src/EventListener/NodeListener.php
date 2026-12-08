@@ -20,7 +20,7 @@ use function count;
 /**
  * NodeListener.
  */
-class NodeListener
+readonly class NodeListener
 {
     public function __construct(
         private EntityManagerInterface $em,
