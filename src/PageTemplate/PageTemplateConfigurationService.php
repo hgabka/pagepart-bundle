@@ -25,9 +25,6 @@ class PageTemplateConfigurationService
         return $this->reader->getPageTemplates($page);
     }
 
-    /**
-     * @param HasPageTemplateInterface $page The page
-     */
     public function findOrCreateFor(HasPageTemplateInterface $page): PageTemplateConfiguration
     {
         $pageTemplateConfiguration = $this->repo->findFor($page);

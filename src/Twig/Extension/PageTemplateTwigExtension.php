@@ -38,9 +38,6 @@ class PageTemplateTwigExtension extends AbstractExtension
         return $template->render(array_merge($parameters, $twigContext));
     }
 
-    /**
-     * @param HasPageTemplateInterface $page The page
-     */
     public function getPageTemplate(HasPageTemplateInterface $page): ?string
     {
         return $this->templateConfiguration->findOrCreateFor($page)->getPageTemplate();

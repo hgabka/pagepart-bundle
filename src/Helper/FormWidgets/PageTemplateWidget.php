@@ -151,9 +151,6 @@ class PageTemplateWidget extends FormWidget
         return [];
     }
 
-    /**
-     * @param Region $region The region
-     */
     private function processRegion(Region $region): void
     {
         if (count($region->getChildren())) {
@@ -165,9 +162,6 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
-    /**
-     * @param Region $region The region
-     */
     private function loadWidgets(Region $region): void
     {
         $pagePartAdminConfiguration = null;

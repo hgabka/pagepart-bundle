@@ -22,7 +22,6 @@ class ImagePagePartAdminType extends AbstractPagePartAdminType
      * top most type. Type extensions can further modify the form.
      *
      * @param FormBuilderInterface $builder The form builder
-     * @param array                $options The options
      *
      * @see FormTypeExtensionInterface::buildForm()
      */

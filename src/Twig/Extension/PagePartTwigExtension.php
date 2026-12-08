@@ -30,8 +30,6 @@ class PagePartTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param array                 $twigContext The twig context
-     * @param HasPagePartsInterface $page        The page
      * @param string                $contextName The pagepart context
      * @param array                 $parameters  Some extra parameters
      */
@@ -50,7 +48,6 @@ class PagePartTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param HasPagePartsInterface $page    The page
      * @param string                $context The pagepart context
      *
      * @return PagePartInterface[]
