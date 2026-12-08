@@ -80,9 +80,6 @@ class PageTemplateWidget extends FormWidget
         return $this->pageTemplates;
     }
 
-    /**
-     * @return HasPageTemplateInterface|PageInterface
-     */
     public function getPage(): HasPageTemplateInterface
     {
         return $this->page;
@@ -134,9 +131,6 @@ class PageTemplateWidget extends FormWidget
         return '@HgabkaPagePart/FormWidgets/PageTemplateWidget/widget.html.twig';
     }
 
-    /**
-     * @return null|PagePartAdmin
-     */
     public function getFormWidget(string $name): ?PagePartWidget
     {
         if (array_key_exists($name, $this->widgets)) {

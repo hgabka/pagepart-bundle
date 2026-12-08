@@ -106,7 +106,6 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param EntityManager         $em       The entity manager
      * @param HasPagePartsInterface $fromPage The page from where you copy the pageparts
      * @param HasPagePartsInterface $toPage   The page to where you want to copy the pageparts
      * @param string                $context  The pagepart context

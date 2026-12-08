@@ -153,10 +153,7 @@ class PagePartCreatorService
         }
     }
 
-    /**
-     * @param mixed(Node|string) $nodeOrInternalName
-     */
-    public function setPageTemplate($nodeOrInternalName, string $language, string $templateName): void
+    public function setPageTemplate(Node|string $nodeOrInternalName, string $language, string $templateName): void
     {
         $node = $this->getNode($nodeOrInternalName);
         /** @var NodeTranslation $translation */
@@ -190,7 +187,7 @@ class PagePartCreatorService
      * @param string $pagePartClassName the full class name of the pagepart you want to instantiate
      * @param array  $setters           An array of setternames and their values. array('setName' => 'Kim', 'isDeveloper' => true)
      *
-     * @return callable the function that will instantiate a pagepart
+     * @return Closure the function that will instantiate a pagepart
      */
     public function getCreatorArgumentsForPagePartAndProperties(string $pagePartClassName, ?array $setters = null): Closure
     {
@@ -207,12 +204,7 @@ class PagePartCreatorService
         };
     }
 
-    /**
-     * @param mixed(Node|string) $nodeOrInternalName
-     *
-     * @return object
-     */
-    private function getNode($nodeOrInternalName)
+    private function getNode(Node|string $nodeOrInternalName): ?Node
     {
         if (is_string($nodeOrInternalName)) {
             return $this->nodeRepo->findOneBy(['internalName' => $nodeOrInternalName]);
