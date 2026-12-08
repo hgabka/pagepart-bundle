@@ -96,7 +96,7 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         return $result;
     }
 
-    private function getValue($name)
+    private function getValue(string $name)
     {
         if (isset($this->presets[$name])) {
             return $this->presets[$name];

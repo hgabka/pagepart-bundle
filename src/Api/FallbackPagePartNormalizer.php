@@ -19,7 +19,7 @@ use const DATE_ATOM;
  */
 class FallbackPagePartNormalizer implements PagePartNormalizerInterface
 {
-    private const SKIPPED = ['getid', 'getdefaultview', 'getadminview', 'getview', 'getdefaultadmintype'];
+    private const array SKIPPED = ['getid', 'getdefaultview', 'getadminview', 'getview', 'getdefaultadmintype'];
 
     public function supports(PagePartInterface $pagePart): bool
     {

@@ -57,7 +57,7 @@ class Region
     /**
      * @return number
      */
-    public function getSpan()
+    public function getSpan(): int|float|null
     {
         return $this->span;
     }
@@ -67,7 +67,7 @@ class Region
      *
      * @return Region
      */
-    public function setSpan($span): static
+    public function setSpan(int|float|null $span): static
     {
         $this->span = $span;
 

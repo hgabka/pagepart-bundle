@@ -12,5 +12,5 @@ class Events
      *
      * @var string
      */
-    public const POST_PERSIST = 'hgabka_pagepart.postPersist';
+    public const string POST_PERSIST = 'hgabka_pagepart.postPersist';
 }
