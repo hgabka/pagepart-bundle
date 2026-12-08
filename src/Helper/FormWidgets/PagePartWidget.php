@@ -18,7 +18,7 @@ class PagePartWidget extends FormWidget
     protected ?PagePartAdmin $pagePartAdmin = null;
 
     /**
-     * @param EntityManagerInterface             $em                        The entity manager
+     * @param EntityManagerInterface $em The entity manager
      */
     public function __construct(
         protected HasPagePartsInterface $page,

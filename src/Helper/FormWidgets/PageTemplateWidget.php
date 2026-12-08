@@ -4,10 +4,8 @@ namespace Hgabka\PagePartBundle\Helper\FormWidgets;
 
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Hgabka\NodeBundle\Entity\PageInterface;
 use Hgabka\PagePartBundle\Entity\PageTemplateConfiguration;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
-use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminFactory;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;

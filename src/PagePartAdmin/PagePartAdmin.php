@@ -38,7 +38,7 @@ class PagePartAdmin
     protected array $newPageParts = [];
 
     /**
-     * @param EntityManagerInterface             $em           The entity manager
+     * @param EntityManagerInterface $em The entity manager
      *
      * @throws InvalidArgumentException
      */

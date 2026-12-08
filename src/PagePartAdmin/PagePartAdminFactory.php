@@ -19,7 +19,7 @@ class PagePartAdminFactory
     }
 
     /**
-     * @param EntityManagerInterface             $em           The entity manager
+     * @param EntityManagerInterface $em The entity manager
      */
     public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, ?string $context = null): PagePartAdmin
     {

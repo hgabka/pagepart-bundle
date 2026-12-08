@@ -19,8 +19,8 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 class PagePartRefRepository extends EntityRepository
 {
     /**
-     * @param int                   $sequencenumber     The sequence numer
-     * @param bool                  $pushOtherPageParts Push other pageparts (sequence + 1)
+     * @param int  $sequencenumber     The sequence numer
+     * @param bool $pushOtherPageParts Push other pageparts (sequence + 1)
      */
     public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): PagePartRef
     {
@@ -50,7 +50,7 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param string                $context The string
+     * @param string $context The string
      *
      * @return PagePartRef[]
      */
@@ -64,7 +64,7 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param string                $context The pagepart context
+     * @param string $context The pagepart context
      *
      * @return PagePartInterface[]
      */
