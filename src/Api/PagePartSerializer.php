@@ -119,7 +119,7 @@ readonly class PagePartSerializer
     }
 
     /**
-     * @param list<string> $names
+     * @param list<null|string> $names
      */
     private function collectRegionNames(Region $region, array &$names): void
     {

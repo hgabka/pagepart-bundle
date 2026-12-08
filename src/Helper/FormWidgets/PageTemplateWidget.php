@@ -11,9 +11,10 @@ use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminFactory;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationReaderInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
+use Hgabka\PagePartBundle\PageTemplate\PageTemplateInterface;
 use Hgabka\PagePartBundle\PageTemplate\Region;
 use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidget;
-use HgabkaHgabka\PagePartBundle\PageTemplate\PageTemplateInterface;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
@@ -62,10 +63,7 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
-    /**
-     * @return PageTemplateInterface
-     */
-    public function getPageTemplate()
+    public function getPageTemplate(): PageTemplateInterface
     {
         return $this->pageTemplates[$this->pageTemplateConfiguration->getPageTemplate()];
     }
@@ -95,7 +93,7 @@ class PageTemplateWidget extends FormWidget
 
     public function bindRequest(Request $request): void
     {
-        $configurationname = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'pagetemplate_template');
+        $configurationname = RequestHelper::get($request, 'pagetemplate_template');
         $this->pageTemplateConfiguration->setPageTemplate($configurationname);
         foreach ($this->widgets as $widget) {
             $widget->bindRequest($request);

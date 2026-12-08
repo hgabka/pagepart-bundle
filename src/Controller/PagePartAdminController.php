@@ -2,11 +2,14 @@
 
 namespace Hgabka\PagePartBundle\Controller;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReader;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
+use LogicException;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
@@ -36,17 +39,19 @@ class PagePartAdminController extends AbstractController
     #[Route('/newPagePart', name: 'HgabkaPagePartBundle_admin_newpagepart')]
     public function newPagePartAction(Request $request): Response
     {
-        $em = $this->doctrine;
+        $entityManager = $this->doctrine->getManager();
+        if (!$entityManager instanceof EntityManagerInterface) {
+            throw new LogicException('The pagepart admin needs the ORM entity manager');
+        }
 
-        $pageId = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'pageid');
-        $pageClassName = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'pageclassname');
-        $context = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'context');
-        $pagePartClass = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'type');
+        $pageId = RequestHelper::get($request, 'pageid');
+        $pageClassName = RequestHelper::get($request, 'pageclassname');
+        $context = RequestHelper::get($request, 'context');
+        $pagePartClass = RequestHelper::get($request, 'type');
 
-        /** @var HasPagePartsInterface $page */
-        $page = $em->getRepository($pageClassName)->find($pageId);
+        $page = $entityManager->getRepository($pageClassName)->find($pageId);
 
-        if (false === $page instanceof HasPagePartsInterface) {
+        if (!$page instanceof HasPagePartsInterface) {
             throw new RuntimeException(sprintf('Given page (%s:%d) has no pageparts', $pageClassName, $pageId));
         }
 
@@ -64,13 +69,14 @@ class PagePartAdminController extends AbstractController
             throw new RuntimeException(sprintf('No page part admin configurator found for context "%s".', $context));
         }
 
-        $pagePartAdmin = new PagePartAdmin($pagePartAdminConfigurator, $em->getManager(), $page, $context, $this->eventDispatcher);
-        /** @var PagePartInterface $pagePart */
-        $pagePart = new $pagePartClass();
+        $pagePartAdmin = new PagePartAdmin($pagePartAdminConfigurator, $entityManager, $page, $context, $this->eventDispatcher);
 
-        if (false === $pagePart instanceof PagePartInterface) {
+        // the class name comes from the request: nothing is instantiated before it is known to be a pagepart
+        if (!is_a($pagePartClass, PagePartInterface::class, true)) {
             throw new RuntimeException(sprintf('Given pagepart expected to implement PagePartInterface, %s given', $pagePartClass));
         }
+
+        $pagePart = new $pagePartClass();
 
         $formFactory = $this->formFactory;
         $formBuilder = $formFactory->createBuilder(FormType::class);

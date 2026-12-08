@@ -41,7 +41,7 @@ class PagePartAdminTest extends TestCase
      *
      * @param array<int, int> $refs
      */
-    private function createAdmin(array $refs): TestablePagePartAdmin
+    private function createAdmin(array $refs, string $partClass = TextPagePart::class): TestablePagePartAdmin
     {
         $refEntities = [];
         $parts = [];
@@ -50,12 +50,12 @@ class PagePartAdminTest extends TestCase
             $ref = (new PagePartRef())
                 ->setId($refId)
                 ->setPagePartId($partId)
-                ->setPagePartEntityname(TextPagePart::class)
+                ->setPagePartEntityname($partClass)
                 ->setContext('main')
                 ->setSequencenumber($sequenceNumber++);
             $refEntities[] = $ref;
 
-            $part = new TextPagePart();
+            $part = new $partClass();
             $part->setId($partId);
             $parts[] = $part;
             $this->storedParts[$partId] = $part;
@@ -65,6 +65,7 @@ class PagePartAdminTest extends TestCase
 
         $partRepo = $this->createStub(EntityRepository::class);
         $partRepo->method('findBy')->willReturn($parts);
+        $partRepo->method('find')->willReturnCallback(fn ($id) => $this->storedParts[(int) $id] ?? null);
 
         $this->em->method('getRepository')->willReturnCallback(
             fn (string $class) => PagePartRef::class === $class ? $this->refRepo : $partRepo
@@ -144,6 +145,63 @@ class PagePartAdminTest extends TestCase
         self::assertSame($extra, $admin->loadedPageParts()[7]);
     }
 
+    public function testASubEntityIsDeletedByTheTextIdOfTheRequest(): void
+    {
+        $admin = $this->createAdmin([1 => 11], TaggedTextPagePart::class);
+        $tag = new class {
+            public function getId(): int
+            {
+                return 3;
+            }
+        };
+        $other = new class {
+            public function getId(): int
+            {
+                return 4;
+            }
+        };
+        $this->storedParts[11]->tags = [$tag, $other];
+
+        $removed = [];
+        $this->em->method('remove')->willReturnCallback(function (object $entity) use (&$removed): void {
+            $removed[] = $entity;
+        });
+
+        // the request keys are texts: delete_pagepartadmin_<ref id>_<name>_<id>
+        $admin->preBindRequest(new Request([], ['delete_pagepartadmin_1_tags_3' => '1']));
+
+        self::assertSame([$tag], $removed);
+    }
+
+    public function testADeleteRequestForAnUnknownGetterIsIgnored(): void
+    {
+        $admin = $this->createAdmin([1 => 11]);
+        $this->em->expects(self::never())->method('remove');
+
+        $admin->preBindRequest(new Request([], ['delete_pagepartadmin_1_nothing_3' => '1']));
+
+        self::assertSame([1], array_keys($admin->loadedPageParts()));
+    }
+
+    public function testThePostPersistEventIsNotRepeatedForAStalePagePart(): void
+    {
+        $dispatched = [];
+        $dispatcher = $this->createMock(EventDispatcherInterface::class);
+        $dispatcher->method('dispatch')->willReturnCallback(function (object $event) use (&$dispatched): object {
+            $dispatched[] = $event;
+
+            return $event;
+        });
+        $admin = $this->createAdmin([1 => 11, 2 => 12]);
+        (new \ReflectionProperty(\Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin::class, 'eventDispatcher'))->setValue($admin, $dispatcher);
+
+        // the second id is unknown: it must not dispatch the event of the first one again
+        $this->refRepo->method('getPagePart')->willReturn(null);
+        $admin->persist(new Request([], ['main_sequence' => ['1', '404']]));
+
+        self::assertCount(1, $dispatched);
+    }
+
     public function testSequenceIdWithoutAnyRefIsSkippedInsteadOfCrashing(): void
     {
         $admin = $this->createAdmin([1 => 11, 2 => 12]);
@@ -218,5 +276,16 @@ class FakePage implements HasPagePartsInterface, EntityInterface
     public function getPagePartAdminConfigurations(): array
     {
         return [];
+    }
+}
+
+class TaggedTextPagePart extends TextPagePart
+{
+    /** @var list<object> */
+    public array $tags = [];
+
+    public function getTags(): array
+    {
+        return $this->tags;
     }
 }

@@ -26,11 +26,7 @@ class Region
      */
     protected ?array $rows = null;
 
-    /**
-     * @param number $span
-     * @param mixed  $rows
-     */
-    public function __construct(string $name, $span, ?string $template = null, array $children = [], $rows = [])
+    public function __construct(string $name, int|float|null $span, ?string $template = null, array $children = [], ?array $rows = [])
     {
         $this->setName($name);
         $this->setSpan($span);

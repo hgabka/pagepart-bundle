@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Helper\Services;
 
+use Closure;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\NodeBundle\Entity\Node;
@@ -63,18 +64,18 @@ class PagePartCreatorService
     /**
      * Add a single pagepart to an existing page for a specific language, in an optional position.
      *
-     * @param mixed(Node|string)  $nodeOrInternalName
-     *                                                A Node instance or the internal name.
-     *                                                When the internal name is passed we'll get the node instance.
-     *                                                Based on the language we'll locate the correct Page instance.
-     *                                                A completely configured pagepart for this language
-     *                                                The languagecode. nl|fr|en|.. . Just one.
-     *                                                Where you want the pagepart to be
-     * @param mixed(integer\NULL) $position
-     *                                                Leave null if you want to append at the end.
-     *                                                Otherwise set a position you would like and it'll inject the pagepart in that position.
-     *                                                It won't override pageparts but it will rather inject itself in that position and
-     *                                                push the other pageparts down.
+     * @param Node|string $nodeOrInternalName
+     *                                        A Node instance or the internal name.
+     *                                        When the internal name is passed we'll get the node instance.
+     *                                        Based on the language we'll locate the correct Page instance.
+     *                                        A completely configured pagepart for this language
+     *                                        The languagecode. nl|fr|en|.. . Just one.
+     *                                        Where you want the pagepart to be
+     * @param null|int    $position
+     *                                        Leave null if you want to append at the end.
+     *                                        Otherwise set a position you would like and it'll inject the pagepart in that position.
+     *                                        It won't override pageparts but it will rather inject itself in that position and
+     *                                        push the other pageparts down.
      */
     public function addPagePartToPage($nodeOrInternalName, PagePartInterface $pagePart, string $language, string $context = 'main', $position = null): void
     {
@@ -100,9 +101,9 @@ class PagePartCreatorService
     /**
      * A helper function to more easily append multiple pageparts in different manners.
      *
-     * @param mixed(Node|string) $nodeOrInternalName
-     *                                               The node that you'd like to append the pageparts to. It's also possible to provide an internalname.
-     *                                               The structure array is something like this:
+     * @param Node|string $nodeOrInternalName
+     *                                        The node that you'd like to append the pageparts to. It's also possible to provide an internalname.
+     *                                        The structure array is something like this:
      *
      *      array('main' => array(
      *          function() { return new DummyPagePart('A') }, function() { return new DummyPagePart('B') }
@@ -133,7 +134,7 @@ class PagePartCreatorService
                 if (is_callable($pagePartOrFunction)) {
                     $pagePartOrFunction = $pagePartOrFunction();
 
-                    if (!isset($pagePartOrFunction) || (null === $pagePartOrFunction)) {
+                    if (null === $pagePartOrFunction) {
                         throw new LogicException('A function returned nothing for a pagepart. Make sure you return your instantiated pageparts in your anonymous functions.');
                     }
                 }

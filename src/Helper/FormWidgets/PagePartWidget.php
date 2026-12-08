@@ -9,6 +9,7 @@ use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminFactory;
 use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidget;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
@@ -82,7 +83,7 @@ class PagePartWidget extends FormWidget
     public function getExtraParams(Request $request): array
     {
         $params = [];
-        $editPagePart = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'edit');
+        $editPagePart = RequestHelper::get($request, 'edit');
         if (isset($editPagePart)) {
             $params['editpagepart'] = $editPagePart;
         }
