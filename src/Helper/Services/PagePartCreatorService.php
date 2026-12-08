@@ -34,7 +34,7 @@ class PagePartCreatorService
     /**
      * @var EntityManager|EntityManagerInterface
      */
-    protected $em;
+    protected ?EntityManagerInterface $em = null;
 
     protected ?PagePartRefRepository $pagePartRepo = null;
 
@@ -197,7 +197,7 @@ class PagePartCreatorService
      *
      * @return callable the function that will instantiate a pagepart
      */
-    public function getCreatorArgumentsForPagePartAndProperties(string $pagePartClassName, ?array $setters = null)
+    public function getCreatorArgumentsForPagePartAndProperties(string $pagePartClassName, ?array $setters = null): Closure
     {
         return static function () use ($pagePartClassName, $setters) {
             $pp = new $pagePartClassName();

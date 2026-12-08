@@ -83,7 +83,7 @@ class PageTemplateWidget extends FormWidget
     /**
      * @return HasPageTemplateInterface|PageInterface
      */
-    public function getPage()
+    public function getPage(): HasPageTemplateInterface
     {
         return $this->page;
     }

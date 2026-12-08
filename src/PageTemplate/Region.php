@@ -12,7 +12,7 @@ class Region
     /**
      * @var number
      */
-    protected $span;
+    protected int|float|null $span = null;
 
     protected ?string $template = null;
 
@@ -27,13 +27,10 @@ class Region
     protected ?array $rows = null;
 
     /**
-     * @param string $name
      * @param number $span
-     * @param string $template
-     * @param array  $children
      * @param mixed  $rows
      */
-    public function __construct($name, $span, $template = null, $children = [], $rows = [])
+    public function __construct(string $name, $span, ?string $template = null, array $children = [], $rows = [])
     {
         $this->setName($name);
         $this->setSpan($span);

@@ -36,14 +36,13 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *     {{ pagepartadmin_widget(ppAdmin, {'separator': '+++++'}) }}
      *
      * @param Twig_Environment $env
-     * @param PagePartAdmin    $ppAdmin      The pagepart admin to render
-     * @param Form             $form         The form
-     * @param array            $parameters   Additional variables passed to the template
-     * @param string           $templateName
+     * @param PagePartAdmin    $ppAdmin    The pagepart admin to render
+     * @param Form             $form       The form
+     * @param array            $parameters Additional variables passed to the template
      *
      * @return string The html markup
      */
-    public function renderWidget(Environment $env, PagePartAdmin $ppAdmin, $form = null, array $parameters = [], $templateName = null): string
+    public function renderWidget(Environment $env, PagePartAdmin $ppAdmin, $form = null, array $parameters = [], ?string $templateName = null): string
     {
         if (null === $templateName) {
             $templateName = '@HgabkaPagePart/PagePartAdminTwigExtension/widget.html.twig';
@@ -65,7 +64,7 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      * @return usesExtendedPagePartChooser
      */
-    public function getUsesExtendedPagePartChooser()
+    public function getUsesExtendedPagePartChooser(): bool
     {
         return $this->usesExtendedPagePartChooser;
     }
