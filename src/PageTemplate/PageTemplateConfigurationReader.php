@@ -7,7 +7,7 @@ use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 
 use function is_string;
 
-class PageTemplateConfigurationReader implements PageTemplateConfigurationReaderInterface
+readonly class PageTemplateConfigurationReader implements PageTemplateConfigurationReaderInterface
 {
     public function __construct(protected PageTemplateConfigurationParserInterface $parser)
     {

@@ -9,7 +9,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 /**
  * PagePartAdminFactory.
  */
-class PagePartAdminFactory
+readonly class PagePartAdminFactory
 {
     /**
      * Constructor.

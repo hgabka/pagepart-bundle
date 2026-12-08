@@ -13,7 +13,7 @@ use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 /**
  * This event will make sure pageparts are being copied when deepClone is done on an entity implementing hasPagePartsInterface.
  */
-class CloneListener
+readonly class CloneListener
 {
     public function __construct(
         private EntityManagerInterface $em,
