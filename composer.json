@@ -69,7 +69,7 @@
     "require": {
         "php": "^8.4",
         "symfony/framework-bundle": "^7.0|^8.0",
-        "hgabka/utils-bundle": "^8.6"
+        "hgabka/utils-bundle": "^8.7"
     },
     "require-dev": {
         "doctrine/orm": "^3.0",
