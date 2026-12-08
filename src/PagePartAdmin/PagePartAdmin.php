@@ -49,7 +49,7 @@ class PagePartAdmin
         protected PagePartAdminConfiguratorInterface $configurator,
         protected EntityManagerInterface $em,
         protected HasPagePartsInterface $page,
-        $context,
+        ?string $context,
         protected EventDispatcherInterface $eventDispatcher,
     ) {
         if (!$page instanceof EntityInterface) {
@@ -292,10 +292,7 @@ class PagePartAdmin
         return $ppRefRepo->getPagePart($id, $this->context, $sequenceNumber);
     }
 
-    /**
-     * @param object $pagepart
-     */
-    public function getClassName($pagepart): string
+    public function getClassName(object $pagepart): string
     {
         return $pagepart::class;
     }
