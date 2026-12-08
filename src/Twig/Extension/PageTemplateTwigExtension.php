@@ -27,9 +27,6 @@ class PageTemplateTwigExtension extends AbstractExtension
         ];
     }
 
-    /**
-     * @param Twig_Environment $env
-     */
     public function renderPageTemplate(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);

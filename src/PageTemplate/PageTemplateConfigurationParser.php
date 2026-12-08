@@ -87,8 +87,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     }
 
     /**
-     * @param mixed $name
-     *
      * @throws Exception
      *
      * @return array

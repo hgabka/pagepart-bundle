@@ -35,7 +35,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      *     {{ pagepartadmin_widget(ppAdmin, {'separator': '+++++'}) }}
      *
-     * @param Twig_Environment $env
      * @param PagePartAdmin    $ppAdmin    The pagepart admin to render
      * @param Form             $form       The form
      * @param array            $parameters Additional variables passed to the template
@@ -73,7 +72,6 @@ class PagePartAdminTwigExtension extends AbstractExtension
      * Set usesExtendedPagePartChooser.
      *
      * @param usesExtendedPagePartChooser the value to set
-     * @param mixed $usesExtendedPagePartChooser
      */
     public function setUsesExtendedPagePartChooser(bool $usesExtendedPagePartChooser): void
     {

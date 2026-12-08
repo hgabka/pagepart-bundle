@@ -28,7 +28,6 @@ class Region
 
     /**
      * @param number $span
-     * @param mixed  $rows
      */
     public function __construct(string $name, $span, ?string $template = null, array $children = [], $rows = [])
     {
@@ -44,9 +43,6 @@ class Region
         return $this->name;
     }
 
-    /**
-     * @return Region
-     */
     public function setName(string $name): static
     {
         $this->name = $name;
@@ -54,19 +50,11 @@ class Region
         return $this;
     }
 
-    /**
-     * @return number
-     */
     public function getSpan(): int|float|null
     {
         return $this->span;
     }
 
-    /**
-     * @param number $span
-     *
-     * @return Region
-     */
     public function setSpan(int|float|null $span): static
     {
         $this->span = $span;
@@ -79,9 +67,6 @@ class Region
         return $this->template;
     }
 
-    /**
-     * @return Region
-     */
     public function setTemplate(?string $template): static
     {
         $this->template = $template;
@@ -99,8 +84,6 @@ class Region
 
     /**
      * @param Region[] $children
-     *
-     * @return Region
      */
     public function setChildren(array $children): static
     {
@@ -119,8 +102,6 @@ class Region
 
     /**
      * @param Row[] $rows
-     *
-     * @return Region
      */
     public function setRows(array $rows): static
     {

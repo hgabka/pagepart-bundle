@@ -67,11 +67,8 @@ class PagePartCreatorService
      *                                                A Node instance or the internal name.
      *                                                When the internal name is passed we'll get the node instance.
      *                                                Based on the language we'll locate the correct Page instance.
-     * @param PagePartInterface   $pagePart
      *                                                A completely configured pagepart for this language
-     * @param string              $language
      *                                                The languagecode. nl|fr|en|.. . Just one.
-     * @param string              $context
      *                                                Where you want the pagepart to be
      * @param mixed(integer\NULL) $position
      *                                                Leave null if you want to append at the end.
@@ -105,7 +102,6 @@ class PagePartCreatorService
      *
      * @param mixed(Node|string) $nodeOrInternalName
      *                                               The node that you'd like to append the pageparts to. It's also possible to provide an internalname.
-     * @param array              $structure
      *                                               The structure array is something like this:
      *
      *      array('main' => array(
@@ -120,7 +116,6 @@ class PagePartCreatorService
      *      You can also include variables in the pagepart arrays if you want.
      *
      *      Or optionally you can use the results of the getCreatorArgumentsForPagePartAndProperties function instead of an anonymous function.
-     * @param string $language
      *                         The language of the translation you want to append to
      *
      * @throws LogicException
