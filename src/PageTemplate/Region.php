@@ -28,6 +28,7 @@ class Region
 
     /**
      * @param number $span
+     * @param mixed  $rows
      */
     public function __construct(string $name, $span, ?string $template = null, array $children = [], $rows = [])
     {
