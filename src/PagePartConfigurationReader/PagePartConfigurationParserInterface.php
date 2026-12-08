@@ -10,10 +10,9 @@ interface PagePartConfigurationParserInterface
     /**
      * This will read the $name file and parse it to the PageTemplate.
      *
-     * @param string                               $name
      * @param PagePartAdminConfiguratorInterface[] $existing
      *
      * @throws Exception
      */
-    public function parse($name, array $existing = []): PagePartAdminConfiguratorInterface;
+    public function parse(string $name, array $existing = []): PagePartAdminConfiguratorInterface;
 }

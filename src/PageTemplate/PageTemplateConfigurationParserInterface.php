@@ -4,5 +4,5 @@ namespace Hgabka\PagePartBundle\PageTemplate;
 
 interface PageTemplateConfigurationParserInterface
 {
-    public function parse($name): PageTemplateInterface;
+    public function parse(string $name): PageTemplateInterface;
 }

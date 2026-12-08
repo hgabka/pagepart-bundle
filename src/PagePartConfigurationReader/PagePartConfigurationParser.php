@@ -28,14 +28,13 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
     /**
      * This will read the $name file and parse it to the PageTemplate.
      *
-     * @param string                               $name
      * @param PagePartAdminConfiguratorInterface[] $existing
      *
      * @throws Exception
      *
      * @return PagePartAdminConfiguratorInterface
      */
-    public function parse($name, array $existing = []): PagePartAdminConfigurator
+    public function parse(string $name, array $existing = []): PagePartAdminConfigurator
     {
         if (in_array($name, $this->stack, true)) {
             throw new RuntimeException(sprintf('Recursion detected when parsing %s -> %s', implode(' -> ', $this->stack), $name));
