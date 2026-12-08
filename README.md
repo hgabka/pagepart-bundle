@@ -222,3 +222,7 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 - Docblock- és típusjavítások (`setPageTemplate(Node|string)`).
 - BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.9.
+
+## 8.8.1
+
+- Hét osztály `readonly class` lett.
