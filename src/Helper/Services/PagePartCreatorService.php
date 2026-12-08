@@ -34,7 +34,7 @@ class PagePartCreatorService
     /**
      * @var EntityManager|EntityManagerInterface
      */
-    protected $em;
+    protected ?EntityManagerInterface $em = null;
 
     protected ?PagePartRefRepository $pagePartRepo = null;
 

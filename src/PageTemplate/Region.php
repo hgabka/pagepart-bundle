@@ -12,7 +12,7 @@ class Region
     /**
      * @var number
      */
-    protected $span;
+    protected int|float|null $span = null;
 
     protected ?string $template = null;
 
