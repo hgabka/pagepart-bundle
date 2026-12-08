@@ -19,13 +19,12 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     /**
      * This will read the $name file and parse it to the PageTemplate.
      *
-     * @param string $name
      *
      * @throws Exception
      *
      * @return PageTemplateInterface
      */
-    public function parse($name): PageTemplate
+    public function parse(string $name): PageTemplate
     {
         $rawData = $this->getRawData($name);
 
@@ -89,8 +88,6 @@ class PageTemplateConfigurationParser implements PageTemplateConfigurationParser
     }
 
     /**
-     * @param mixed $name
-     *
      * @throws Exception
      *
      * @return array
