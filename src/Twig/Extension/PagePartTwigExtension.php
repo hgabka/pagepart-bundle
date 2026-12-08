@@ -24,7 +24,7 @@ class PagePartTwigExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('render_pageparts', [$this, 'renderPageParts'], ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
+            new TwigFunction('render_pageparts', $this->renderPageParts(...), ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
             new TwigFunction('getpageparts', ['needs_environment' => true, $this, 'getPageParts']),
         ];
     }

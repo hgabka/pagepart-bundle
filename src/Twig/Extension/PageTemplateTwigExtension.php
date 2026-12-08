@@ -21,9 +21,9 @@ class PageTemplateTwigExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('render_pagetemplate', [$this, 'renderPageTemplate'], ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
-            new TwigFunction('getpagetemplate', [$this, 'getPageTemplate']),
-            new TwigFunction('render_pagetemplate_configuration', [$this, 'renderPageTemplateConfiguration'], ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
+            new TwigFunction('render_pagetemplate', $this->renderPageTemplate(...), ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
+            new TwigFunction('getpagetemplate', $this->getPageTemplate(...)),
+            new TwigFunction('render_pagetemplate_configuration', $this->renderPageTemplateConfiguration(...), ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
         ];
     }
 
