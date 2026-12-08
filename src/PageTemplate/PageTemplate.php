@@ -40,7 +40,7 @@ class PageTemplate implements PageTemplateInterface
     }
 
     /**
-     * @param row[] $rows
+     * @param Row[] $rows
      */
     public function setRows(array $rows): static
     {
