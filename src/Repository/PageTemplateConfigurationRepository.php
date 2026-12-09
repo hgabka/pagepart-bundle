@@ -14,10 +14,7 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
  */
 class PageTemplateConfigurationRepository extends EntityRepository
 {
-    /**
-     * @return PageTemplateConfiguration
-     */
-    public function findFor(HasPageTemplateInterface $page): ?object
+    public function findFor(HasPageTemplateInterface $page): ?PageTemplateConfiguration
     {
         return $this->findOneBy(['pageId' => $page->getId(), 'pageEntityName' => ClassLookup::getClass($page)]);
     }

@@ -73,6 +73,24 @@ YAML);
         );
     }
 
+    public function testBundlePagePartsGetTheirDefaultPreview(): void
+    {
+        $this->write('config/pageparts/main.yaml', <<<'YAML'
+name: Main
+context: main
+types:
+    - { name: Text, class: Hgabka\PagePartBundle\Entity\TextPagePart }
+    - { name: Image, class: Hgabka\PagePartBundle\Entity\ImagePagePart, preview: custom.png }
+    - { name: Toc, class: Hgabka\PagePartBundle\Entity\TocPagePart }
+YAML);
+
+        $types = $this->parser()->parse('main')->getPossiblePagePartTypes();
+
+        $this->assertSame('bundles/hgabkapagepart/images/pageparts/text.svg', $types[0]['preview']);
+        $this->assertSame('custom.png', $types[1]['preview']);
+        $this->assertSame('', $types[2]['preview']);
+    }
+
     public function testYmlExtensionIsAFallback(): void
     {
         $this->write('config/pageparts/old.yml', "name: Old\ncontext: old\n");

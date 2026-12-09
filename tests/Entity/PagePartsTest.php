@@ -4,22 +4,32 @@ namespace Hgabka\PagePartBundle\Tests\Entity;
 
 use Hgabka\MediaBundle\Entity\Media;
 use Hgabka\PagePartBundle\Entity\AbstractPagePart;
+use Hgabka\PagePartBundle\Entity\AudioPagePart;
+use Hgabka\PagePartBundle\Entity\ButtonPagePart;
+use Hgabka\PagePartBundle\Entity\DownloadPagePart;
 use Hgabka\PagePartBundle\Entity\HeaderPagePart;
 use Hgabka\PagePartBundle\Entity\ImagePagePart;
+use Hgabka\PagePartBundle\Entity\IntroTextPagePart;
 use Hgabka\PagePartBundle\Entity\LinePagePart;
 use Hgabka\PagePartBundle\Entity\LinkPagePart;
 use Hgabka\PagePartBundle\Entity\RawHTMLPagePart;
 use Hgabka\PagePartBundle\Entity\TextPagePart;
 use Hgabka\PagePartBundle\Entity\TocPagePart;
 use Hgabka\PagePartBundle\Entity\ToTopPagePart;
+use Hgabka\PagePartBundle\Entity\VideoPagePart;
+use Hgabka\PagePartBundle\Form\AudioPagePartAdminType;
+use Hgabka\PagePartBundle\Form\ButtonPagePartAdminType;
+use Hgabka\PagePartBundle\Form\DownloadPagePartAdminType;
 use Hgabka\PagePartBundle\Form\HeaderPagePartAdminType;
 use Hgabka\PagePartBundle\Form\ImagePagePartAdminType;
+use Hgabka\PagePartBundle\Form\IntroTextPagePartAdminType;
 use Hgabka\PagePartBundle\Form\LinePagePartAdminType;
 use Hgabka\PagePartBundle\Form\LinkPagePartAdminType;
 use Hgabka\PagePartBundle\Form\RawHTMLPagePartAdminType;
 use Hgabka\PagePartBundle\Form\TextPagePartAdminType;
 use Hgabka\PagePartBundle\Form\TocPagePartAdminType;
 use Hgabka\PagePartBundle\Form\ToTopPagePartAdminType;
+use Hgabka\PagePartBundle\Form\VideoPagePartAdminType;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -38,6 +48,11 @@ class PagePartsTest extends TestCase
             'raw html' => [RawHTMLPagePart::class, '@HgabkaPagePart/RawHTMLPagePart/view.html.twig', RawHTMLPagePartAdminType::class],
             'toc' => [TocPagePart::class, '@HgabkaPagePart/TocPagePart/view.html.twig', TocPagePartAdminType::class],
             'to top' => [ToTopPagePart::class, '@HgabkaPagePart/ToTopPagePart/view.html.twig', ToTopPagePartAdminType::class],
+            'audio' => [AudioPagePart::class, '@HgabkaPagePart/AudioPagePart/view.html.twig', AudioPagePartAdminType::class],
+            'video' => [VideoPagePart::class, '@HgabkaPagePart/VideoPagePart/view.html.twig', VideoPagePartAdminType::class],
+            'download' => [DownloadPagePart::class, '@HgabkaPagePart/DownloadPagePart/view.html.twig', DownloadPagePartAdminType::class],
+            'intro text' => [IntroTextPagePart::class, '@HgabkaPagePart/IntroTextPagePart/view.html.twig', IntroTextPagePartAdminType::class],
+            'button' => [ButtonPagePart::class, '@HgabkaPagePart/ButtonPagePart/view.html.twig', ButtonPagePartAdminType::class],
         ];
     }
 
@@ -130,5 +145,81 @@ class PagePartsTest extends TestCase
         $this->assertSame('LinePagePart', (string) new LinePagePart());
         $this->assertSame('TocPagePart', (string) new TocPagePart());
         $this->assertSame('ToTopPagePart', (string) new ToTopPagePart());
+    }
+
+    public static function mediaParts(): array
+    {
+        return [
+            'audio' => [AudioPagePart::class],
+            'video' => [VideoPagePart::class],
+            'download' => [DownloadPagePart::class],
+        ];
+    }
+
+    #[DataProvider('mediaParts')]
+    public function testMediaPartsHoldAMediaAndNeedIt(string $class): void
+    {
+        $part = new $class();
+        $media = (new Media())->setUrl('/uploads/media/a.bin');
+
+        $this->assertSame('', (string) $part);
+        $this->assertSame($part, $part->setMedia($media));
+        $this->assertSame($media, $part->getMedia());
+        $this->assertSame('/uploads/media/a.bin', (string) $part);
+
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+        $this->assertCount(1, $validator->validate(new $class()), 'the media is required');
+        $this->assertCount(0, $validator->validate($part));
+    }
+
+    public function testIntroTextKeepsItsContent(): void
+    {
+        $part = (new IntroTextPagePart())->setContent('<p>Hello</p>');
+
+        $this->assertSame('<p>Hello</p>', $part->getContent());
+        $this->assertStringContainsString('Hello', (string) $part);
+    }
+
+    public function testButtonDefaultsAndAccessors(): void
+    {
+        $button = new ButtonPagePart();
+
+        $this->assertSame(ButtonPagePart::TYPE_PRIMARY, $button->getType());
+        $this->assertSame(ButtonPagePart::SIZE_DEFAULT, $button->getSize());
+        $this->assertSame(ButtonPagePart::POSITION_LEFT, $button->getPosition());
+        $this->assertFalse($button->isLinkNewWindow());
+
+        $button->setLinkText('Go')->setLinkUrl('/en/go')->setLinkNewWindow(true)
+            ->setType(ButtonPagePart::TYPE_LINK)->setSize(ButtonPagePart::SIZE_SMALL)->setPosition(ButtonPagePart::POSITION_BLOCK);
+
+        $this->assertSame('Go', $button->getLinkText());
+        $this->assertSame('/en/go', $button->getLinkUrl());
+        $this->assertTrue($button->isLinkNewWindow());
+        $this->assertSame(['link', 'sm', 'block'], [$button->getType(), $button->getSize(), $button->getPosition()]);
+    }
+
+    public static function invalidButtonSetters(): array
+    {
+        return [
+            'type' => ['setType'],
+            'size' => ['setSize'],
+            'position' => ['setPosition'],
+        ];
+    }
+
+    #[DataProvider('invalidButtonSetters')]
+    public function testButtonRejectsUnknownChoices(string $setter): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        (new ButtonPagePart())->$setter('nonsense');
+    }
+
+    public function testButtonRequiresTextAndUrl(): void
+    {
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+        $paths = array_map(static fn ($v) => $v->getPropertyPath(), iterator_to_array($validator->validate(new ButtonPagePart())));
+
+        $this->assertEqualsCanonicalizing(['linkText', 'linkUrl'], $paths);
     }
 }

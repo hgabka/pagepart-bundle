@@ -6,7 +6,6 @@ use Doctrine\ORM\EntityManager;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
-use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -24,7 +23,7 @@ class PagePartTwigExtension extends AbstractExtension
     {
         return [
             new TwigFunction('render_pageparts', $this->renderPageParts(...), ['needs_environment' => true, 'needs_context' => true, 'is_safe' => ['html']]),
-            new TwigFunction('getpageparts', ['needs_environment' => true, $this, 'getPageParts']),
+            new TwigFunction('getpageparts', $this->getPageParts(...)),
         ];
     }
 
@@ -35,7 +34,6 @@ class PagePartTwigExtension extends AbstractExtension
     public function renderPageParts(Environment $env, array $twigContext, HasPagePartsInterface $page, string $contextName = 'main', array $parameters = []): string
     {
         $template = $env->load('@HgabkaPagePart/PagePartTwigExtension/widget.html.twig');
-        // @var $entityRepository PagePartRefRepository
         $pageparts = $this->getPageParts($page, $contextName);
         $newTwigContext = array_merge($parameters, [
             'pageparts' => $pageparts,
@@ -53,10 +51,6 @@ class PagePartTwigExtension extends AbstractExtension
      */
     public function getPageParts(HasPagePartsInterface $page, string $context = 'main'): array
     {
-        // @var $entityRepository PagePartRefRepository
-        $entityRepository = $this->em->getRepository(PagePartRef::class);
-        $pageparts = $entityRepository->getPageParts($page, $context);
-
-        return $pageparts;
+        return $this->em->getRepository(PagePartRef::class)->getPageParts($page, $context);
     }
 }

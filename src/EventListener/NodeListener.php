@@ -39,9 +39,8 @@ readonly class NodeListener
         if ($page instanceof HasPageTemplateInterface) {
             $pageTemplateWidget = new PageTemplateWidget($page, $event->getRequest(), $this->em, $this->pagePartAdminFactory, $this->templateReader, $this->pagePartReader, $this->pageTemplateConfiguratiorService);
 
-            // @var Tab $propertiesTab
             $propertiesTab = $tabPane->getTabByTitle('hg_node.tab.properties.title');
-            if (null !== $propertiesTab) {
+            if ($propertiesTab instanceof Tab) {
                 $propertiesWidget = $propertiesTab->getWidget();
                 $tabPane->removeTab($propertiesTab);
                 $tabPane->addTab(new Tab('hg_pagepart.tab.content.title', new ListWidget([$propertiesWidget, $pageTemplateWidget])), 0);
@@ -55,10 +54,9 @@ readonly class NodeListener
             foreach ($pagePartAdminConfigurators as $index => $pagePartAdminConfiguration) {
                 $pagePartWidget = new PagePartWidget($page, $event->getRequest(), $this->em, $pagePartAdminConfiguration, $this->pagePartAdminFactory);
                 if (0 === $index) {
-                    // @var Tab $propertiesTab
                     $propertiesTab = $tabPane->getTabByTitle('hg_node.tab.properties.title');
 
-                    if (null !== $propertiesTab) {
+                    if ($propertiesTab instanceof Tab) {
                         $propertiesWidget = $propertiesTab->getWidget();
                         $tabPane->removeTab($propertiesTab);
                         $tabPane->addTab(new Tab($pagePartAdminConfiguration->getName(), new ListWidget([$propertiesWidget, $pagePartWidget])), 0);

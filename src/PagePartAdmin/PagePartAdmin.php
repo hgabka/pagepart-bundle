@@ -11,13 +11,13 @@ use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
 use InvalidArgumentException;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 use function array_key_exists;
-use function call_user_func;
 use function count;
 use function is_array;
 
@@ -85,7 +85,7 @@ class PagePartAdmin
         $doFlush = false;
         foreach ($this->pagePartRefs as $pagePartRef) {
             // Remove pageparts
-            if ('true' === \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $pagePartRef->getId() . '_deleted')) {
+            if ('true' === RequestHelper::get($request, $pagePartRef->getId() . '_deleted')) {
                 $pagePart = $this->pageParts[$pagePartRef->getId()];
                 $this->em->remove($pagePart);
                 $this->em->remove($pagePartRef);
@@ -99,11 +99,15 @@ class PagePartAdmin
             if (array_key_exists($pagePartRef->getId(), $subPagePartsToDelete)) {
                 $pagePart = $this->pageParts[$pagePartRef->getId()];
                 foreach ($subPagePartsToDelete[$pagePartRef->getId()] as $deleteInfo) {
-                    /** @var EntityInterface[] $objects */
-                    $objects = call_user_func([$pagePart, 'get' . ucfirst($deleteInfo['name'])]);
+                    // the name comes from the request: only an existing getter is called
+                    $getter = 'get' . ucfirst($deleteInfo['name']);
+                    if (!method_exists($pagePart, $getter)) {
+                        continue;
+                    }
 
-                    foreach ($objects as $object) {
-                        if ($object->getId() === $deleteInfo['id']) {
+                    foreach ($pagePart->{$getter}() as $object) {
+                        // the id of the request is a text, the entity's one a number
+                        if ((string) $object->getId() === (string) $deleteInfo['id']) {
                             $this->em->remove($object);
                             $doFlush = true;
                         }
@@ -118,23 +122,23 @@ class PagePartAdmin
 
         // Create the objects for the new pageparts
         $this->newPageParts = [];
-        $newRefIds = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_new');
+        $newRefIds = RequestHelper::get($request, $this->context . '_new');
 
         if (is_array($newRefIds)) {
             foreach ($newRefIds as $newId) {
-                $type = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_type_' . $newId);
+                $type = RequestHelper::get($request, $this->context . '_type_' . $newId);
                 $this->newPageParts[$newId] = new $type();
             }
         }
 
         // Sort pageparts again
-        $sequences = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_sequence');
+        $sequences = RequestHelper::get($request, $this->context . '_sequence');
         if (null !== $sequences) {
             $tempPageparts = $this->pageParts;
             $this->pageParts = [];
             foreach ($sequences as $sequence) {
                 // Pageparts deleted in this very request are still listed in the sequence
-                if ('true' === \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $sequence . '_deleted')) {
+                if ('true' === RequestHelper::get($request, $sequence . '_deleted')) {
                     continue;
                 }
 
@@ -181,21 +185,22 @@ class PagePartAdmin
         $ppRefRepo = $this->em->getRepository(PagePartRef::class);
 
         // Add new pageparts on the correct position + Re-order and save pageparts if needed
-        $sequences = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->context . '_sequence');
+        $sequences = RequestHelper::get($request, $this->context . '_sequence');
 
         $sequencescount = $sequences ? count($sequences) : 0;
         for ($i = 0; $i < $sequencescount; ++$i) {
             $pagePartRefId = $sequences[$i];
+            $pagePart = null;
 
             if (array_key_exists($pagePartRefId, $this->newPageParts)) {
                 $pagePart = $this->newPageParts[$pagePartRefId];
                 $this->em->persist($pagePart);
-                $this->em->flush($pagePart);
+                $this->em->flush();
 
                 $ppRefRepo->addPagePart($this->page, $pagePart, $i + 1, $this->context, false);
             } elseif (array_key_exists($pagePartRefId, $this->pagePartRefs)) {
                 $pagePartRef = $this->pagePartRefs[$pagePartRefId];
-                if ($pagePartRef instanceof PagePartRef && $pagePartRef->getSequencenumber() !== ($i + 1)) {
+                if ($pagePartRef->getSequencenumber() !== ($i + 1)) {
                     $pagePartRef->setSequencenumber($i + 1);
                     $pagePartRef->setContext($this->context);
                     $this->em->persist($pagePartRef);
@@ -203,7 +208,7 @@ class PagePartAdmin
                 $pagePart = $pagePartRef->getPagePart($this->em);
             }
 
-            if (isset($pagePart)) {
+            if (null !== $pagePart) {
                 $this->eventDispatcher->dispatch(
                     new PagePartEvent($pagePart),
                     Events::POST_PERSIST,

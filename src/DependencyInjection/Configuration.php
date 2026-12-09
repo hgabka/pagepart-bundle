@@ -6,6 +6,7 @@ use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
+use Symfony\Component\Config\Definition\NodeInterface;
 
 use function is_array;
 
@@ -80,7 +81,7 @@ class Configuration implements ConfigurationInterface
         $child = $this->getRowNode($name)->finalize($child);
     }
 
-    protected function getRowNode(string $name = ''): \Symfony\Component\Config\Definition\NodeInterface
+    protected function getRowNode(string $name = ''): NodeInterface
     {
         $treeBuilder = new TreeBuilder($name);
         $definition = $treeBuilder->getRootNode();
@@ -105,7 +106,7 @@ class Configuration implements ConfigurationInterface
         $child = $this->getRegionNode($name)->finalize($child);
     }
 
-    protected function getRegionNode(string $name = ''): \Symfony\Component\Config\Definition\NodeInterface
+    protected function getRegionNode(string $name = ''): NodeInterface
     {
         $treeBuilder = new TreeBuilder($name);
         $definition = $treeBuilder->getRootNode();
@@ -114,7 +115,7 @@ class Configuration implements ConfigurationInterface
         return $definition->getNode(true);
     }
 
-    protected function buildRegionNode(NodeDefinition $node)
+    protected function buildRegionNode(ArrayNodeDefinition $node)
     {
         return $node
             ->children()

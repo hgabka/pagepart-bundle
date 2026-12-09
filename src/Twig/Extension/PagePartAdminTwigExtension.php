@@ -3,6 +3,7 @@
 namespace Hgabka\PagePartBundle\Twig\Extension;
 
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
+use Symfony\Component\Form\FormView;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -35,12 +36,12 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *     {{ pagepartadmin_widget(ppAdmin, {'separator': '+++++'}) }}
      *
      * @param PagePartAdmin $ppAdmin    The pagepart admin to render
-     * @param Form          $form       The form
+     * @param null|FormView $form       The form
      * @param array         $parameters Additional variables passed to the template
      *
      * @return string The html markup
      */
-    public function renderWidget(Environment $env, PagePartAdmin $ppAdmin, $form = null, array $parameters = [], ?string $templateName = null): string
+    public function renderWidget(Environment $env, PagePartAdmin $ppAdmin, ?FormView $form = null, array $parameters = [], ?string $templateName = null): string
     {
         if (null === $templateName) {
             $templateName = '@HgabkaPagePart/PagePartAdminTwigExtension/widget.html.twig';

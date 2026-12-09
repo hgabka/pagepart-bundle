@@ -7,7 +7,6 @@ use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
-use Twig_Environment;
 
 /**
  * PagePartTwigExtension.
@@ -43,13 +42,13 @@ class PageTemplateTwigExtension extends AbstractExtension
         return $this->templateConfiguration->findOrCreateFor($page)->getPageTemplate();
     }
 
-    public function renderPageTemplateConfiguration(Twig_Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
+    public function renderPageTemplateConfiguration(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);
 
         $pageTemplate = $pageTemplates[$this->getPageTemplate($page)];
 
-        $template = $env->loadTemplate($parameters['template']);
+        $template = $env->load($parameters['template']);
 
         return $template->render(array_merge(['pageTemplate' => $pageTemplate], $twigContext));
     }

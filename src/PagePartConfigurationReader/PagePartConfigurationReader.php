@@ -37,7 +37,7 @@ class PagePartConfigurationReader implements PagePartConfigurationReaderInterfac
                 $this->configurators[$value] = $this->parser->parse($value, $this->configurators);
                 $pagePartAdminConfigurators[] = $this->configurators[$value];
             } else {
-                throw new Exception("don't know how to handle the pagePartAdminConfiguration " . $value::class);
+                throw new Exception("don't know how to handle the pagePartAdminConfiguration " . get_debug_type($value));
             }
         }
 

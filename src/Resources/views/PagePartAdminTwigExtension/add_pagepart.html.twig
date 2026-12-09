@@ -1,7 +1,7 @@
 <div class="pp-container__add">
     {% if extended is defined and extended == true %}
         <a href="#" class="btn btn-default js-add-pp-select{% if first is defined and first %} js-add-pp-select--first{% endif %} js-pp-modal-button"
-           data-toggle="modal" data-target="#pagePartModal{{ pagepartadmin.context }}"
+           data-target="#pagePartModal{{ pagepartadmin.context }}"
            data-url="{{ path('HgabkaPagePartBundle_admin_newpagepart') }}">
             {{ 'hg_pagepart.select.add' | trans }}
         </a>

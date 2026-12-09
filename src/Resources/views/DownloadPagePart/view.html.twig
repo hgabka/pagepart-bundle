@@ -1,0 +1,7 @@
+{% if resource.media is not empty %}
+    {% set name = resource.media.name %}
+    {% if name is empty %}
+        {% set name = 'hg_pagepart.download.default_name'|trans %}
+    {% endif %}
+    <p class="download-pp"><a href="{{ absolute_url(asset(resource.media.url)) }}" target="_blank" rel="noopener" class="download">{{ name }}</a> <span>| {{ resource.media.contentTypeShort }} {{ resource.media.fileSize }}</span></p>
+{% endif %}
