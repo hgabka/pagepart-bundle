@@ -1,0 +1,9 @@
+{% if resource.media is not empty %}
+    {% if 'video/' in resource.media.contentType|default('') %}
+        {# uploaded video file #}
+        <video class="video-pp" controls preload="metadata" src="{{ asset(resource.media.url) }}" style="max-width:100%"></video>
+    {% else %}
+        {# remote video (YouTube, Vimeo, Dailymotion) #}
+        {% include '@HgabkaMedia/Media/RemoteVideo/preview.html.twig' with {'media': resource.media} %}
+    {% endif %}
+{% endif %}

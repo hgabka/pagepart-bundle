@@ -48,6 +48,37 @@ region:
         max: Maximalizálás
 
 hg_pagepart:
+    download:
+        default_name: Letöltés
+
+    intro_text:
+        content: Tartalom
+
+    button:
+        link_url: Link
+        link_text: Gomb felirata
+        link_new_window: Új ablakban nyíljon meg
+        type:
+            label: Gomb típusa
+            primary: Elsődleges
+            secondary: Másodlagos
+            tertiary: Harmadlagos
+            quaternary: Negyedleges
+            link: Link
+        size:
+            label: Gomb mérete
+            xl: Extra nagy
+            lg: Nagy
+            default: Alapértelmezett
+            sm: Kicsi
+            xs: Extra kicsi
+        position:
+            label: Gomb elhelyezése
+            left: Balra
+            center: Középre
+            right: Jobbra
+            block: Teljes szélesség
+
     tab:
         content:
             title: Tartalom
@@ -60,6 +91,8 @@ hg_pagepart:
                 cancel: Mégse
     select:
         add:  Oldalelem hozzáadása
+        search: 'Keresés…'
+        search_reset: 'Keresés törlése'
 
     template:
         modal:

@@ -51,6 +51,37 @@ region:
         max: Maximize
 
 hg_pagepart:
+    download:
+        default_name: Download
+
+    intro_text:
+        content: Content
+
+    button:
+        link_url: Link
+        link_text: Button text
+        link_new_window: Open in a new window
+        type:
+            label: Button type
+            primary: Primary
+            secondary: Secondary
+            tertiary: Tertiary
+            quaternary: Quaternary
+            link: Link
+        size:
+            label: Button size
+            xl: Extra large
+            lg: Large
+            default: Default
+            sm: Small
+            xs: Extra small
+        position:
+            label: Button position
+            left: Left
+            center: Center
+            right: Right
+            block: Full width
+
     tab:
         content:
             title: Content
@@ -63,6 +94,8 @@ hg_pagepart:
                 cancel: Cancel
     select:
         add:  Add a pagepart
+        search: 'Search…'
+        search_reset: 'Clear search'
 
     template:
         modal:

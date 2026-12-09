@@ -1,0 +1,9 @@
+{% if resource.media is not empty %}
+    {% if 'audio/' in resource.media.contentType|default('') %}
+        {# uploaded audio file #}
+        <audio class="audio-pp" controls preload="metadata" src="{{ asset(resource.media.url) }}"></audio>
+    {% else %}
+        {# remote audio (e.g. SoundCloud) #}
+        {% include '@HgabkaMedia/Media/RemoteAudio/preview.html.twig' with {'media': resource.media} %}
+    {% endif %}
+{% endif %}

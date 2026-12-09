@@ -16,6 +16,26 @@ use function in_array;
 
 class PagePartConfigurationParser implements PagePartConfigurationParserInterface
 {
+    /**
+     * Preview images of the pageparts shipped with the bundle, used when the config gives no `preview`.
+     *
+     * @var array<string, string>
+     */
+    private const DEFAULT_PREVIEWS = [
+        'Hgabka\\PagePartBundle\\Entity\\AudioPagePart' => 'bundles/hgabkapagepart/images/pageparts/audio.svg',
+        'Hgabka\\PagePartBundle\\Entity\\ButtonPagePart' => 'bundles/hgabkapagepart/images/pageparts/button.svg',
+        'Hgabka\\PagePartBundle\\Entity\\DownloadPagePart' => 'bundles/hgabkapagepart/images/pageparts/download.svg',
+        'Hgabka\\PagePartBundle\\Entity\\HeaderPagePart' => 'bundles/hgabkapagepart/images/pageparts/header.svg',
+        'Hgabka\\PagePartBundle\\Entity\\ImagePagePart' => 'bundles/hgabkapagepart/images/pageparts/image.svg',
+        'Hgabka\\PagePartBundle\\Entity\\IntroTextPagePart' => 'bundles/hgabkapagepart/images/pageparts/intro.svg',
+        'Hgabka\\PagePartBundle\\Entity\\LinePagePart' => 'bundles/hgabkapagepart/images/pageparts/line.svg',
+        'Hgabka\\PagePartBundle\\Entity\\LinkPagePart' => 'bundles/hgabkapagepart/images/pageparts/link.svg',
+        'Hgabka\\PagePartBundle\\Entity\\RawHTMLPagePart' => 'bundles/hgabkapagepart/images/pageparts/rawhtml.svg',
+        'Hgabka\\PagePartBundle\\Entity\\TextPagePart' => 'bundles/hgabkapagepart/images/pageparts/text.svg',
+        'Hgabka\\PagePartBundle\\Entity\\ToTopPagePart' => 'bundles/hgabkapagepart/images/pageparts/totop.svg',
+        'Hgabka\\PagePartBundle\\Entity\\VideoPagePart' => 'bundles/hgabkapagepart/images/pageparts/video.svg',
+    ];
+
     private array $stack = [];
 
     public function __construct(
@@ -72,7 +92,12 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
                 continue;
             }
 
-            $types[$type['name']] = ['name' => $type['name'], 'class' => $type['class'], 'preview' => array_key_exists('preview', $type) ? $type['preview'] : ''];
+            $preview = array_key_exists('preview', $type) ? (string) $type['preview'] : '';
+            if ('' === $preview) {
+                $preview = self::DEFAULT_PREVIEWS[ltrim($type['class'], '\\')] ?? '';
+            }
+
+            $types[$type['name']] = ['name' => $type['name'], 'class' => $type['class'], 'preview' => $preview];
             if (isset($type['pagelimit'])) {
                 $types[$type['name']]['pagelimit'] = $type['pagelimit'];
             }
