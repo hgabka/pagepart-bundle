@@ -2,6 +2,10 @@
 
 namespace Hgabka\PagePartBundle\Tests\PagePartConfigurationReader;
 
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use RuntimeException;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationParser;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
@@ -21,7 +25,7 @@ class PagePartConfigurationParserTest extends TestCase
 
     protected function tearDown(): void
     {
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $file) {
             $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
         }
         rmdir($this->dir);
@@ -147,7 +151,7 @@ YAML);
         $this->write('config/pageparts/a.yaml', "name: A\ncontext: a\nextends: b\n");
         $this->write('config/pageparts/b.yaml', "name: B\ncontext: b\nextends: a\n");
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Recursion detected');
         $this->parser()->parse('a');
     }

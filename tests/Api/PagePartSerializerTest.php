@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Tests\Api;
 
+use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Api\FallbackPagePartNormalizer;
 use Hgabka\PagePartBundle\Api\PagePartNormalizerInterface;
@@ -72,7 +73,7 @@ class PagePartSerializerTest extends TestCase
     public function testSerializeAllGroupsByContext(): void
     {
         $text = new TextPagePart()->setContent('x')->setId(5);
-        $reader = $this->createStub(\Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface::class);
+        $reader = $this->createStub(PagePartConfigurationReaderInterface::class);
         $reader->method('getPagePartContexts')->willReturn(['main', 'sidebar', 'main']);
 
         $repository = $this->createStub(PagePartRefRepository::class);

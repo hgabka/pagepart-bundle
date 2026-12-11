@@ -2,6 +2,9 @@
 
 namespace Hgabka\PagePartBundle\Tests\PagePartAdmin;
 
+use InvalidArgumentException;
+use ReflectionProperty;
+use stdClass;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
@@ -193,7 +196,7 @@ class PagePartAdminTest extends TestCase
             return $event;
         });
         $admin = $this->createAdmin([1 => 11, 2 => 12]);
-        new \ReflectionProperty(\Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin::class, 'eventDispatcher')->setValue($admin, $dispatcher);
+        new ReflectionProperty(PagePartAdmin::class, 'eventDispatcher')->setValue($admin, $dispatcher);
 
         // the second id is unknown: it must not dispatch the event of the first one again
         $this->refRepo->method('getPagePart')->willReturn(null);
@@ -219,7 +222,7 @@ class PagePartAdminTest extends TestCase
 
         $admin->preBindRequest(new Request([], [
             'main_new' => ['newpp_1'],
-            'main_type_newpp_1' => \stdClass::class,
+            'main_type_newpp_1' => stdClass::class,
             'main_sequence' => ['newpp_1', '1'],
         ]));
 
@@ -253,7 +256,7 @@ class PagePartAdminTest extends TestCase
 
     public function testNonEntityPageIsRejected(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         new PagePartAdmin(
             $this->createStub(PagePartAdminConfiguratorInterface::class),

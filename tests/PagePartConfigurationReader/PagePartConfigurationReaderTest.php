@@ -2,6 +2,8 @@
 
 namespace Hgabka\PagePartBundle\Tests\PagePartConfigurationReader;
 
+use Exception;
+use stdClass;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationParserInterface;
@@ -61,8 +63,8 @@ class PagePartConfigurationReaderTest extends TestCase
 
     public function testUnsupportedConfigurationIsRejected(): void
     {
-        $this->expectException(\Exception::class);
-        new PagePartConfigurationReader($this->createStub(PagePartConfigurationParserInterface::class))->getPagePartAdminConfigurators($this->page([new \stdClass()]));
+        $this->expectException(Exception::class);
+        new PagePartConfigurationReader($this->createStub(PagePartConfigurationParserInterface::class))->getPagePartAdminConfigurators($this->page([new stdClass()]));
     }
 
     public function testContextsAreUnique(): void

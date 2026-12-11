@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Tests\Entity;
 
+use InvalidArgumentException;
 use Hgabka\MediaBundle\Entity\Media;
 use Hgabka\PagePartBundle\Entity\AbstractPagePart;
 use Hgabka\PagePartBundle\Entity\AudioPagePart;
@@ -210,7 +211,7 @@ class PagePartsTest extends TestCase
     #[DataProvider('invalidButtonSetters')]
     public function testButtonRejectsUnknownChoices(string $setter): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         new ButtonPagePart()->$setter('nonsense');
     }
