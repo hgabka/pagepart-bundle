@@ -2,6 +2,8 @@
 
 namespace Hgabka\PagePartBundle\Tests\PageTemplate;
 
+use Exception;
+use stdClass;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplate;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationParser;
@@ -130,7 +132,7 @@ YAML);
 
     public function testReaderRejectsUnknownTemplateTypes(): void
     {
-        $this->expectException(\Exception::class);
-        new PageTemplateConfigurationReader($this->createStub(PageTemplateConfigurationParserInterface::class))->getPageTemplates($this->page([new \stdClass()]));
+        $this->expectException(Exception::class);
+        new PageTemplateConfigurationReader($this->createStub(PageTemplateConfigurationParserInterface::class))->getPageTemplates($this->page([new stdClass()]));
     }
 }

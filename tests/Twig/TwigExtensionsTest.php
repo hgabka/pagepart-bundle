@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Tests\Twig;
 
+use Doctrine\ORM\EntityManager;
 use Hgabka\PagePartBundle\Entity\PageTemplateConfiguration;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
@@ -18,7 +19,7 @@ class TwigExtensionsTest extends TestCase
     public function testEveryTwigFunctionHasACallableThatTwigCanUse(): void
     {
         $extensions = [
-            new PagePartTwigExtension($this->createStub(\Doctrine\ORM\EntityManager::class)),
+            new PagePartTwigExtension($this->createStub(EntityManager::class)),
             new PageTemplateTwigExtension($this->createStub(PageTemplateConfigurationService::class)),
         ];
 
