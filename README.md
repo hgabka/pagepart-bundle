@@ -233,3 +233,7 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 - A bundle pagepartjai alapértelmezett előnézeti képet kapnak (`bundles/hgabkapagepart/images/pageparts/*.svg`), ha a configban nincs `preview`; a configban megadott `preview` felülírja.
 - Új pagepartok: `AudioPagePart`, `VideoPagePart` (feltöltött fájl lejátszó vagy távoli beágyazás), `DownloadPagePart`, `IntroTextPagePart` (WYSIWYG) és `ButtonPagePart` (link, felirat, új ablak, típus/méret/pozíció). Új táblák: `hg_page_part_{audio,video,download,intro_text,button}_page_parts` – a projektben migráció kell (`doctrine:migrations:diff`).
 - Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.
+
+## 8.10.0
+
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractWysiwygPagePartAdminType`, a kérésből csak `PagePartInterface` példányosítható.
