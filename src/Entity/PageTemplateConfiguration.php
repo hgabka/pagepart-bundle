@@ -76,6 +76,12 @@ class PageTemplateConfiguration
 
     public function getPage(EntityManager $em): ?PageInterface
     {
-        return $em->getRepository($this->getPageEntityname())->find($this->getPageId());
+        $class = $this->getPageEntityname();
+        if (null === $class || !class_exists($class)) {
+            return null;
+        }
+        $page = $em->getRepository($class)->find($this->getPageId());
+
+        return $page instanceof PageInterface ? $page : null;
     }
 }

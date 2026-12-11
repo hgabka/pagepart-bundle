@@ -19,7 +19,7 @@ class PagePartSerializerTest extends TestCase
 {
     public function testFallbackExposesScalarGettersAndDerivesType(): void
     {
-        $text = (new TextPagePart())->setContent('<p>Hello</p>')->setId(7);
+        $text = new TextPagePart()->setContent('<p>Hello</p>')->setId(7);
         $serializer = $this->serializer([$text], []);
 
         $this->assertSame(
@@ -30,8 +30,8 @@ class PagePartSerializerTest extends TestCase
 
     public function testDedicatedNormalizerWinsAndKeepsOrder(): void
     {
-        $first = (new TextPagePart())->setContent('a')->setId(1);
-        $second = (new TextPagePart())->setContent('b')->setId(2);
+        $first = new TextPagePart()->setContent('a')->setId(1);
+        $second = new TextPagePart()->setContent('b')->setId(2);
 
         $normalizer = new class implements PagePartNormalizerInterface {
             public function supports(PagePartInterface $pagePart): bool
@@ -63,7 +63,7 @@ class PagePartSerializerTest extends TestCase
             $event->setData($event->getData() + ['extra' => $event->getLocale()]);
         });
 
-        $text = (new TextPagePart())->setContent('x')->setId(3);
+        $text = new TextPagePart()->setContent('x')->setId(3);
         $result = $this->serializer([$text], [], $dispatcher)->serialize($this->page(), 'hu');
 
         $this->assertSame('hu', $result[0]['extra']);
@@ -71,7 +71,7 @@ class PagePartSerializerTest extends TestCase
 
     public function testSerializeAllGroupsByContext(): void
     {
-        $text = (new TextPagePart())->setContent('x')->setId(5);
+        $text = new TextPagePart()->setContent('x')->setId(5);
         $reader = $this->createStub(\Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface::class);
         $reader->method('getPagePartContexts')->willReturn(['main', 'sidebar', 'main']);
 

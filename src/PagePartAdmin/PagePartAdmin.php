@@ -14,6 +14,7 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
 use InvalidArgumentException;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -28,6 +29,7 @@ class PagePartAdmin
 {
     protected ?string $context = null;
 
+    /** @var array<int|string, PagePartInterface> */
     protected array $pageParts = [];
 
     /**
@@ -35,6 +37,7 @@ class PagePartAdmin
      */
     protected array $pagePartRefs = [];
 
+    /** @var array<int|string, PagePartInterface> */
     protected array $newPageParts = [];
 
     /**
@@ -127,7 +130,10 @@ class PagePartAdmin
         if (is_array($newRefIds)) {
             foreach ($newRefIds as $newId) {
                 $type = RequestHelper::get($request, $this->context . '_type_' . $newId);
-                $this->newPageParts[$newId] = new $type();
+                // the type comes from the request: only pageparts can be created
+                if (is_string($type) && is_a($type, PagePartInterface::class, true)) {
+                    $this->newPageParts[$newId] = new $type();
+                }
             }
         }
 
@@ -146,10 +152,10 @@ class PagePartAdmin
                     $this->pageParts[$sequence] = $this->newPageParts[$sequence];
                 } elseif (array_key_exists($sequence, $tempPageparts)) {
                     $this->pageParts[$sequence] = $tempPageparts[$sequence];
-                } else {
-                    $pagePart = $this->getPagePart($sequence, array_search($sequence, $sequences, true) + 1);
+                } elseif (is_numeric($sequence)) {
+                    $pagePart = $this->getPagePart((int) $sequence, (int) array_search($sequence, $sequences, true) + 1);
                     if (null !== $pagePart) {
-                        $this->pageParts[$sequence] = $pagePart;
+                        $this->pageParts[(int) $sequence] = $pagePart;
                     }
                 }
             }
@@ -168,12 +174,16 @@ class PagePartAdmin
 
         foreach ($this->pageParts as $pagePartRefId => $pagePart) {
             $data['pagepartadmin_' . $pagePartRefId] = $pagePart;
-            $formbuilder->add('pagepartadmin_' . $pagePartRefId, $pagePart->getDefaultAdminType(), ['config' => $this->getConfig()]);
+            /** @var class-string<FormTypeInterface> $adminType */
+            $adminType = $pagePart->getDefaultAdminType();
+            $formbuilder->add('pagepartadmin_' . $pagePartRefId, $adminType, ['config' => $this->getConfig()]);
         }
 
         foreach ($this->newPageParts as $newPagePartRefId => $newPagePart) {
             $data['pagepartadmin_' . $newPagePartRefId] = $newPagePart;
-            $formbuilder->add('pagepartadmin_' . $newPagePartRefId, $newPagePart->getDefaultAdminType(), ['config' => $this->getConfig()]);
+            /** @var class-string<FormTypeInterface> $newAdminType */
+            $newAdminType = $newPagePart->getDefaultAdminType();
+            $formbuilder->add('pagepartadmin_' . $newPagePartRefId, $newAdminType, ['config' => $this->getConfig()]);
         }
 
         $formbuilder->setData($data);
@@ -226,6 +236,9 @@ class PagePartAdmin
      * This getter returns an array holding info on page part types that can be added to the page.
      * The types are filtererd here, based on the amount of page parts of a certain type that can be added to the page.
      */
+    /**
+     * @return list<array<string, mixed>>
+     */
     public function getPossiblePagePartTypes(): array
     {
         $possiblePPTypes = $this->configurator->getPossiblePagePartTypes();
@@ -261,11 +274,17 @@ class PagePartAdmin
         return $this->configurator->getName();
     }
 
+    /**
+     * @return null|array<string, mixed>
+     */
     public function getConfig(): ?array
     {
         return $this->configurator->getConfig();
     }
 
+    /**
+     * @return array<int|string, PagePartInterface>
+     */
     public function getPagePartMap(): array
     {
         return $this->pageParts;
@@ -274,7 +293,7 @@ class PagePartAdmin
     public function getType(PagePartInterface $pagepart): string
     {
         $possiblePagePartTypes = $this->configurator->getPossiblePagePartTypes();
-        foreach ($possiblePagePartTypes as &$pageparttype) {
+        foreach ($possiblePagePartTypes ?? [] as $pageparttype) {
             if ($pageparttype['class'] === ClassLookup::getClass($pagepart)) {
                 return $pageparttype['name'];
             }
@@ -286,7 +305,7 @@ class PagePartAdmin
     /**
      * @return null|PagePartInterface
      */
-    public function getPagePart(int $id, int $sequenceNumber): ?object
+    public function getPagePart(int $id, int $sequenceNumber): ?PagePartInterface
     {
         /** @var PagePartRefRepository $ppRefRepo */
         $ppRefRepo = $this->em->getRepository(PagePartRef::class);
@@ -317,11 +336,17 @@ class PagePartAdmin
         }
 
         // Fetch all the pageparts (only one query per pagepart type)
-        /** @var EntityInterface[] $pageParts */
+        /** @var list<PagePartInterface> $pageParts */
         $pageParts = [];
         foreach ($types as $classname => $ids) {
-            $result = $this->em->getRepository($classname)->findBy(['id' => $ids]);
-            $pageParts = array_merge($pageParts, $result);
+            if (!class_exists($classname)) {
+                continue;
+            }
+            foreach ($this->em->getRepository($classname)->findBy(['id' => $ids]) as $pagePart) {
+                if ($pagePart instanceof PagePartInterface) {
+                    $pageParts[] = $pagePart;
+                }
+            }
         }
 
         // Link the pagepartref to the pagepart

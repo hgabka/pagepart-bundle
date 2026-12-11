@@ -26,6 +26,10 @@ class Region
      */
     protected ?array $rows = null;
 
+    /**
+     * @param Region[]   $children
+     * @param null|Row[] $rows
+     */
     public function __construct(string $name, int|float|null $span, ?string $template = null, array $children = [], ?array $rows = [])
     {
         $this->setName($name);

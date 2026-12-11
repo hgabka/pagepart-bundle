@@ -13,7 +13,9 @@ use Twig\TwigFunction;
  */
 class PagePartAdminTwigExtension extends AbstractExtension
 {
-    private bool $usesExtendedPagePartChooser = false;
+    public function __construct(private readonly bool $usesExtendedPagePartChooser = false)
+    {
+    }
 
     public function getFunctions(): array
     {
@@ -35,9 +37,9 @@ class PagePartAdminTwigExtension extends AbstractExtension
      *
      *     {{ pagepartadmin_widget(ppAdmin, {'separator': '+++++'}) }}
      *
-     * @param PagePartAdmin $ppAdmin    The pagepart admin to render
-     * @param null|FormView $form       The form
-     * @param array         $parameters Additional variables passed to the template
+     * @param PagePartAdmin        $ppAdmin    The pagepart admin to render
+     * @param null|FormView        $form       The form
+     * @param array<string, mixed> $parameters Additional variables passed to the template
      *
      * @return string The html markup
      */
@@ -56,21 +58,5 @@ class PagePartAdminTwigExtension extends AbstractExtension
             'extended' => $this->usesExtendedPagePartChooser,
             'config' => $ppAdmin->getConfig(),
         ]));
-    }
-
-    /**
-     * Get usesExtendedPagePartChooser.
-     */
-    public function getUsesExtendedPagePartChooser(): bool
-    {
-        return $this->usesExtendedPagePartChooser;
-    }
-
-    /**
-     * Set usesExtendedPagePartChooser.
-     */
-    public function setUsesExtendedPagePartChooser(bool $usesExtendedPagePartChooser): void
-    {
-        $this->usesExtendedPagePartChooser = $usesExtendedPagePartChooser;
     }
 }

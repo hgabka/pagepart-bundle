@@ -10,7 +10,7 @@ class PagePartCreatorServiceTest extends TestCase
 {
     public function testTheCreatorArgumentsAreAClosureThatBuildsThePagePart(): void
     {
-        $creator = (new PagePartCreatorService())->getCreatorArgumentsForPagePartAndProperties(CreatedByClosure::class, ['setName' => 'Kim']);
+        $creator = new PagePartCreatorService()->getCreatorArgumentsForPagePartAndProperties(CreatedByClosure::class, ['setName' => 'Kim']);
 
         $this->assertInstanceOf(Closure::class, $creator);
         $pagePart = $creator();

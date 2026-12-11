@@ -13,17 +13,25 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
 
     protected ?string $context = null;
 
+    /** @var null|list<array<string, mixed>> */
     protected ?array $pagePartTypes = null;
 
     protected ?string $widgetTemplate = null;
 
+    /** @var null|array<string, mixed> */
     protected ?array $config = null;
 
+    /**
+     * @return null|list<array<string, mixed>>
+     */
     public function getPossiblePagePartTypes(): ?array
     {
         return $this->pagePartTypes;
     }
 
+    /**
+     * @param list<array<string, mixed>> $pagePartTypes
+     */
     public function setPossiblePagePartTypes(array $pagePartTypes): void
     {
         $this->pagePartTypes = $pagePartTypes;
@@ -69,11 +77,17 @@ class PagePartAdminConfigurator extends AbstractPagePartAdminConfigurator
         $this->widgetTemplate = $widgetTemplate;
     }
 
+    /**
+     * @return null|array<string, mixed>
+     */
     public function getConfig(): ?array
     {
         return $this->config;
     }
 
+    /**
+     * @param null|array<string, mixed> $config
+     */
     public function setConfig(?array $config): static
     {
         $this->config = $config;

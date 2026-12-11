@@ -52,10 +52,9 @@ services:
 
     hgabka_pagepartadmin.twig.extension:
         class: 'Hgabka\PagePartBundle\Twig\Extension\PagePartAdminTwigExtension'
+        arguments: ['%hgabka_page_part.extended%']
         tags:
             -  { name: twig.extension }
-        calls:
-            - [ setUsesExtendedPagePartChooser, [ '%hgabka_page_part.extended%' ] ]
 
     hgabka_pageparts.twig.extension:
         class: 'Hgabka\PagePartBundle\Twig\Extension\PagePartTwigExtension'

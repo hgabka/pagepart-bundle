@@ -62,6 +62,9 @@ class PagePartWidget extends FormWidget
         $this->pagePartAdmin->persist($this->request);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getFormErrors(FormView $formView): array
     {
         $errors = parent::getFormErrors($formView);
@@ -80,6 +83,9 @@ class PagePartWidget extends FormWidget
         return $this->pagePartAdmin;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getExtraParams(Request $request): array
     {
         $params = [];

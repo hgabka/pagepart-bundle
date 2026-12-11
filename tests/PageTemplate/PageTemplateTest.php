@@ -97,7 +97,7 @@ YAML);
             {
             }
 
-            public function getId()
+            public function getId(): ?int
             {
                 return 1;
             }
@@ -123,7 +123,7 @@ YAML);
         $parser = $this->createStub(PageTemplateConfigurationParserInterface::class);
         $parser->method('parse')->willReturn($parsed);
 
-        $result = (new PageTemplateConfigurationReader($parser))->getPageTemplates($this->page(['contentpage', $object]));
+        $result = new PageTemplateConfigurationReader($parser)->getPageTemplates($this->page(['contentpage', $object]));
 
         $this->assertSame(['Parsed' => $parsed, 'Custom' => $object], $result);
     }
@@ -131,6 +131,6 @@ YAML);
     public function testReaderRejectsUnknownTemplateTypes(): void
     {
         $this->expectException(\Exception::class);
-        (new PageTemplateConfigurationReader($this->createStub(PageTemplateConfigurationParserInterface::class)))->getPageTemplates($this->page([new \stdClass()]));
+        new PageTemplateConfigurationReader($this->createStub(PageTemplateConfigurationParserInterface::class))->getPageTemplates($this->page([new \stdClass()]));
     }
 }

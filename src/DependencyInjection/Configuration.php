@@ -4,6 +4,7 @@ namespace Hgabka\PagePartBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeDefinition;
+use Symfony\Component\Config\Definition\Builder\NodeParentInterface;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 use Symfony\Component\Config\Definition\NodeInterface;
@@ -76,9 +77,9 @@ class Configuration implements ConfigurationInterface
         return $treeBuilder;
     }
 
-    protected function evaluateRows(&$child, $name): void
+    protected function evaluateRows(mixed &$child, int|string $name): void
     {
-        $child = $this->getRowNode($name)->finalize($child);
+        $child = $this->getRowNode((string) $name)->finalize($child);
     }
 
     protected function getRowNode(string $name = ''): NodeInterface
@@ -101,9 +102,9 @@ class Configuration implements ConfigurationInterface
             ->end();
     }
 
-    protected function evaluateRegions(&$child, $name): void
+    protected function evaluateRegions(mixed &$child, int|string $name): void
     {
-        $child = $this->getRegionNode($name)->finalize($child);
+        $child = $this->getRegionNode((string) $name)->finalize($child);
     }
 
     protected function getRegionNode(string $name = ''): NodeInterface
@@ -115,7 +116,7 @@ class Configuration implements ConfigurationInterface
         return $definition->getNode(true);
     }
 
-    protected function buildRegionNode(ArrayNodeDefinition $node)
+    protected function buildRegionNode(ArrayNodeDefinition $node): ?NodeParentInterface
     {
         return $node
             ->children()

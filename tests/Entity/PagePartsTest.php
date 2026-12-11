@@ -81,7 +81,7 @@ class PagePartsTest extends TestCase
 
     public function testTextPagePart(): void
     {
-        $part = (new TextPagePart())->setContent('tèst content with s3ç!àL');
+        $part = new TextPagePart()->setContent('tèst content with s3ç!àL');
 
         $this->assertSame('tèst content with s3ç!àL', $part->getContent());
         $this->assertSame('TextPagePart tèst content with s3ç!àL', (string) $part);
@@ -89,7 +89,7 @@ class PagePartsTest extends TestCase
 
     public function testRawHtmlIsEscapedInToString(): void
     {
-        $part = (new RawHTMLPagePart())->setContent('<b>"x"</b>');
+        $part = new RawHTMLPagePart()->setContent('<b>"x"</b>');
 
         $this->assertSame('<b>"x"</b>', $part->getContent());
         $this->assertSame('RawHTMLPagePart &lt;b&gt;&quot;x&quot;&lt;/b&gt;', (string) $part);
@@ -97,7 +97,7 @@ class PagePartsTest extends TestCase
 
     public function testHeaderPagePart(): void
     {
-        $part = (new HeaderPagePart())->setNiv(2)->setTitle('Cím');
+        $part = new HeaderPagePart()->setNiv(2)->setTitle('Cím');
 
         $this->assertSame([2, 'Cím'], [$part->getNiv(), $part->getTitle()]);
         $this->assertSame('HeaderPagePart Cím', (string) $part);
@@ -113,12 +113,12 @@ class PagePartsTest extends TestCase
             ['headerpagepart.niv.not_blank', 'headerpagepart.title.not_blank'],
             array_map(static fn ($v) => $v->getMessage(), iterator_to_array($violations))
         );
-        $this->assertCount(0, $validator->validate((new HeaderPagePart())->setNiv(1)->setTitle('x')));
+        $this->assertCount(0, $validator->validate(new HeaderPagePart()->setNiv(1)->setTitle('x')));
     }
 
     public function testLinkPagePart(): void
     {
-        $part = (new LinkPagePart())->setUrl('https://example.com')->setText('Example')->setOpenInNewWindow(true);
+        $part = new LinkPagePart()->setUrl('https://example.com')->setText('Example')->setOpenInNewWindow(true);
 
         $this->assertSame(['https://example.com', 'Example', true], [$part->getUrl(), $part->getText(), $part->getOpenInNewWindow()]);
         $this->assertSame('LinkPagePart', (string) $part);
@@ -127,17 +127,17 @@ class PagePartsTest extends TestCase
     public function testImagePagePart(): void
     {
         $media = new Media();
-        $part = (new ImagePagePart())->setMedia($media)->setCaption('Caption')->setAltText('Alt')->setLink('/x')->setOpenInNewWindow(false);
+        $part = new ImagePagePart()->setMedia($media)->setCaption('Caption')->setAltText('Alt')->setLink('/x')->setOpenInNewWindow(false);
 
         $this->assertSame([$media, 'Caption', 'Alt', '/x', false], [$part->getMedia(), $part->getCaption(), $part->getAltText(), $part->getLink(), $part->getOpenInNewWindow()]);
     }
 
     public function testNewPartsStartEmpty(): void
     {
-        $this->assertNull((new TextPagePart())->getContent());
-        $this->assertNull((new HeaderPagePart())->getTitle());
-        $this->assertNull((new ImagePagePart())->getMedia());
-        $this->assertNull((new LinkPagePart())->getUrl());
+        $this->assertNull(new TextPagePart()->getContent());
+        $this->assertNull(new HeaderPagePart()->getTitle());
+        $this->assertNull(new ImagePagePart()->getMedia());
+        $this->assertNull(new LinkPagePart()->getUrl());
     }
 
     public function testMarkerPartsHaveStableLabels(): void
@@ -160,7 +160,7 @@ class PagePartsTest extends TestCase
     public function testMediaPartsHoldAMediaAndNeedIt(string $class): void
     {
         $part = new $class();
-        $media = (new Media())->setUrl('/uploads/media/a.bin');
+        $media = new Media()->setUrl('/uploads/media/a.bin');
 
         $this->assertSame('', (string) $part);
         $this->assertSame($part, $part->setMedia($media));
@@ -174,7 +174,7 @@ class PagePartsTest extends TestCase
 
     public function testIntroTextKeepsItsContent(): void
     {
-        $part = (new IntroTextPagePart())->setContent('<p>Hello</p>');
+        $part = new IntroTextPagePart()->setContent('<p>Hello</p>');
 
         $this->assertSame('<p>Hello</p>', $part->getContent());
         $this->assertStringContainsString('Hello', (string) $part);
@@ -212,7 +212,7 @@ class PagePartsTest extends TestCase
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        (new ButtonPagePart())->$setter('nonsense');
+        new ButtonPagePart()->$setter('nonsense');
     }
 
     public function testButtonRequiresTextAndUrl(): void

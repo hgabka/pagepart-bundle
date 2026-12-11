@@ -7,7 +7,7 @@ namespace Hgabka\PagePartBundle\Helper;
  */
 interface HasPagePartsInterface
 {
-    public function getId();
+    public function getId(): ?int;
 
     /**
      * @return array<mixed> configurators or the names of configured ones (the reader refuses anything else)

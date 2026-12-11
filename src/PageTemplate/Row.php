@@ -28,6 +28,9 @@ class Row
         return $this->regions;
     }
 
+    /**
+     * @param Region[] $regions
+     */
     public function setRegions(array $regions): void
     {
         $this->regions = $regions;

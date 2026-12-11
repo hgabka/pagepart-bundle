@@ -34,6 +34,7 @@ class PageTemplateWidget extends FormWidget
      */
     private array $widgets = [];
 
+    /** @var array<int|string, PageTemplateInterface> */
     private array $pageTemplates = [];
 
     /**
@@ -42,10 +43,10 @@ class PageTemplateWidget extends FormWidget
     private array $pagePartAdminConfigurations = [];
 
     public function __construct(
-        private HasPageTemplateInterface $page,
-        private Request $request,
-        private EntityManagerInterface $em,
-        private PagePartAdminFactory $pagePartAdminFactory,
+        private readonly HasPageTemplateInterface $page,
+        private readonly Request $request,
+        private readonly EntityManagerInterface $em,
+        private readonly PagePartAdminFactory $pagePartAdminFactory,
         PageTemplateConfigurationReaderInterface $templateReader,
         PagePartConfigurationReaderInterface $pagePartReader,
         PageTemplateConfigurationService $pageTemplateConfigurationService,
@@ -111,6 +112,9 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getFormErrors(FormView $formView): array
     {
         $errors = [];
@@ -136,6 +140,9 @@ class PageTemplateWidget extends FormWidget
         return null;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getExtraParams(Request $request): array
     {
         return [];
