@@ -172,6 +172,12 @@ class PagePartRef
 
     public function getPagePart(ObjectManager $em): ?PagePartInterface
     {
-        return $em->getRepository($this->getPagePartEntityname())->find($this->getPagePartId());
+        $class = $this->getPagePartEntityname();
+        if (null === $class || !class_exists($class)) {
+            return null;
+        }
+        $pagePart = $em->getRepository($class)->find($this->getPagePartId());
+
+        return $pagePart instanceof PagePartInterface ? $pagePart : null;
     }
 }

@@ -39,7 +39,7 @@ class TwigExtensionsTest extends TestCase
     {
         $page = $this->createStub(HasPageTemplateInterface::class);
         $template = $this->createStub(PageTemplateInterface::class);
-        $configuration = (new PageTemplateConfiguration())->setPageTemplate('home');
+        $configuration = new PageTemplateConfiguration()->setPageTemplate('home');
 
         $service = $this->createStub(PageTemplateConfigurationService::class);
         $service->method('getPageTemplates')->willReturn(['home' => $template]);
@@ -47,7 +47,7 @@ class TwigExtensionsTest extends TestCase
 
         $twig = new Environment(new ArrayLoader(['config.html.twig' => 'template: {{ pageTemplate is defined ? "yes" : "no" }}, x={{ x }}']));
 
-        $html = (new PageTemplateTwigExtension($service))->renderPageTemplateConfiguration($twig, ['x' => 5], $page, ['template' => 'config.html.twig']);
+        $html = new PageTemplateTwigExtension($service)->renderPageTemplateConfiguration($twig, ['x' => 5], $page, ['template' => 'config.html.twig']);
 
         $this->assertSame('template: yes, x=5', $html);
     }

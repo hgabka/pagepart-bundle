@@ -13,7 +13,7 @@ class ExtensionTest extends TestCase
 {
     public function testDefaults(): void
     {
-        $config = (new Processor())->processConfiguration(new Configuration(), []);
+        $config = new Processor()->processConfiguration(new Configuration(), []);
 
         $this->assertFalse($config['extended_pagepart_chooser']);
         $this->assertSame([], $config['pagetemplates']);
@@ -22,12 +22,12 @@ class ExtensionTest extends TestCase
     public function testPagePartPresetsRequireNameAndContext(): void
     {
         $this->expectException(InvalidConfigurationException::class);
-        (new Processor())->processConfiguration(new Configuration(), [['pageparts' => [['types' => []]]]]);
+        new Processor()->processConfiguration(new Configuration(), [['pageparts' => [['types' => []]]]]);
     }
 
     public function testNestedRowsAreAccepted(): void
     {
-        $config = (new Processor())->processConfiguration(new Configuration(), [[
+        $config = new Processor()->processConfiguration(new Configuration(), [[
             'pagetemplates' => ['t' => ['name' => 'T', 'template' => 't.twig', 'rows' => [['regions' => [['name' => 'main', 'rows' => [[['name' => 'inner', 'span' => 6]]]]]]]]],
         ]]);
 
@@ -43,7 +43,7 @@ class ExtensionTest extends TestCase
             'pagetemplates' => ['plain' => ['name' => 'Plain', 'template' => 't.html.twig']],
         ];
 
-        (new HgabkaPagePartExtension())->load([$config], $container);
+        new HgabkaPagePartExtension()->load([$config], $container);
 
         $this->assertTrue($container->getParameter('hgabka_page_part.extended'));
         $this->assertSame('Main', $container->getParameter('hgabka_page_part.page_parts_presets')['main']['name']);

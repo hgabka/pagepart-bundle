@@ -21,7 +21,7 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
      *
      * @var array<string, string>
      */
-    private const DEFAULT_PREVIEWS = [
+    private const array DEFAULT_PREVIEWS = [
         'Hgabka\\PagePartBundle\\Entity\\AudioPagePart' => 'bundles/hgabkapagepart/images/pageparts/audio.svg',
         'Hgabka\\PagePartBundle\\Entity\\ButtonPagePart' => 'bundles/hgabkapagepart/images/pageparts/button.svg',
         'Hgabka\\PagePartBundle\\Entity\\DownloadPagePart' => 'bundles/hgabkapagepart/images/pageparts/download.svg',
@@ -36,12 +36,16 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         'Hgabka\\PagePartBundle\\Entity\\VideoPagePart' => 'bundles/hgabkapagepart/images/pageparts/video.svg',
     ];
 
+    /** @var list<string> */
     private array $stack = [];
 
+    /**
+     * @param array<string, array<string, mixed>> $presets
+     */
     public function __construct(
-        private KernelInterface $kernel,
-        private HgabkaUtils $utils,
-        private array $presets = [],
+        private readonly KernelInterface $kernel,
+        private readonly HgabkaUtils $utils,
+        private readonly array $presets = [],
     ) {
     }
 
@@ -119,7 +123,12 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         return $result;
     }
 
-    private function getValue(string $name)
+    /**
+     * @throws RuntimeException when the configuration cannot be read
+     *
+     * @return array<string, mixed>
+     */
+    private function getValue(string $name): array
     {
         if (isset($this->presets[$name])) {
             return $this->presets[$name];
@@ -138,6 +147,9 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         if (false === $contents) {
             $path = $this->utils->replaceExtension($path, 'yml');
             $contents = file_get_contents($path);
+        }
+        if (false === $contents) {
+            throw new RuntimeException(sprintf('The pagepart configuration "%s" cannot be read.', $path));
         }
 
         return Yaml::parse($contents);

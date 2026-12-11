@@ -112,14 +112,14 @@ readonly class PagePartSerializer
      */
     public function getDefaultType(PagePartInterface $pagePart): string
     {
-        $name = (new ReflectionClass($pagePart))->getShortName();
+        $name = new ReflectionClass($pagePart)->getShortName();
         $name = preg_replace('/PagePart$/', '', $name) ?: $name;
 
         return strtolower((string) preg_replace('/(?<!^)[A-Z]/', '_$0', $name));
     }
 
     /**
-     * @param list<null|string> $names
+     * @param array<null|string> $names
      */
     private function collectRegionNames(Region $region, array &$names): void
     {

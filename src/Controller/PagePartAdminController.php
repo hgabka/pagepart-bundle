@@ -14,6 +14,7 @@ use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -49,6 +50,9 @@ class PagePartAdminController extends AbstractController
         $context = RequestHelper::get($request, 'context');
         $pagePartClass = RequestHelper::get($request, 'type');
 
+        if (!is_string($pageClassName) || !class_exists($pageClassName)) {
+            throw new RuntimeException('The class of the page is unknown');
+        }
         $page = $entityManager->getRepository($pageClassName)->find($pageId);
 
         if (!$page instanceof HasPagePartsInterface) {
@@ -86,7 +90,9 @@ class PagePartAdminController extends AbstractController
         $data = $formBuilder->getData();
         $data['pagepartadmin_' . $id] = $pagePart;
 
-        $formBuilder->add('pagepartadmin_' . $id, $pagePart->getDefaultAdminType(), ['config' => $pagePartAdmin->getConfig()]);
+        /** @var class-string<FormTypeInterface> $adminType */
+        $adminType = $pagePart->getDefaultAdminType();
+        $formBuilder->add('pagepartadmin_' . $id, $adminType, ['config' => $pagePartAdmin->getConfig()]);
         $formBuilder->setData($data);
         $form = $formBuilder->getForm();
         $formview = $form->createView();

@@ -13,6 +13,9 @@ class PagePartNormalizeEvent extends Event
 {
     public const string NAME = 'hgabka_pagepart.normalize';
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function __construct(
         private readonly PagePartInterface $pagePart,
         private readonly ?HasPagePartsInterface $page,

@@ -7,28 +7,30 @@ use Hgabka\PagePartBundle\Form\ButtonPagePartAdminType;
 use InvalidArgumentException;
 use Symfony\Component\Validator\Constraints as Assert;
 
+use function in_array;
+
 #[ORM\Entity]
 #[ORM\Table(name: 'hg_page_part_button_page_parts')]
 class ButtonPagePart extends AbstractPagePart
 {
-    public const TYPE_PRIMARY = 'primary';
-    public const TYPE_SECONDARY = 'secondary';
-    public const TYPE_TERTIARY = 'tertiary';
-    public const TYPE_QUATERNARY = 'quaternary';
-    public const TYPE_LINK = 'link';
+    public const string TYPE_PRIMARY = 'primary';
+    public const string TYPE_SECONDARY = 'secondary';
+    public const string TYPE_TERTIARY = 'tertiary';
+    public const string TYPE_QUATERNARY = 'quaternary';
+    public const string TYPE_LINK = 'link';
 
-    public const SIZE_EXTRA_LARGE = 'xl';
-    public const SIZE_LARGE = 'lg';
-    public const SIZE_DEFAULT = 'default';
-    public const SIZE_SMALL = 'sm';
-    public const SIZE_EXTRA_SMALL = 'xs';
+    public const string SIZE_EXTRA_LARGE = 'xl';
+    public const string SIZE_LARGE = 'lg';
+    public const string SIZE_DEFAULT = 'default';
+    public const string SIZE_SMALL = 'sm';
+    public const string SIZE_EXTRA_SMALL = 'xs';
 
-    public const POSITION_LEFT = 'left';
-    public const POSITION_CENTER = 'center';
-    public const POSITION_RIGHT = 'right';
-    public const POSITION_BLOCK = 'block';
+    public const string POSITION_LEFT = 'left';
+    public const string POSITION_CENTER = 'center';
+    public const string POSITION_RIGHT = 'right';
+    public const string POSITION_BLOCK = 'block';
 
-    public const TYPES = [
+    public const array TYPES = [
         self::TYPE_PRIMARY,
         self::TYPE_SECONDARY,
         self::TYPE_TERTIARY,
@@ -36,7 +38,7 @@ class ButtonPagePart extends AbstractPagePart
         self::TYPE_LINK,
     ];
 
-    public const SIZES = [
+    public const array SIZES = [
         self::SIZE_EXTRA_LARGE,
         self::SIZE_LARGE,
         self::SIZE_DEFAULT,
@@ -44,7 +46,7 @@ class ButtonPagePart extends AbstractPagePart
         self::SIZE_EXTRA_SMALL,
     ];
 
-    public const POSITIONS = [
+    public const array POSITIONS = [
         self::POSITION_LEFT,
         self::POSITION_CENTER,
         self::POSITION_RIGHT,
@@ -163,7 +165,7 @@ class ButtonPagePart extends AbstractPagePart
      */
     private function checked(?string $value, array $allowed, string $what): ?string
     {
-        if (null !== $value && !\in_array($value, $allowed, true)) {
+        if (null !== $value && !in_array($value, $allowed, true)) {
             throw new InvalidArgumentException(sprintf('%s "%s" not supported', $what, $value));
         }
 

@@ -8,6 +8,7 @@ use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
+use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 
 /**
@@ -26,17 +27,16 @@ readonly class CloneListener
     {
         $originalEntity = $event->getEntity();
 
-        if ($originalEntity instanceof HasPagePartsInterface) {
-            $clonedEntity = $event->getClonedEntity();
+        $clonedEntity = $event->getClonedEntity();
 
+        if ($originalEntity instanceof HasPagePartsInterface && $clonedEntity instanceof HasPagePartsInterface) {
             $contexts = $this->pagePartReader->getPagePartContexts($originalEntity);
             foreach ($contexts as $context) {
                 $this->em->getRepository(PagePartRef::class)->copyPageParts($this->em, $originalEntity, $clonedEntity, $context);
             }
         }
 
-        if ($originalEntity instanceof HasPageTemplateInterface) {
-            $clonedEntity = $event->getClonedEntity();
+        if ($originalEntity instanceof HasPageTemplateInterface && $clonedEntity instanceof EntityInterface) {
             $newPageTemplateConfiguration = clone $this->pageTemplateConfiguratiorService->findOrCreateFor($originalEntity);
             $newPageTemplateConfiguration->setId(null);
             $newPageTemplateConfiguration->setPageId($clonedEntity->getId());

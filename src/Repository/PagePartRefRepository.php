@@ -8,7 +8,6 @@ use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\UtilsBundle\Entity\DeepCloneInterface;
-use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
 
 /**
@@ -84,12 +83,18 @@ class PagePartRefRepository extends EntityRepository
         // Fetch all the pageparts (only one query per pagepart type)
         $pageparts = [];
         foreach ($types as $classname => $ids) {
-            $result = $this->getEntityManager()->getRepository($classname)->findBy(['id' => $ids]);
-            $pageparts = array_merge($pageparts, $result);
+            if (!class_exists($classname)) {
+                continue;
+            }
+            foreach ($this->getEntityManager()->getRepository($classname)->findBy(['id' => $ids]) as $pagepart) {
+                if ($pagepart instanceof PagePartInterface) {
+                    $pageparts[] = $pagepart;
+                }
+            }
         }
 
         // Order the pageparts
-        usort($pageparts, static function (EntityInterface $a, EntityInterface $b) use ($order) {
+        usort($pageparts, static function (PagePartInterface $a, PagePartInterface $b) use ($order) {
             $aPosition = $order[$a::class . $a->getId()];
             $bPosition = $order[$b::class . $b->getId()];
 
@@ -167,7 +172,7 @@ class PagePartRefRepository extends EntityRepository
     /**
      * @return null|PagePartInterface
      */
-    public function getPagePart(int $id, string $context, int $sequenceNumber): ?object
+    public function getPagePart(int $id, string $context, int $sequenceNumber): ?PagePartInterface
     {
         $ppRef = $this->find($id);
         if (null === $ppRef) {
@@ -179,6 +184,12 @@ class PagePartRefRepository extends EntityRepository
         $this->getEntityManager()->persist($ppRef);
         $this->getEntityManager()->flush();
 
-        return $this->getEntityManager()->getRepository($ppRef->getPagePartEntityName())->find($ppRef->getPagePartId());
+        $class = $ppRef->getPagePartEntityName();
+        if (null === $class || !class_exists($class)) {
+            return null;
+        }
+        $pagePart = $this->getEntityManager()->getRepository($class)->find($ppRef->getPagePartId());
+
+        return $pagePart instanceof PagePartInterface ? $pagePart : null;
     }
 }

@@ -193,7 +193,7 @@ class PagePartAdminTest extends TestCase
             return $event;
         });
         $admin = $this->createAdmin([1 => 11, 2 => 12]);
-        (new \ReflectionProperty(\Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin::class, 'eventDispatcher'))->setValue($admin, $dispatcher);
+        new \ReflectionProperty(\Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin::class, 'eventDispatcher')->setValue($admin, $dispatcher);
 
         // the second id is unknown: it must not dispatch the event of the first one again
         $this->refRepo->method('getPagePart')->willReturn(null);
@@ -211,6 +211,19 @@ class PagePartAdminTest extends TestCase
         $admin->preBindRequest(new Request([], ['main_sequence' => ['1', '404', '2']]));
 
         self::assertSame([1, 2], array_keys($admin->loadedPageParts()));
+    }
+
+    public function testOnlyPagePartsCanBeCreatedFromThePostedType(): void
+    {
+        $admin = $this->createAdmin([1 => 11]);
+
+        $admin->preBindRequest(new Request([], [
+            'main_new' => ['newpp_1'],
+            'main_type_newpp_1' => \stdClass::class,
+            'main_sequence' => ['newpp_1', '1'],
+        ]));
+
+        self::assertArrayNotHasKey('newpp_1', $admin->loadedPageParts());
     }
 
     public function testNewPagePartsAreCreatedFromTheirPostedType(): void

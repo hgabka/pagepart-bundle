@@ -17,7 +17,7 @@ class PagePartConfigurationReaderTest extends TestCase
             {
             }
 
-            public function getId()
+            public function getId(): ?int
             {
                 return 1;
             }
@@ -54,7 +54,7 @@ class PagePartConfigurationReaderTest extends TestCase
         $parser = $this->createMock(PagePartConfigurationParserInterface::class);
         $parser->expects($this->never())->method('parse');
 
-        $result = (new PagePartConfigurationReader($parser))->getPagePartAdminConfigurators($this->page([$custom]));
+        $result = new PagePartConfigurationReader($parser)->getPagePartAdminConfigurators($this->page([$custom]));
 
         $this->assertSame([$custom], $result);
     }
@@ -62,7 +62,7 @@ class PagePartConfigurationReaderTest extends TestCase
     public function testUnsupportedConfigurationIsRejected(): void
     {
         $this->expectException(\Exception::class);
-        (new PagePartConfigurationReader($this->createStub(PagePartConfigurationParserInterface::class)))->getPagePartAdminConfigurators($this->page([new \stdClass()]));
+        new PagePartConfigurationReader($this->createStub(PagePartConfigurationParserInterface::class))->getPagePartAdminConfigurators($this->page([new \stdClass()]));
     }
 
     public function testContextsAreUnique(): void

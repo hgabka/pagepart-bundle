@@ -16,11 +16,9 @@ use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Hgabka\PagePartBundle\Repository\PageTemplateConfigurationRepository;
-use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
 use LogicException;
 
-use function call_user_func;
 use function count;
 use function is_callable;
 use function is_string;
@@ -121,7 +119,10 @@ class PagePartCreatorService
      *
      * @throws LogicException
      */
-    public function addPagePartsToPage($nodeOrInternalName, array $structure, string $language): void
+    /**
+     * @param array<string, list<callable|PagePartInterface>> $structure
+     */
+    public function addPagePartsToPage(Node|string $nodeOrInternalName, array $structure, string $language): void
     {
         $node = $this->getNode($nodeOrInternalName);
 
@@ -159,8 +160,11 @@ class PagePartCreatorService
         $node = $this->getNode($nodeOrInternalName);
         /** @var NodeTranslation $translation */
         $translation = $node->getNodeTranslation($language, true);
-        /** @var EntityInterface|HasPageTemplateInterface $page */
         $page = $translation->getRef($this->em);
+
+        if (!$page instanceof HasPageTemplateInterface) {
+            throw new LogicException('The page of the node does not support page templates.');
+        }
 
         /** @var PageTemplateConfigurationRepository $repo */
         $repo = $this->em->getRepository(PageTemplateConfiguration::class);
@@ -185,8 +189,8 @@ class PagePartCreatorService
      *
      * It'll return an anonymous function which instantiates the pagepart.
      *
-     * @param string $pagePartClassName the full class name of the pagepart you want to instantiate
-     * @param array  $setters           An array of setternames and their values. array('setName' => 'Kim', 'isDeveloper' => true)
+     * @param string                    $pagePartClassName the full class name of the pagepart you want to instantiate
+     * @param null|array<string, mixed> $setters           An array of setternames and their values. array('setName' => 'Kim', 'isDeveloper' => true)
      *
      * @return Closure the function that will instantiate a pagepart
      */
@@ -197,7 +201,7 @@ class PagePartCreatorService
 
             if (null !== $setters) {
                 foreach ($setters as $setter => $value) {
-                    call_user_func([$pp, $setter], $value);
+                    $pp->{$setter}($value);
                 }
             }
 

@@ -13,7 +13,7 @@ use Twig\TwigFunction;
  */
 class PageTemplateTwigExtension extends AbstractExtension
 {
-    public function __construct(private PageTemplateConfigurationService $templateConfiguration)
+    public function __construct(private readonly PageTemplateConfigurationService $templateConfiguration)
     {
     }
 
@@ -26,6 +26,10 @@ class PageTemplateTwigExtension extends AbstractExtension
         ];
     }
 
+    /**
+     * @param array<string, mixed> $twigContext
+     * @param array<string, mixed> $parameters
+     */
     public function renderPageTemplate(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);
@@ -42,6 +46,10 @@ class PageTemplateTwigExtension extends AbstractExtension
         return $this->templateConfiguration->findOrCreateFor($page)->getPageTemplate();
     }
 
+    /**
+     * @param array<string, mixed> $twigContext
+     * @param array<string, mixed> $parameters
+     */
     public function renderPageTemplateConfiguration(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
         $pageTemplates = $this->templateConfiguration->getPageTemplates($page);

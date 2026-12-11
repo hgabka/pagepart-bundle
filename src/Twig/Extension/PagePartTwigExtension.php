@@ -28,8 +28,9 @@ class PagePartTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param string $contextName The pagepart context
-     * @param array  $parameters  Some extra parameters
+     * @param array<string, mixed> $twigContext
+     * @param string               $contextName The pagepart context
+     * @param array<string, mixed> $parameters  Some extra parameters
      */
     public function renderPageParts(Environment $env, array $twigContext, HasPagePartsInterface $page, string $contextName = 'main', array $parameters = []): string
     {
