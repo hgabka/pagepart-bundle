@@ -241,3 +241,8 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 ## 8.11.0
 
 - Új: `DiscardDraftListener`: ha a `node-bundle` (8.15-től) elvet egy piszkozatot, törli az oldal pagepartjait, a hivatkozásaikat és az oldalsablon-beállítást.
+
+## 8.11.1
+
+- Javítás: a `DiscardDraftListener` felesleges null-vizsgálata kikerült (PHPStan 7-es szint).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
