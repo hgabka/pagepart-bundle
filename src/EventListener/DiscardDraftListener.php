@@ -25,7 +25,7 @@ readonly class DiscardDraftListener
     public function onDiscardDraft(NodeEvent $event): void
     {
         $page = $event->getPage();
-        if (null === $page || null === $page->getId()) {
+        if (null === $page->getId()) {
             return;
         }
 
