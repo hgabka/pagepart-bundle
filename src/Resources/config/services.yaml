@@ -89,6 +89,14 @@ services:
         tags:
             - { name: kernel.event_listener, event: hgabka_node.adaptForm, method: adaptForm }
 
+    hgabka_pageparts.discard_draft.listener:
+        class: 'Hgabka\PagePartBundle\EventListener\DiscardDraftListener'
+        arguments:
+          - '@doctrine.orm.entity_manager'
+          - '@hgabka_page_part.repository.page_template_configuration'
+        tags:
+            - { name: kernel.event_listener, event: hgabka_node.discardDraft, method: onDiscardDraft }
+
     hgabka_pageparts.clone.listener:
         class: 'Hgabka\PagePartBundle\EventListener\CloneListener'
         arguments:
