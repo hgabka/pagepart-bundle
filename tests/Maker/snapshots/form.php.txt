@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Form\PageParts;
+
+use App\Entity\PageParts\ProjectHeroPagePart;
+use Hgabka\MediaBundle\Form\Type\MediaType;
+use Hgabka\NodeBundle\Form\Type\URLChooserType;
+use Hgabka\PagePartBundle\Form\AbstractPagePartAdminType;
+use Hgabka\UtilsBundle\Form\WysiwygType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ProjectHeroPagePartAdminType extends AbstractPagePartAdminType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder->add('heading', TextType::class, [
+            'label' => 'pagepart.project_hero.heading',
+            'required' => true,
+        ]);
+        $builder->add('body', WysiwygType::class, [
+            'label' => 'pagepart.project_hero.body',
+            'required' => false,
+        ]);
+        $builder->add('summary', TextareaType::class, [
+            'label' => 'pagepart.project_hero.summary',
+            'required' => false,
+        ]);
+        $builder->add('link', URLChooserType::class, [
+            'label' => 'pagepart.project_hero.link',
+            'required' => false,
+        ]);
+        $builder->add('image', MediaType::class, [
+            'label' => 'pagepart.project_hero.image',
+            'required' => false,
+            'mediatype' => 'image',
+        ]);
+        $builder->add('photo', MediaType::class, [
+            'label' => 'pagepart.project_hero.photo',
+            'required' => true,
+            'mediatype' => 'image',
+        ]);
+        $builder->add('featured', CheckboxType::class, [
+            'label' => 'pagepart.project_hero.featured',
+            'required' => false,
+        ]);
+        $builder->add('publishedAt', DateTimeType::class, [
+            'label' => 'pagepart.project_hero.published_at',
+            'required' => false,
+            'widget' => 'single_text',
+            'input' => 'datetime_immutable',
+        ]);
+        $builder->add('price', NumberType::class, [
+            'label' => 'pagepart.project_hero.price',
+            'required' => false,
+            'input' => 'string',
+        ]);
+        $builder->add('count', IntegerType::class, [
+            'label' => 'pagepart.project_hero.count',
+            'required' => true,
+        ]);
+    }
+
+    public function getBlockPrefix(): string
+    {
+        return 'app_pagepart_projectherotype';
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        parent::configureOptions($resolver);
+        $resolver->setDefaults([
+            'data_class' => ProjectHeroPagePart::class,
+        ]);
+    }
+}
