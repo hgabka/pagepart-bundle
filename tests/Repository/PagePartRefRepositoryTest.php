@@ -37,7 +37,7 @@ class PagePartRefRepositoryTest extends TestCase
 
     public function testGetPagePartMovesTheRefAndReturnsThePagePart(): void
     {
-        $ref = (new PagePartRef())
+        $ref = new PagePartRef()
             ->setId(5)
             ->setPagePartId(55)
             ->setPagePartEntityname(TextPagePart::class);
