@@ -4,7 +4,9 @@ namespace Hgabka\PagePartBundle\Tests\DependencyInjection;
 
 use Hgabka\PagePartBundle\DependencyInjection\Configuration;
 use Hgabka\PagePartBundle\DependencyInjection\HgabkaPagePartExtension;
+use Hgabka\PagePartBundle\Maker\MakePagePart;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\MakerBundle\Maker\AbstractMaker;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -48,5 +50,18 @@ class ExtensionTest extends TestCase
         $this->assertTrue($container->getParameter('hgabka_page_part.extended'));
         $this->assertSame('Main', $container->getParameter('hgabka_page_part.page_parts_presets')['main']['name']);
         $this->assertSame('Plain', $container->getParameter('hgabka_page_part.page_templates_presets')['plain']['name']);
+    }
+
+    public function testTheMakerIsATaggedServiceWhenTheMakerBundleIsThere(): void
+    {
+        if (!class_exists(AbstractMaker::class)) {
+            $this->markTestSkipped('symfony/maker-bundle is not installed.');
+        }
+
+        $container = new ContainerBuilder();
+        new HgabkaPagePartExtension()->load([], $container);
+
+        $this->assertTrue($container->hasDefinition(MakePagePart::class));
+        $this->assertArrayHasKey('maker.command', $container->getDefinition(MakePagePart::class)->getTags());
     }
 }

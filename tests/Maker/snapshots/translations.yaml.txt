@@ -1,0 +1,12 @@
+pagepart:
+    project_hero:
+        heading: Heading
+        body: Body
+        summary: Summary
+        link: Link
+        image: Image
+        photo: Photo
+        featured: Featured
+        published_at: Published at
+        price: Price
+        count: Count

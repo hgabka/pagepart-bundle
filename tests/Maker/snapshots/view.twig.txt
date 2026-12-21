@@ -1,0 +1,26 @@
+<section class="project-hero">
+    <p class="project-hero__heading">{{ resource.heading }}</p>
+    {% if resource.body %}
+        <div class="project-hero__body">{{ resource.body|raw }}</div>
+    {% endif %}
+    {% if resource.summary %}
+        <p class="project-hero__summary">{{ resource.summary|nl2br }}</p>
+    {% endif %}
+    {% if resource.link %}
+        <a class="project-hero__link" href="{{ resource.link }}">{{ resource.link }}</a>
+    {% endif %}
+    {% if resource.image %}
+        <img class="project-hero__image" src="{{ resource.image.url }}" alt="">
+    {% endif %}
+    <img class="project-hero__photo" src="{{ resource.photo.url }}" alt="">
+    {% if resource.featured %}
+        {# featured is on #}
+    {% endif %}
+    {% if resource.publishedAt %}
+        <time class="project-hero__published-at">{{ resource.publishedAt|date('Y-m-d H:i') }}</time>
+    {% endif %}
+    {% if resource.price %}
+        <p class="project-hero__price">{{ resource.price }}</p>
+    {% endif %}
+    <p class="project-hero__count">{{ resource.count }}</p>
+</section>

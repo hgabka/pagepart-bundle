@@ -151,6 +151,36 @@ class VideoPagePart extends AbstractPagePart
 
 A `Helper\Services\PagePartCreatorService` (`addPagePartToPage()`, `addPagePartsToPage()`) oldalrészek programozott felvételére szolgál (pl. fixture-ökben, importokban).
 
+## Új pagepart készítése: `make:hgabka:pagepart`
+
+Ha a projektben van `symfony/maker-bundle` (fejlesztői függőség), a bundle egy makert ad egy új pagepart váz elkészítéséhez, a kézi másolgatás helyett:
+
+```bash
+bin/console make:hgabka:pagepart Hero
+```
+
+A név a „PagePart” nélkül értendő (`Hero`, `ProjectHero`; a `hero` és a `HeroPagePart` is jó). A parancs, mint a `make:entity`, egyenként kérdezi a mezőket (név, típus, kötelező-e, fordítandó-e), vagy megadhatók az `--field` kapcsolóval, ilyenkor nem kérdez:
+
+```bash
+bin/console make:hgabka:pagepart ProjectHero \
+    --field=heading:string:required:translate --field=body:wysiwyg:translate \
+    --field=image:media --field=link:url --field=featured:boolean \
+    --config=config/pageparts/main.yml --title="Projekt fejléc" --api
+```
+
+A mező: `név:típus[:required][:translate]`. Típusok: `string`, `text`, `wysiwyg`, `integer`, `boolean`, `decimal`, `datetime`, `url` (`URLChooserType`), `media` (`Media` kapcsolat, `MediaType`). A `translate` az auto-translation `#[Translate]` attribútumát teszi a szöveges mezőre. Alapból minden mező opcionális.
+
+Létrehozza:
+
+- `src/Entity/PageParts/<Név>PagePart.php`: attribútum-mapping, getter/setter, `getDefaultView()`, `getDefaultAdminType()`. A tábla neve `app_page_part_<név>_page_parts` (a `--table-prefix` állítja),
+- `src/Form/PageParts/<Név>PagePartAdminType.php`: a mezők, a címkék kulcsa `pagepart.<név>.<mező>`,
+- `templates/PageParts/<Név>/view.html.twig`: a mezők egy `<section>`-ben (csak váz, a kinézet a tiéd),
+- `--api`: `src/Api/<Név>PagePartNormalizer.php`, ha van média-mező. A skaláris mezőket a `FallbackPagePartNormalizer` már kiadja, ezért csak a média-mezők (`{url}`) miatt kell normalizer.
+
+A `--config` megadott pagepart-konfigurációba (pl. `config/pageparts/main.yml`) felveszi a típust: egyetlen sort szúr be a `types:` lista végére a fájl stílusában, a többihez nem nyúl. Ha nem találja a listát, kiírja a beteendő sort. Meglévő fájlt soha nem ír felül: ha egy létrehozandó fájl már megvan, hibával megáll, mielőtt bármit írna.
+
+A parancs végén kiírja a teendőket: a migráció (`make:migration`), és a címkék YAML-blokkja a fordításokhoz (ezt nem írja a fordítófájlba, mert egy meglévő YAML szerkesztése elronthatná).
+
 ## Események és integráció
 
 - `Event\Events::POST_PERSIST` (`hgabka_pagepart.postPersist`, `PagePartEvent`) – oldalrész mentése után.
@@ -246,3 +276,8 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 - Javítás: a `DiscardDraftListener` felesleges null-vizsgálata kikerült (PHPStan 7-es szint).
 - Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+
+## 8.12.0
+
+- Új: `make:hgabka:pagepart` (MakerBundle): új pagepart váza (entitás, admin űrlap, sablon, opcionálisan API-normalizer és bejegyzés a pagepart-konfigurációba). Lásd fent.
+- Új: `Maker\FieldDefinition`, `Maker\FieldType`, `Maker\FieldPrompter`: a mezők megadása és kikérdezése, az oldal-maker (node-bundle) is ezt használja.

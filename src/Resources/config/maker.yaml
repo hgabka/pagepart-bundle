@@ -1,0 +1,3 @@
+services:
+    Hgabka\PagePartBundle\Maker\MakePagePart:
+        tags: ['maker.command']

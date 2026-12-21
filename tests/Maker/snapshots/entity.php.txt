@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Entity\PageParts;
+
+use App\Form\PageParts\ProjectHeroPagePartAdminType;
+use Doctrine\ORM\Mapping as ORM;
+use Hgabka\AutoTranslationBundle\Attribute\Translate;
+use Hgabka\MediaBundle\Entity\Media;
+use Hgabka\PagePartBundle\Entity\AbstractPagePart;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'app_page_part_project_hero_page_parts')]
+class ProjectHeroPagePart extends AbstractPagePart
+{
+    #[Translate]
+    #[ORM\Column(name: 'heading', type: 'string', length: 255, nullable: false)]
+    private ?string $heading = null;
+
+    #[Translate]
+    #[ORM\Column(name: 'body', type: 'text', nullable: true)]
+    private ?string $body = null;
+
+    #[ORM\Column(name: 'summary', type: 'text', nullable: true)]
+    private ?string $summary = null;
+
+    #[ORM\Column(name: 'link', type: 'string', length: 255, nullable: true)]
+    private ?string $link = null;
+
+    #[ORM\ManyToOne(targetEntity: Media::class)]
+    #[ORM\JoinColumn(name: 'image_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?Media $image = null;
+
+    #[ORM\ManyToOne(targetEntity: Media::class)]
+    #[ORM\JoinColumn(name: 'photo_id', referencedColumnName: 'id', nullable: false)]
+    private ?Media $photo = null;
+
+    #[ORM\Column(name: 'featured', type: 'boolean', nullable: true)]
+    private ?bool $featured = null;
+
+    #[ORM\Column(name: 'published_at', type: 'datetime_immutable', nullable: true)]
+    private ?\DateTimeImmutable $publishedAt = null;
+
+    #[ORM\Column(name: 'price', type: 'decimal', precision: 10, scale: 2, nullable: true)]
+    private ?string $price = null;
+
+    #[ORM\Column(name: 'count', type: 'integer', nullable: false)]
+    private ?int $count = null;
+
+    public function getHeading(): ?string
+    {
+        return $this->heading;
+    }
+
+    public function setHeading(?string $heading): self
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    public function getBody(): ?string
+    {
+        return $this->body;
+    }
+
+    public function setBody(?string $body): self
+    {
+        $this->body = $body;
+
+        return $this;
+    }
+
+    public function getSummary(): ?string
+    {
+        return $this->summary;
+    }
+
+    public function setSummary(?string $summary): self
+    {
+        $this->summary = $summary;
+
+        return $this;
+    }
+
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+
+    public function setLink(?string $link): self
+    {
+        $this->link = $link;
+
+        return $this;
+    }
+
+    public function getImage(): ?Media
+    {
+        return $this->image;
+    }
+
+    public function setImage(?Media $image): self
+    {
+        $this->image = $image;
+
+        return $this;
+    }
+
+    public function getPhoto(): ?Media
+    {
+        return $this->photo;
+    }
+
+    public function setPhoto(?Media $photo): self
+    {
+        $this->photo = $photo;
+
+        return $this;
+    }
+
+    public function isFeatured(): ?bool
+    {
+        return $this->featured;
+    }
+
+    public function setFeatured(?bool $featured): self
+    {
+        $this->featured = $featured;
+
+        return $this;
+    }
+
+    public function getPublishedAt(): ?\DateTimeImmutable
+    {
+        return $this->publishedAt;
+    }
+
+    public function setPublishedAt(?\DateTimeImmutable $publishedAt): self
+    {
+        $this->publishedAt = $publishedAt;
+
+        return $this;
+    }
+
+    public function getPrice(): ?string
+    {
+        return $this->price;
+    }
+
+    public function setPrice(?string $price): self
+    {
+        $this->price = $price;
+
+        return $this;
+    }
+
+    public function getCount(): ?int
+    {
+        return $this->count;
+    }
+
+    public function setCount(?int $count): self
+    {
+        $this->count = $count;
+
+        return $this;
+    }
+
+    public function getDefaultView(): string
+    {
+        return 'PageParts/ProjectHero/view.html.twig';
+    }
+
+    public function getDefaultAdminType(): string
+    {
+        return ProjectHeroPagePartAdminType::class;
+    }
+}

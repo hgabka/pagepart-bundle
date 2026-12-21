@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Api;
+
+use App\Entity\PageParts\ProjectHeroPagePart;
+use Hgabka\PagePartBundle\Api\FallbackPagePartNormalizer;
+use Hgabka\PagePartBundle\Api\PagePartNormalizerInterface;
+use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
+use Hgabka\PagePartBundle\Helper\PagePartInterface;
+
+/**
+ * The scalar fields of the pagepart come from the fallback normalizer; the media fields are added as {url}.
+ */
+class ProjectHeroPagePartNormalizer implements PagePartNormalizerInterface
+{
+    public function __construct(private readonly FallbackPagePartNormalizer $fallback)
+    {
+    }
+
+    public function supports(PagePartInterface $pagePart): bool
+    {
+        return $pagePart instanceof ProjectHeroPagePart;
+    }
+
+    public function getType(PagePartInterface $pagePart): ?string
+    {
+        return null;
+    }
+
+    public function normalize(PagePartInterface $pagePart, string $locale, ?HasPagePartsInterface $page = null): array
+    {
+        /** @var ProjectHeroPagePart $pagePart */
+        $image = $pagePart->getImage();
+        $photo = $pagePart->getPhoto();
+
+        return $this->fallback->normalize($pagePart, $locale, $page) + [
+            'image' => null === $image ? null : ['url' => $image->getUrl()],
+            'photo' => null === $photo ? null : ['url' => $photo->getUrl()],
+        ];
+    }
+}
