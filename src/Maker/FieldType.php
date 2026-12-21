@@ -2,6 +2,8 @@
 
 namespace Hgabka\PagePartBundle\Maker;
 
+use function in_array;
+
 /**
  * The kinds of field a generated pagepart (or page) can have: how it is mapped, typed, edited and shown.
  */
@@ -40,7 +42,7 @@ enum FieldType: string
     /** Only the text fields can be translated by the auto translation bundle */
     public function isTranslatable(): bool
     {
-        return \in_array($this, [self::String, self::Text, self::Wysiwyg], true);
+        return in_array($this, [self::String, self::Text, self::Wysiwyg], true);
     }
 
     /** The form type class and the extra options of the field in the admin form */

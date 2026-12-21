@@ -4,6 +4,9 @@ namespace Hgabka\PagePartBundle\Maker;
 
 use InvalidArgumentException;
 
+use function array_slice;
+use function in_array;
+
 /**
  * A field of a generated entity.
  */
@@ -43,13 +46,13 @@ final readonly class FieldDefinition
             throw new InvalidArgumentException(sprintf('Unknown field type "%s" in "%s". Types: %s.', $parts[1], $definition, implode(', ', FieldType::values())));
         }
 
-        $flags = \array_slice($parts, 2);
+        $flags = array_slice($parts, 2);
         $unknown = array_diff($flags, ['required', 'translate']);
         if ([] !== $unknown) {
             throw new InvalidArgumentException(sprintf('Unknown flag "%s" in "%s". Flags: required, translate.', reset($unknown), $definition));
         }
 
-        return new self($name, $type, !\in_array('required', $flags, true), \in_array('translate', $flags, true));
+        return new self($name, $type, !in_array('required', $flags, true), in_array('translate', $flags, true));
     }
 
     /**
@@ -61,7 +64,7 @@ final readonly class FieldDefinition
             return sprintf('"%s" is not a field name: use lowerCamelCase letters and digits, e.g. "buttonLabel".', $name);
         }
 
-        if (\in_array(strtolower($name), self::RESERVED, true)) {
+        if (in_array(strtolower($name), self::RESERVED, true)) {
             return sprintf('"%s" cannot be a field name.', $name);
         }
 
@@ -81,7 +84,7 @@ final readonly class FieldDefinition
     /** "heading", "isFeatured" -> getter name */
     public function getter(): string
     {
-        return ($this->type === FieldType::Boolean ? 'is' : 'get') . $this->studly();
+        return (FieldType::Boolean === $this->type ? 'is' : 'get') . $this->studly();
     }
 
     public function setter(): string

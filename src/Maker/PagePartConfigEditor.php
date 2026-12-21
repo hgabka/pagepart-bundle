@@ -2,6 +2,8 @@
 
 namespace Hgabka\PagePartBundle\Maker;
 
+use function count;
+
 /**
  * Adds a pagepart type to the "types:" list of a pagepart configuration file (config/pageparts/*.yml) by inserting
  * one line, so the rest of the file (comments, order, quoting) stays as it was.
@@ -34,13 +36,13 @@ final class PagePartConfigEditor
         /** @var null|string $indent the indentation of the items */
         $indent = null;
         $inline = true;
-        for ($i = $start + 1, $count = \count($lines); $i < $count; ++$i) {
+        for ($i = $start + 1, $count = count($lines); $i < $count; ++$i) {
             $line = $lines[$i];
             if ('' !== trim($line) && 1 === preg_match('/^\S/', $line) && !str_starts_with($line, '#')) {
                 break;
             }
             if (1 === preg_match('/^(\s*)- (.*)$/', $line, $match)) {
-                $indent = $indent ?? $match[1];
+                $indent ??= $match[1];
                 if ($match[1] === $indent) {
                     $inline = $inline && str_starts_with($match[2], '{');
                     $last = $i;

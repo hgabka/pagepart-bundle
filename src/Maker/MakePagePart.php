@@ -15,6 +15,10 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 
+use function is_string;
+
+use const PREG_SPLIT_NO_EMPTY;
+
 /**
  * bin/console make:hgabka:pagepart Hero
  *
@@ -105,7 +109,7 @@ final class MakePagePart extends AbstractMaker
         $listLine = $this->configEditor->line($this->title($spec, $input), $spec->entityClass());
         $configDone = false;
         $configPath = $input->getOption('config');
-        if (\is_string($configPath) && '' !== $configPath) {
+        if (is_string($configPath) && '' !== $configPath) {
             $path = $root . '/' . ltrim($configPath, '/');
             $edited = is_file($path) ? $this->configEditor->addType((string) file_get_contents($path), $this->title($spec, $input), $spec->entityClass()) : null;
             if (null === $edited) {
@@ -150,7 +154,7 @@ final class MakePagePart extends AbstractMaker
     private function title(PagePartSpec $spec, InputInterface $input): string
     {
         $title = $input->getOption('title');
-        if (\is_string($title) && '' !== $title) {
+        if (is_string($title) && '' !== $title) {
             return $title;
         }
 

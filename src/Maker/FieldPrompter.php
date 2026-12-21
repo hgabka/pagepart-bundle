@@ -2,7 +2,10 @@
 
 namespace Hgabka\PagePartBundle\Maker;
 
+use InvalidArgumentException;
 use Symfony\Component\Console\Style\SymfonyStyle;
+
+use function in_array;
 
 /**
  * Asks for the fields of a new entity one by one, like make:entity does. Shared by the pagepart and the page maker.
@@ -24,7 +27,7 @@ final class FieldPrompter
         $io->writeln('Add the fields of the entity. Types: ' . implode(', ', FieldType::values()) . '.');
 
         while (true) {
-            $name = $io->ask('New field name (press <return> to stop adding fields)', null, function (?string $value) use (&$names): ?string {
+            $name = $io->ask('New field name (press <return> to stop adding fields)', null, static function (?string $value) use (&$names): ?string {
                 if (null === $value || '' === trim($value)) {
                     return null;
                 }
@@ -32,10 +35,10 @@ final class FieldPrompter
                 $value = trim($value);
                 $error = FieldDefinition::validateName($value);
                 if (null !== $error) {
-                    throw new \InvalidArgumentException($error);
+                    throw new InvalidArgumentException($error);
                 }
-                if (\in_array($value, $names, true)) {
-                    throw new \InvalidArgumentException(sprintf('The field "%s" is there already.', $value));
+                if (in_array($value, $names, true)) {
+                    throw new InvalidArgumentException(sprintf('The field "%s" is there already.', $value));
                 }
 
                 return $value;

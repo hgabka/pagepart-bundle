@@ -2,6 +2,9 @@
 
 namespace Hgabka\PagePartBundle\Maker;
 
+use function count;
+use function strlen;
+
 /**
  * The files of a new pagepart: the entity, its admin form, its template and, for a pagepart with media, the API
  * normalizer. It only builds the content (nothing is written here), so it can be tested without a project.
@@ -46,7 +49,7 @@ final class PagePartScaffolder
     private function classPath(PagePartSpec $spec, string $class): string
     {
         // App\Entity\PageParts\HeroPagePart -> src/Entity/PageParts/HeroPagePart.php
-        return $spec->srcDir . '/' . str_replace('\\', '/', substr($class, \strlen($spec->rootNamespace) + 1)) . '.php';
+        return $spec->srcDir . '/' . str_replace('\\', '/', substr($class, strlen($spec->rootNamespace) + 1)) . '.php';
     }
 
     private function entity(PagePartSpec $spec): string
@@ -75,8 +78,8 @@ final class PagePartScaffolder
         $members[] = "    public function getDefaultAdminType(): string\n    {\n        return " . $spec->name . "PagePartAdminType::class;\n    }";
 
         // the properties follow each other, the methods have an empty line between
-        $properties = array_slice($members, 0, \count($spec->fields));
-        $methods = array_slice($members, \count($spec->fields));
+        $properties = array_slice($members, 0, count($spec->fields));
+        $methods = array_slice($members, count($spec->fields));
         $out .= ([] === $properties ? '' : implode("\n\n", $properties) . "\n\n") . implode("\n\n", $methods) . "\n}\n";
 
         return $out;
@@ -138,7 +141,7 @@ final class PagePartScaffolder
         $out .= "    public function supports(PagePartInterface \$pagePart): bool\n    {\n        return \$pagePart instanceof " . $name . ";\n    }\n\n";
         $out .= "    public function getType(PagePartInterface \$pagePart): ?string\n    {\n        return null;\n    }\n\n";
         $out .= "    public function normalize(PagePartInterface \$pagePart, string \$locale, ?HasPagePartsInterface \$page = null): array\n    {\n";
-        $out .= "        /** @var " . $name . " \$pagePart */\n";
+        $out .= '        /** @var ' . $name . " \$pagePart */\n";
 
         $media = array_values(array_filter($spec->fields, static fn (FieldDefinition $field): bool => FieldType::Media === $field->type));
         foreach ($media as $field) {
