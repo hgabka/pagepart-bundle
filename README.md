@@ -277,7 +277,7 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 - Javítás: a `DiscardDraftListener` felesleges null-vizsgálata kikerült (PHPStan 7-es szint).
 - Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
 
-## 8.12.0 (kiadatlan)
+## 8.12.0
 
 - Új: `make:hgabka:pagepart` (MakerBundle): új pagepart váza (entitás, admin űrlap, sablon, opcionálisan API-normalizer és bejegyzés a pagepart-konfigurációba). Lásd fent.
 - Új: `Maker\FieldDefinition`, `Maker\FieldType`, `Maker\FieldPrompter`: a mezők megadása és kikérdezése, az oldal-maker (node-bundle) is ezt használja.
