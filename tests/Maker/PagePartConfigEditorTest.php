@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class PagePartConfigEditorTest extends TestCase
 {
-    private const INLINE = <<<'YAML'
+    private const string INLINE = <<<'YAML'
 name: Main
 context: main
 config: {viewCss: ['build/main.css'], editor_mode: parfum }

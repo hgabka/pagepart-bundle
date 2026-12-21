@@ -50,7 +50,7 @@ class PagePartAdminTest extends TestCase
         $parts = [];
         $sequenceNumber = 1;
         foreach ($refs as $refId => $partId) {
-            $ref = (new PagePartRef())
+            $ref = new PagePartRef()
                 ->setId($refId)
                 ->setPagePartId($partId)
                 ->setPagePartEntityname($partClass)
