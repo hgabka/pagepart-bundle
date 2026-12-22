@@ -62,7 +62,7 @@ types:
     - { name: Fejléc,  class: Hgabka\PagePartBundle\Entity\HeaderPagePart }
     - { name: Kép,     class: Hgabka\PagePartBundle\Entity\ImagePagePart }
     - { name: Videó,   class: App\Entity\PageParts\VideoPagePart, pagelimit: 1 }
-# további kulcsok: extends (másik konfig kiterjesztése), widget_template, types[].preview, types[].pagelimit
+# további kulcsok: extends (másik konfig kiterjesztése), widget_template, types[].preview, types[].description (tooltip a pagepart-választó modálban, fordítható kulcs is lehet), types[].pagelimit
 ```
 
 A konfigurációt a projekt `config/pageparts/` mappájából, vagy `Bundle:név` hivatkozással bundle `Resources/config/pageparts/` mappájából tölti be a `PagePartConfigurationParser`.
@@ -260,6 +260,7 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 ## 8.9.4
 
 - A bővített pagepart-választó modál (`extended_pagepart_chooser: true`) a Kunstmaan 7 kinézetét kapta: kereső a fejlécben (a JS a `hgabka/utils-bundle`-ben van), kártyás elrendezés. A „hozzáadás" gomb nem használ `data-toggle`-t (az admin több Bootstrapet is betölt), a modált a szerkesztő JS nyitja.
+- A bundle pagepartjai alapértelmezett leírást is kapnak (`hg_pagepart.type_description.*` fordítási kulcsok, az admin nyelve szerint), ha a configban nincs `description`; a configban megadott érték felülírja. Ha nincs leírás, nincs tooltip.
 - A bundle pagepartjai alapértelmezett előnézeti képet kapnak (`bundles/hgabkapagepart/images/pageparts/*.svg`), ha a configban nincs `preview`; a configban megadott `preview` felülírja.
 - Új pagepartok: `AudioPagePart`, `VideoPagePart` (feltöltött fájl lejátszó vagy távoli beágyazás), `DownloadPagePart`, `IntroTextPagePart` (WYSIWYG) és `ButtonPagePart` (link, felirat, új ablak, típus/méret/pozíció). Új táblák: `hg_page_part_{audio,video,download,intro_text,button}_page_parts` – a projektben migráció kell (`doctrine:migrations:diff`).
 - Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.

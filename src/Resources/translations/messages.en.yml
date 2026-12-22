@@ -92,6 +92,21 @@ hg_pagepart:
             button:
                 delete: Delete
                 cancel: Cancel
+    type_description:
+        audio: 'Audio with a player, e.g. a podcast or recording'
+        button: 'Prominent button with a label and a link'
+        download: 'Link to a downloadable file'
+        header: 'Heading or subheading (H1–H6)'
+        image: 'Image with a caption and an optional link'
+        intro_text: 'Introduction, a highlighted text at the top of the page'
+        line: 'Horizontal separator line'
+        link: 'Simple text link'
+        raw_html: 'Free HTML code, e.g. for embeds'
+        text: 'Formattable text block'
+        to_top: '"Back to top" button'
+        toc: 'Automatic table of contents from the headings of the page'
+        video: 'Embedded video (e.g. YouTube, Vimeo)'
+
     select:
         add:  Add a pagepart
         search: 'Search…'

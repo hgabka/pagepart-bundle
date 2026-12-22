@@ -18,15 +18,20 @@
             <div class="modal-body clearfix">
                 <div class="row">
                     {% for pagePartType in pagepartadmin.possiblePagePartTypes %}
-                        <div class="pp-search__item js-pp-search-item col-sm-6 col-md-4" data-pp-name="{{ pagePartType.name|trans }}">
+                        <div class="pp-search__item js-pp-search-item col-xs-6 col-sm-4 col-md-3" data-pp-name="{{ pagePartType.name|trans }}">
                             {% if pagePartType.preview %}
                                 {% set background = asset(pagePartType.preview) %}
                             {% else %}
                                 {% set background = asset('bundles/hgabkautils/default-theme/img/kunstmaan/ppchooser-placeholder.svg') %}
                             {% endif %}
-                            <a href="#" class="js-add-pp-button pp_modal__preview" data-pagepartclass="{{ pagePartType.class }}" data-pagepartmodalname="pagePartModal{{ pagepartadmin.context }}">
+                            <a href="#" class="js-add-pp-button pp_modal__preview"data-pagepartclass="{{ pagePartType.class }}" data-pagepartmodalname="pagePartModal{{ pagepartadmin.context }}">
                                 <figure class="pp_modal__preview__card">
-                                    <img class="pp_modal__preview__card__image" src="{{ background }}" alt="">
+                                    <div class="pp_modal__preview__card__media">
+                                        <img class="pp_modal__preview__card__image" src="{{ background }}" alt="">
+                                        {% if pagePartType.description is defined %}
+                                            <span class="pp_modal__preview__card__description">{{ pagePartType.description|trans }}</span>
+                                        {% endif %}
+                                    </div>
                                     <figcaption class="pp_modal__preview__card__name">{{ pagePartType.name|trans }}</figcaption>
                                 </figure>
                             </a>

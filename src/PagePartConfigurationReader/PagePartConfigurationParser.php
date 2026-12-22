@@ -37,6 +37,25 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
         'Hgabka\\PagePartBundle\\Entity\\VideoPagePart' => 'bundles/hgabkapagepart/images/pageparts/video.svg',
     ];
 
+    /**
+     * Translation keys of the descriptions of the pageparts shipped with the bundle, used when the config gives no `description`.
+     */
+    private const array DEFAULT_DESCRIPTIONS = [
+        'Hgabka\\PagePartBundle\\Entity\\AudioPagePart' => 'hg_pagepart.type_description.audio',
+        'Hgabka\\PagePartBundle\\Entity\\ButtonPagePart' => 'hg_pagepart.type_description.button',
+        'Hgabka\\PagePartBundle\\Entity\\DownloadPagePart' => 'hg_pagepart.type_description.download',
+        'Hgabka\\PagePartBundle\\Entity\\HeaderPagePart' => 'hg_pagepart.type_description.header',
+        'Hgabka\\PagePartBundle\\Entity\\ImagePagePart' => 'hg_pagepart.type_description.image',
+        'Hgabka\\PagePartBundle\\Entity\\IntroTextPagePart' => 'hg_pagepart.type_description.intro_text',
+        'Hgabka\\PagePartBundle\\Entity\\LinePagePart' => 'hg_pagepart.type_description.line',
+        'Hgabka\\PagePartBundle\\Entity\\LinkPagePart' => 'hg_pagepart.type_description.link',
+        'Hgabka\\PagePartBundle\\Entity\\RawHTMLPagePart' => 'hg_pagepart.type_description.raw_html',
+        'Hgabka\\PagePartBundle\\Entity\\TextPagePart' => 'hg_pagepart.type_description.text',
+        'Hgabka\\PagePartBundle\\Entity\\ToTopPagePart' => 'hg_pagepart.type_description.to_top',
+        'Hgabka\\PagePartBundle\\Entity\\TocPagePart' => 'hg_pagepart.type_description.toc',
+        'Hgabka\\PagePartBundle\\Entity\\VideoPagePart' => 'hg_pagepart.type_description.video',
+    ];
+
     /** @var list<string> */
     private array $stack = [];
 
@@ -103,6 +122,13 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
             }
 
             $types[$type['name']] = ['name' => $type['name'], 'class' => $type['class'], 'preview' => $preview];
+            $description = array_key_exists('description', $type) ? (string) $type['description'] : '';
+            if ('' === $description) {
+                $description = self::DEFAULT_DESCRIPTIONS[ltrim($type['class'], '\\')] ?? '';
+            }
+            if ('' !== $description) {
+                $types[$type['name']]['description'] = $description;
+            }
             if (isset($type['pagelimit'])) {
                 $types[$type['name']]['pagelimit'] = $type['pagelimit'];
             }
