@@ -298,3 +298,7 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 - Új: a pagepart-választó típusai kaphatnak `description`-t (hover-réteg a modálban), a bundle saját típusainak fordított alapértelmezett leírása van (`hg_pagepart.type_description.*`).
 - Új: a „hozzáadás” gomb ikont és elsődleges színt kapott.
 
+## 8.12.5
+
+- Az időzítő modál dátummezői az admin nyelvén írják a hónapot (formátum: `hg_pagepart.schedule.date_format`), naptár ikonnal, és az üres mező jelentését mondják placeholderként („Azonnal” / „Nem jár le”). A szerver továbbra is a rejtett `YYYY-MM-DDTHH:mm` mezőket olvassa.
+

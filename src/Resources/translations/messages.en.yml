@@ -111,6 +111,9 @@ hg_pagepart:
         title: Schedule the pagepart
         from: Visible from
         until: Visible until
+        date_format: 'MMMM D, YYYY HH:mm'
+        placeholder_from: Immediately
+        placeholder_until: 'Never expires'
         hint: The schedule takes effect when the page is saved.
         error: The end has to be after the start.
         clear: Clear

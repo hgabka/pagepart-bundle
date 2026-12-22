@@ -108,6 +108,9 @@ hg_pagepart:
         title: Megjelenés időzítése
         from: Megjelenés kezdete
         until: Megjelenés vége
+        date_format: 'YYYY. MMMM D. HH:mm'
+        placeholder_from: Azonnal
+        placeholder_until: 'Nem jár le'
         hint: Az időzítés az oldal mentésekor lép életbe.
         error: A megjelenés vége a kezdet után kell legyen.
         clear: Törlés
