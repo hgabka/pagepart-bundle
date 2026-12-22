@@ -3,8 +3,10 @@
 namespace Hgabka\PagePartBundle\Helper\Services;
 
 use Closure;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\NodeBundle\Entity\Node;
 use Hgabka\NodeBundle\Entity\NodeTranslation;
 use Hgabka\NodeBundle\Repository\NodeRepository;
@@ -74,6 +76,9 @@ class PagePartCreatorService
      *                                        Otherwise set a position you would like and it'll inject the pagepart in that position.
      *                                        It won't override pageparts but it will rather inject itself in that position and
      *                                        push the other pageparts down.
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function addPagePartToPage($nodeOrInternalName, PagePartInterface $pagePart, string $language, string $context = 'main', $position = null): void
     {
@@ -121,6 +126,10 @@ class PagePartCreatorService
      */
     /**
      * @param array<string, list<callable|PagePartInterface>> $structure
+     *
+     * @throws LogicException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function addPagePartsToPage(Node|string $nodeOrInternalName, array $structure, string $language): void
     {
@@ -155,6 +164,9 @@ class PagePartCreatorService
         }
     }
 
+    /**
+     * @throws LogicException
+     */
     public function setPageTemplate(Node|string $nodeOrInternalName, string $language, string $templateName): void
     {
         $node = $this->getNode($nodeOrInternalName);

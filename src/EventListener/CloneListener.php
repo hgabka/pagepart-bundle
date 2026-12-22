@@ -3,6 +3,8 @@
 namespace Hgabka\PagePartBundle\EventListener;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
+use Exception;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
@@ -23,6 +25,10 @@ readonly class CloneListener
     ) {
     }
 
+    /**
+     * @throws Exception
+     * @throws ORMException
+     */
     public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {
         $originalEntity = $event->getEntity();

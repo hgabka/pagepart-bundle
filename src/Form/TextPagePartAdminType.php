@@ -3,6 +3,7 @@
 namespace Hgabka\PagePartBundle\Form;
 
 use Hgabka\PagePartBundle\Entity\TextPagePart;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -15,6 +16,9 @@ class TextPagePartAdminType extends AbstractWysiwygPagePartAdminType
         return 'hgabka_pagepartbundle_textpageparttype';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

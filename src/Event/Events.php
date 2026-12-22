@@ -5,7 +5,7 @@ namespace Hgabka\PagePartBundle\Event;
 /**
  * Events.
  */
-class Events
+readonly class Events
 {
     /**
      * The postPersist event occurs for a given pagePart, after the pagePart is persisted.

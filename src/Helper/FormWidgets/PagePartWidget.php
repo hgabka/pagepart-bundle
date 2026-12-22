@@ -2,16 +2,21 @@
 
 namespace Hgabka\PagePartBundle\Helper\FormWidgets;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminFactory;
 use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidget;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
+use InvalidArgumentException;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 
 class PagePartWidget extends FormWidget
@@ -20,6 +25,8 @@ class PagePartWidget extends FormWidget
 
     /**
      * @param EntityManagerInterface $em The entity manager
+     *
+     * @throws InvalidArgumentException
      */
     public function __construct(
         protected HasPagePartsInterface $page,
@@ -36,6 +43,10 @@ class PagePartWidget extends FormWidget
 
     /**
      * @param FormBuilderInterface $builder The form builder
+     *
+     * @throws BadRequestException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function buildForm(FormBuilderInterface $builder): void
     {
@@ -54,6 +65,11 @@ class PagePartWidget extends FormWidget
 
     /**
      * @param EntityManager $em The entity manager
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws ORMInvalidArgumentException
+     * @throws BadRequestException
      */
     public function persist(EntityManager $em): void
     {
@@ -84,6 +100,8 @@ class PagePartWidget extends FormWidget
     }
 
     /**
+     * @throws BadRequestException
+     *
      * @return array<string, mixed>
      */
     public function getExtraParams(Request $request): array

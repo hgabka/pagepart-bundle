@@ -4,6 +4,7 @@ namespace Hgabka\PagePartBundle\Form;
 
 use Hgabka\PagePartBundle\Entity\LinePagePart;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -20,6 +21,9 @@ class LinePagePartAdminType extends AbstractPagePartAdminType
         return 'hgabka_pagepartbundle_linepageparttype';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

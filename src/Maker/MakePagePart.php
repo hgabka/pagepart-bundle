@@ -48,6 +48,9 @@ final class MakePagePart extends AbstractMaker
         return 'Creates a pagepart: entity, admin form and template';
     }
 
+    /**
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
+     */
     public function configureCommand(Command $command, InputConfiguration $inputConfig): void
     {
         $command
@@ -65,6 +68,10 @@ final class MakePagePart extends AbstractMaker
     {
     }
 
+    /**
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
+     * @throws InvalidArgumentException
+     */
     public function interact(InputInterface $input, ConsoleStyle $io, Command $command): void
     {
         if (null === $input->getArgument('name')) {
@@ -83,6 +90,10 @@ final class MakePagePart extends AbstractMaker
         }
     }
 
+    /**
+     * @throws RuntimeCommandException
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
+     */
     public function generate(InputInterface $input, ConsoleStyle $io, Generator $generator): void
     {
         try {
@@ -151,6 +162,9 @@ final class MakePagePart extends AbstractMaker
         return implode('', array_map(static fn (string $part): string => ucfirst($part), $parts));
     }
 
+    /**
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
+     */
     private function title(PagePartSpec $spec, InputInterface $input): string
     {
         $title = $input->getOption('title');

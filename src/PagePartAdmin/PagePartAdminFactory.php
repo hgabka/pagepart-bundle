@@ -4,6 +4,7 @@ namespace Hgabka\PagePartBundle\PagePartAdmin;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
+use InvalidArgumentException;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -20,6 +21,8 @@ readonly class PagePartAdminFactory
 
     /**
      * @param EntityManagerInterface $em The entity manager
+     *
+     * @throws InvalidArgumentException
      */
     public function createList(PagePartAdminConfiguratorInterface $configurator, EntityManagerInterface $em, HasPagePartsInterface $page, ?string $context = null): PagePartAdmin
     {

@@ -4,11 +4,13 @@ namespace Hgabka\PagePartBundle\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
+use Exception;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReader;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
+use InvalidArgumentException;
 use LogicException;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,6 +19,7 @@ use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -37,6 +40,13 @@ class PagePartAdminController extends AbstractController
         $this->pagepartConfigurationReader = $pagePartConfigurationReader;
     }
 
+    /**
+     * @throws Exception
+     * @throws InvalidArgumentException
+     * @throws InvalidOptionsException
+     * @throws LogicException
+     * @throws RuntimeException
+     */
     #[Route('/newPagePart', name: 'HgabkaPagePartBundle_admin_newpagepart')]
     public function newPagePartAction(Request $request): Response
     {

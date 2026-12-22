@@ -10,11 +10,13 @@ use function in_array;
 /**
  * Asks for the fields of a new entity one by one, like make:entity does. Shared by the pagepart and the page maker.
  */
-final class FieldPrompter
+final readonly class FieldPrompter
 {
     /**
      * @param list<string> $taken     field names that cannot be used (the ones of the entity already)
      * @param bool         $translate whether a text field can be translated (the auto translation bundle is there)
+     *
+     * @throws InvalidArgumentException
      *
      * @return list<FieldDefinition>
      */

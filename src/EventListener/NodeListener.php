@@ -3,6 +3,7 @@
 namespace Hgabka\PagePartBundle\EventListener;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 use Hgabka\NodeBundle\Event\AdaptFormEvent;
 use Hgabka\PagePartBundle\Helper\FormWidgets\PagePartWidget;
 use Hgabka\PagePartBundle\Helper\FormWidgets\PageTemplateWidget;
@@ -31,6 +32,9 @@ readonly class NodeListener
     ) {
     }
 
+    /**
+     * @throws Exception
+     */
     public function adaptForm(AdaptFormEvent $event): void
     {
         $page = $event->getPage();

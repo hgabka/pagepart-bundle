@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\DependencyInjection;
 
+use Exception;
 use Hgabka\PagePartBundle\Api\PagePartNormalizerInterface;
 use Symfony\Bundle\MakerBundle\Maker\AbstractMaker;
 use Symfony\Component\Config\FileLocator;
@@ -18,6 +19,8 @@ class HgabkaPagePartExtension extends Extension
 {
     /**
      * {@inheritdoc}
+     *
+     * @throws Exception
      */
     public function load(array $configs, ContainerBuilder $container): void
     {

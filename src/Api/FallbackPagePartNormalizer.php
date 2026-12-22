@@ -5,6 +5,7 @@ namespace Hgabka\PagePartBundle\Api;
 use DateTimeInterface;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
+use ReflectionException;
 use ReflectionMethod;
 use ReflectionObject;
 
@@ -17,7 +18,7 @@ use const DATE_ATOM;
  * Used for pageparts without a dedicated normalizer: exposes every scalar (or null / DateTime)
  * value readable through a public getXxx() / isXxx() / hasXxx() method without arguments.
  */
-class FallbackPagePartNormalizer implements PagePartNormalizerInterface
+readonly class FallbackPagePartNormalizer implements PagePartNormalizerInterface
 {
     private const array SKIPPED = ['getid', 'getdefaultview', 'getadminview', 'getview', 'getdefaultadmintype'];
 
@@ -31,6 +32,9 @@ class FallbackPagePartNormalizer implements PagePartNormalizerInterface
         return null;
     }
 
+    /**
+     * @throws ReflectionException
+     */
     public function normalize(PagePartInterface $pagePart, string $locale, ?HasPagePartsInterface $page = null): array
     {
         $data = [];

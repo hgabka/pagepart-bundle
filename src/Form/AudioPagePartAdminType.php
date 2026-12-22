@@ -5,6 +5,7 @@ namespace Hgabka\PagePartBundle\Form;
 use Hgabka\MediaBundle\Form\Type\MediaType;
 use Hgabka\PagePartBundle\Entity\AudioPagePart;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class AudioPagePartAdminType extends AbstractPagePartAdminType
@@ -24,6 +25,9 @@ class AudioPagePartAdminType extends AbstractPagePartAdminType
         return 'audiopageparttype';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

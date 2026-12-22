@@ -5,6 +5,9 @@ namespace Hgabka\PagePartBundle\Twig\Extension;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Symfony\Component\Form\FormView;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -40,6 +43,10 @@ class PagePartAdminTwigExtension extends AbstractExtension
      * @param PagePartAdmin        $ppAdmin    The pagepart admin to render
      * @param null|FormView        $form       The form
      * @param array<string, mixed> $parameters Additional variables passed to the template
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
      *
      * @return string The html markup
      */

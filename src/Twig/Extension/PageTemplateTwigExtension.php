@@ -2,9 +2,13 @@
 
 namespace Hgabka\PagePartBundle\Twig\Extension;
 
+use Exception;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -29,6 +33,11 @@ class PageTemplateTwigExtension extends AbstractExtension
     /**
      * @param array<string, mixed> $twigContext
      * @param array<string, mixed> $parameters
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
+     * @throws Exception
      */
     public function renderPageTemplate(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
@@ -41,6 +50,9 @@ class PageTemplateTwigExtension extends AbstractExtension
         return $template->render(array_merge($parameters, $twigContext));
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPageTemplate(HasPageTemplateInterface $page): ?string
     {
         return $this->templateConfiguration->findOrCreateFor($page)->getPageTemplate();
@@ -49,6 +61,11 @@ class PageTemplateTwigExtension extends AbstractExtension
     /**
      * @param array<string, mixed> $twigContext
      * @param array<string, mixed> $parameters
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
+     * @throws Exception
      */
     public function renderPageTemplateConfiguration(Environment $env, array $twigContext, HasPageTemplateInterface $page, array $parameters = []): string
     {
