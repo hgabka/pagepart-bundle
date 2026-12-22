@@ -291,3 +291,10 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 - Új: `make:hgabka:pagepart` (MakerBundle): új pagepart váza (entitás, admin űrlap, sablon, opcionálisan API-normalizer és bejegyzés a pagepart-konfigurációba). Lásd fent.
 - Új: `Maker\FieldDefinition`, `Maker\FieldType`, `Maker\FieldPrompter`: a mezők megadása és kikérdezése, az oldal-maker (node-bundle) is ezt használja.
+
+## 8.12.4
+
+- Új: időzített megjelenés (`visible_from`, `visible_until` a `PagePartRef`-en), admin óra ikonnal és modállal. **Adatbázis-migráció kell** (két nullable oszlop a `hg_page_part_page_part_refs` táblán). Lásd: „Időzített megjelenés”.
+- Új: a pagepart-választó típusai kaphatnak `description`-t (hover-réteg a modálban), a bundle saját típusainak fordított alapértelmezett leírása van (`hg_pagepart.type_description.*`).
+- Új: a „hozzáadás” gomb ikont és elsődleges színt kapott.
+
