@@ -8,6 +8,7 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ButtonPagePartAdminType extends AbstractPagePartAdminType
@@ -54,6 +55,9 @@ class ButtonPagePartAdminType extends AbstractPagePartAdminType
         return 'buttonpageparttype';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

@@ -2,7 +2,11 @@
 
 namespace Hgabka\PagePartBundle\PagePartAdmin;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Event\Events;
 use Hgabka\PagePartBundle\Event\PagePartEvent;
@@ -15,6 +19,7 @@ use Hgabka\UtilsBundle\Helper\RequestHelper;
 use InvalidArgumentException;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormTypeInterface;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -74,6 +79,11 @@ class PagePartAdmin
         return $this->page;
     }
 
+    /**
+     * @throws BadRequestException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function preBindRequest(Request $request): void
     {
         // Fetch all sub-entities that should be removed
@@ -189,6 +199,11 @@ class PagePartAdmin
         $formbuilder->setData($data);
     }
 
+    /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws BadRequestException
+     */
     public function persist(Request $request): void
     {
         /** @var PagePartRefRepository $ppRefRepo */
@@ -237,6 +252,9 @@ class PagePartAdmin
      * The types are filtererd here, based on the amount of page parts of a certain type that can be added to the page.
      */
     /**
+     * @throws NoResultException
+     * @throws NonUniqueResultException
+     *
      * @return list<array<string, mixed>>
      */
     public function getPossiblePagePartTypes(): array
@@ -303,6 +321,9 @@ class PagePartAdmin
     }
 
     /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     *
      * @return null|PagePartInterface
      */
     public function getPagePart(int $id, int $sequenceNumber): ?PagePartInterface

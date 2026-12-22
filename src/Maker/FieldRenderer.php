@@ -6,7 +6,7 @@ namespace Hgabka\PagePartBundle\Maker;
  * The code of one field in the generated classes and templates: the property, the accessors, the form field and
  * the markup. Shared by the pagepart maker and the page maker (node-bundle), so the two make the same code.
  */
-final class FieldRenderer
+final readonly class FieldRenderer
 {
     /**
      * The mapped property with its attributes, indented for a class body.

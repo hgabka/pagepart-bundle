@@ -8,6 +8,7 @@ use Hgabka\PagePartBundle\Entity\ImagePagePart;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -69,6 +70,8 @@ class ImagePagePartAdminType extends AbstractPagePartAdminType
      * Sets the default options for this type.
      *
      * @param OptionsResolver $resolver the resolver for the options
+     *
+     * @throws AccessException
      */
     public function configureOptions(OptionsResolver $resolver): void
     {

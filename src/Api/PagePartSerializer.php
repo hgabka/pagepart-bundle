@@ -3,6 +3,7 @@
 namespace Hgabka\PagePartBundle\Api;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Event\PagePartNormalizeEvent;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
@@ -40,6 +41,8 @@ readonly class PagePartSerializer
      * The pageparts of every context of the page: ["main" => [...], "sidebar" => [...]].
      * Contexts come from the page's pagepart configurations and, for template pages, the regions of the selected template.
      *
+     * @throws Exception
+     *
      * @return array<string, list<array<string, mixed>>>
      */
     public function serializeAll(HasPagePartsInterface $page, string $locale): array
@@ -53,6 +56,8 @@ readonly class PagePartSerializer
     }
 
     /**
+     * @throws Exception
+     *
      * @return list<string>
      */
     public function getContexts(HasPagePartsInterface $page): array

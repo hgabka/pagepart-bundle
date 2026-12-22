@@ -5,6 +5,7 @@ namespace Hgabka\PagePartBundle\Form;
 use Hgabka\MediaBundle\Form\Type\MediaType;
 use Hgabka\PagePartBundle\Entity\VideoPagePart;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class VideoPagePartAdminType extends AbstractPagePartAdminType
@@ -24,6 +25,9 @@ class VideoPagePartAdminType extends AbstractPagePartAdminType
         return 'videopageparttype';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

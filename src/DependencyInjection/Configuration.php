@@ -2,11 +2,14 @@
 
 namespace Hgabka\PagePartBundle\DependencyInjection;
 
+use InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeParentInterface;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\NodeInterface;
 
 use function is_array;
@@ -16,10 +19,13 @@ use function is_array;
  *
  * To learn more see {@link http://symfony.com/doc/current/cookbook/bundles/extension.html#cookbook-bundles-extension-config-class}
  */
-class Configuration implements ConfigurationInterface
+readonly class Configuration implements ConfigurationInterface
 {
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
      */
     public function getConfigTreeBuilder(): TreeBuilder
     {
@@ -77,11 +83,18 @@ class Configuration implements ConfigurationInterface
         return $treeBuilder;
     }
 
+    /**
+     * @throws InvalidConfigurationException
+     * @throws RuntimeException
+     */
     protected function evaluateRows(mixed &$child, int|string $name): void
     {
         $child = $this->getRowNode((string) $name)->finalize($child);
     }
 
+    /**
+     * @throws RuntimeException
+     */
     protected function getRowNode(string $name = ''): NodeInterface
     {
         $treeBuilder = new TreeBuilder($name);
@@ -91,6 +104,9 @@ class Configuration implements ConfigurationInterface
         return $definition->getNode(true);
     }
 
+    /**
+     * @throws RuntimeException
+     */
     protected function buildRowNode(NodeDefinition $node): NodeDefinition
     {
         return $node
@@ -102,11 +118,20 @@ class Configuration implements ConfigurationInterface
             ->end();
     }
 
+    /**
+     * @throws InvalidConfigurationException
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     */
     protected function evaluateRegions(mixed &$child, int|string $name): void
     {
         $child = $this->getRegionNode((string) $name)->finalize($child);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     */
     protected function getRegionNode(string $name = ''): NodeInterface
     {
         $treeBuilder = new TreeBuilder($name);
@@ -116,6 +141,10 @@ class Configuration implements ConfigurationInterface
         return $definition->getNode(true);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     */
     protected function buildRegionNode(ArrayNodeDefinition $node): ?NodeParentInterface
     {
         return $node

@@ -2,8 +2,12 @@
 
 namespace Hgabka\PagePartBundle\Helper\FormWidgets;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
+use Exception;
 use Hgabka\PagePartBundle\Entity\PageTemplateConfiguration;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
@@ -15,8 +19,10 @@ use Hgabka\PagePartBundle\PageTemplate\PageTemplateInterface;
 use Hgabka\PagePartBundle\PageTemplate\Region;
 use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidget;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
+use InvalidArgumentException;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 
 use function array_key_exists;
@@ -42,6 +48,9 @@ class PageTemplateWidget extends FormWidget
      */
     private array $pagePartAdminConfigurations = [];
 
+    /**
+     * @throws Exception
+     */
     public function __construct(
         private readonly HasPageTemplateInterface $page,
         private readonly Request $request,
@@ -84,6 +93,10 @@ class PageTemplateWidget extends FormWidget
 
     /**
      * @param FormBuilderInterface $builder The form builder
+     *
+     * @throws BadRequestException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function buildForm(FormBuilderInterface $builder): void
     {
@@ -92,6 +105,9 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
+    /**
+     * @throws BadRequestException
+     */
     public function bindRequest(Request $request): void
     {
         $configurationname = RequestHelper::get($request, 'pagetemplate_template');
@@ -103,6 +119,11 @@ class PageTemplateWidget extends FormWidget
 
     /**
      * @param EntityManager $em The entity manager
+     *
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     * @throws UniqueConstraintViolationException
+     * @throws BadRequestException
      */
     public function persist(EntityManager $em): void
     {
@@ -148,6 +169,9 @@ class PageTemplateWidget extends FormWidget
         return [];
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private function processRegion(Region $region): void
     {
         if (count($region->getChildren())) {
@@ -159,6 +183,9 @@ class PageTemplateWidget extends FormWidget
         }
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private function loadWidgets(Region $region): void
     {
         $pagePartAdminConfiguration = null;

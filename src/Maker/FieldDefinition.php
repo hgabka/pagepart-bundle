@@ -17,6 +17,9 @@ final readonly class FieldDefinition
         // they are column names too
         'order', 'group', 'key', 'index', 'table', 'select', 'from', 'where', 'limit', 'desc', 'asc', 'column', 'primary', 'references', 'check'];
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function __construct(
         public string $name,
         public FieldType $type,
@@ -36,6 +39,8 @@ final readonly class FieldDefinition
     /**
      * "heading:string", "heading:string:required", "heading:text:translate", "photo:media:required".
      * Flags: "required" (not nullable), "translate".
+     *
+     * @throws InvalidArgumentException
      */
     public static function parse(string $definition): self
     {

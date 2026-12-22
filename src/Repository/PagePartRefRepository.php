@@ -2,8 +2,12 @@
 
 namespace Hgabka\PagePartBundle\Repository;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
@@ -20,6 +24,9 @@ class PagePartRefRepository extends EntityRepository
     /**
      * @param int  $sequencenumber     The sequence numer
      * @param bool $pushOtherPageParts Push other pageparts (sequence + 1)
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function addPagePart(HasPagePartsInterface $page, PagePartInterface $pagepart, int $sequencenumber, string $context = 'main', bool $pushOtherPageParts = true): PagePartRef
     {
@@ -114,6 +121,9 @@ class PagePartRefRepository extends EntityRepository
      * @param HasPagePartsInterface $fromPage The page from where you copy the pageparts
      * @param HasPagePartsInterface $toPage   The page to where you want to copy the pageparts
      * @param string                $context  The pagepart context
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function copyPageParts(EntityManagerInterface $em, HasPagePartsInterface $fromPage, HasPagePartsInterface $toPage, string $context = 'main'): void
     {
@@ -132,6 +142,10 @@ class PagePartRefRepository extends EntityRepository
         }
     }
 
+    /**
+     * @throws NoResultException
+     * @throws NonUniqueResultException
+     */
     public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, ?string $context = 'main'): mixed
     {
         $em = $this->getEntityManager();
@@ -152,6 +166,9 @@ class PagePartRefRepository extends EntityRepository
 
     /**
      * Test if entity has pageparts for the specified context.
+     *
+     * @throws NoResultException
+     * @throws NonUniqueResultException
      */
     public function hasPageParts(HasPagePartsInterface $page, string $context = 'main'): bool
     {
@@ -170,6 +187,9 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     *
      * @return null|PagePartInterface
      */
     public function getPagePart(int $id, string $context, int $sequenceNumber): ?PagePartInterface

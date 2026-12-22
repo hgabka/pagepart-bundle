@@ -8,7 +8,7 @@ use function count;
  * Adds a pagepart type to the "types:" list of a pagepart configuration file (config/pageparts/*.yml) by inserting
  * one line, so the rest of the file (comments, order, quoting) stays as it was.
  */
-final class PagePartConfigEditor
+final readonly class PagePartConfigEditor
 {
     /**
      * @return null|string the new content; null when the list cannot be found or its items are not in a form this

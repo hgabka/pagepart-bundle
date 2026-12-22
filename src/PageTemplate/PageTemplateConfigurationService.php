@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\PageTemplate;
 
+use Exception;
 use Hgabka\PagePartBundle\Entity\PageTemplateConfiguration;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\Repository\PageTemplateConfigurationRepository;
@@ -18,6 +19,8 @@ readonly class PageTemplateConfigurationService
     /**
      * For convenience.
      *
+     * @throws Exception
+     *
      * @return PageTemplateInterface[]
      */
     public function getPageTemplates(HasPageTemplateInterface $page): array
@@ -25,6 +28,9 @@ readonly class PageTemplateConfigurationService
         return $this->reader->getPageTemplates($page);
     }
 
+    /**
+     * @throws Exception
+     */
     public function findOrCreateFor(HasPageTemplateInterface $page): PageTemplateConfiguration
     {
         $pageTemplateConfiguration = $this->repo->findFor($page);

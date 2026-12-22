@@ -6,6 +6,7 @@ use Exception;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use InvalidArgumentException;
 use RuntimeException;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Yaml\Yaml;
@@ -124,7 +125,8 @@ class PagePartConfigurationParser implements PagePartConfigurationParserInterfac
     }
 
     /**
-     * @throws RuntimeException when the configuration cannot be read
+     * @throws RuntimeException         when the configuration cannot be read
+     * @throws InvalidArgumentException
      *
      * @return array<string, mixed>
      */

@@ -119,6 +119,9 @@ class ButtonPagePart extends AbstractPagePart
         return $this->type;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function setType(?string $type): self
     {
         $this->type = $this->checked($type, self::TYPES, 'Type');
@@ -131,6 +134,9 @@ class ButtonPagePart extends AbstractPagePart
         return $this->size;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function setSize(?string $size): self
     {
         $this->size = $this->checked($size, self::SIZES, 'Size');
@@ -143,6 +149,9 @@ class ButtonPagePart extends AbstractPagePart
         return $this->position;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function setPosition(?string $position): self
     {
         $this->position = $this->checked($position, self::POSITIONS, 'Position');
@@ -162,6 +171,8 @@ class ButtonPagePart extends AbstractPagePart
 
     /**
      * @param list<string> $allowed
+     *
+     * @throws InvalidArgumentException
      */
     private function checked(?string $value, array $allowed, string $what): ?string
     {

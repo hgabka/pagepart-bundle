@@ -7,6 +7,7 @@ use Hgabka\PagePartBundle\Entity\LinkPagePart;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -36,6 +37,9 @@ class LinkPagePartAdminType extends AbstractPagePartAdminType
         return 'hgabka_pagepartbundle_linkpageparttype';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

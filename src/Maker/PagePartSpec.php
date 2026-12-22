@@ -16,6 +16,8 @@ final readonly class PagePartSpec
      * @param string                $name        the name without the "PagePart" ending, e.g. "Hero", "ProjectHero"
      * @param list<FieldDefinition> $fields
      * @param string                $tablePrefix the table is "<prefix><snake name>_page_parts"
+     *
+     * @throws InvalidArgumentException
      */
     public function __construct(
         public string $rootNamespace,

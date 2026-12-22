@@ -13,7 +13,7 @@ use Hgabka\PagePartBundle\Entity\ToTopPagePart;
 /**
  * Builder.
  */
-class Builder
+readonly class Builder
 {
     /**
      * @return list<array{name: string, class: class-string}>
