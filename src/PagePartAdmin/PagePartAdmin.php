@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\PagePartAdmin;
 
+use DateTimeImmutable;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
@@ -222,7 +223,8 @@ class PagePartAdmin
                 $this->em->persist($pagePart);
                 $this->em->flush();
 
-                $ppRefRepo->addPagePart($this->page, $pagePart, $i + 1, $this->context, false);
+                $newRef = $ppRefRepo->addPagePart($this->page, $pagePart, $i + 1, $this->context, false);
+                $this->applySchedule($newRef, $request, (string) $pagePartRefId);
             } elseif (array_key_exists($pagePartRefId, $this->pagePartRefs)) {
                 $pagePartRef = $this->pagePartRefs[$pagePartRefId];
                 if ($pagePartRef->getSequencenumber() !== ($i + 1)) {
@@ -230,6 +232,7 @@ class PagePartAdmin
                     $pagePartRef->setContext($this->context);
                     $this->em->persist($pagePartRef);
                 }
+                $this->applySchedule($pagePartRef, $request, (string) $pagePartRefId);
                 $pagePart = $pagePartRef->getPagePart($this->em);
             }
 
@@ -240,6 +243,14 @@ class PagePartAdmin
                 );
             }
         }
+    }
+
+    /**
+     * The ref of an existing pagepart (by the id of the ref); null for a new one.
+     */
+    public function getPagePartRef(int|string $refId): ?PagePartRef
+    {
+        return $this->pagePartRefs[$refId] ?? null;
     }
 
     public function getContext(): ?string
@@ -337,6 +348,36 @@ class PagePartAdmin
     public function getClassName(object $pagepart): string
     {
         return $pagepart::class;
+    }
+
+    /**
+     * Takes the schedule of the pagepart from the request ("{context}_visible_from_{id}", "{context}_visible_until_{id}",
+     * values like 2026-12-24T08:00). A missing field leaves the ref untouched, an empty one clears it, and an
+     * unreadable value or an end that is not after the start is ignored (the form checks it before sending).
+     */
+    private function applySchedule(PagePartRef $ref, Request $request, string $id): void
+    {
+        $from = RequestHelper::get($request, $this->context . '_visible_from_' . $id);
+        $until = RequestHelper::get($request, $this->context . '_visible_until_' . $id);
+        if (!is_string($from) || !is_string($until)) {
+            return;
+        }
+
+        $fromDate = '' === trim($from) ? null : DateTimeImmutable::createFromFormat('!Y-m-d\\TH:i', trim($from));
+        $untilDate = '' === trim($until) ? null : DateTimeImmutable::createFromFormat('!Y-m-d\\TH:i', trim($until));
+        if (false === $fromDate || false === $untilDate) {
+            return;
+        }
+        if (null !== $fromDate && null !== $untilDate && $untilDate <= $fromDate) {
+            return;
+        }
+
+        if ($ref->getVisibleFrom() == $fromDate && $ref->getVisibleUntil() == $untilDate) {
+            return;
+        }
+
+        $ref->setVisibleFrom($fromDate)->setVisibleUntil($untilDate);
+        $this->em->persist($ref);
     }
 
     /**

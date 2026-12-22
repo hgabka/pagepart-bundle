@@ -3,6 +3,7 @@
 namespace Hgabka\PagePartBundle\Entity;
 
 use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Persistence\ObjectManager;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
@@ -14,6 +15,11 @@ use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 #[ORM\HasLifecycleCallbacks]
 class PagePartRef
 {
+    public const string STATE_NONE = 'none';
+    public const string STATE_SCHEDULED = 'scheduled';
+    public const string STATE_ACTIVE = 'active';
+    public const string STATE_EXPIRED = 'expired';
+
     #[ORM\Id]
     #[ORM\Column(type: 'integer')]
     #[ORM\GeneratedValue(strategy: 'AUTO')]
@@ -36,6 +42,12 @@ class PagePartRef
 
     #[ORM\Column(name: 'page_part_entityname', type: 'string')]
     protected ?string $pagePartEntityname = null;
+
+    #[ORM\Column(name: 'visible_from', type: 'datetime_immutable', nullable: true)]
+    protected ?DateTimeImmutable $visibleFrom = null;
+
+    #[ORM\Column(name: 'visible_until', type: 'datetime_immutable', nullable: true)]
+    protected ?DateTimeImmutable $visibleUntil = null;
 
     #[ORM\Column(name: 'created', type: 'datetime_immutable')]
     protected ?DateTimeImmutable $created = null;
@@ -136,6 +148,75 @@ class PagePartRef
         $this->pagePartEntityname = $pagePartEntityname;
 
         return $this;
+    }
+
+    public function getVisibleFrom(): ?DateTimeImmutable
+    {
+        return $this->visibleFrom;
+    }
+
+    public function setVisibleFrom(?DateTimeImmutable $visibleFrom): self
+    {
+        $this->visibleFrom = $visibleFrom;
+
+        return $this;
+    }
+
+    public function getVisibleUntil(): ?DateTimeImmutable
+    {
+        return $this->visibleUntil;
+    }
+
+    public function setVisibleUntil(?DateTimeImmutable $visibleUntil): self
+    {
+        $this->visibleUntil = $visibleUntil;
+
+        return $this;
+    }
+
+    public function hasSchedule(): bool
+    {
+        return null !== $this->visibleFrom || null !== $this->visibleUntil;
+    }
+
+    /**
+     * The pagepart is shown from `visibleFrom` (inclusive) until `visibleUntil` (exclusive); an empty end is open.
+     */
+    public function isVisibleAt(DateTimeInterface $at): bool
+    {
+        return (null === $this->visibleFrom || $this->visibleFrom <= $at)
+            && (null === $this->visibleUntil || $at < $this->visibleUntil);
+    }
+
+    /**
+     * none: no schedule; scheduled: not shown yet; active: shown, within a schedule; expired: no longer shown.
+     */
+    public function getVisibilityState(DateTimeInterface $at): string
+    {
+        if (!$this->hasSchedule()) {
+            return self::STATE_NONE;
+        }
+
+        if (null !== $this->visibleFrom && $at < $this->visibleFrom) {
+            return self::STATE_SCHEDULED;
+        }
+
+        return $this->isVisibleAt($at) ? self::STATE_ACTIVE : self::STATE_EXPIRED;
+    }
+
+    /**
+     * The first moment after `$at` when the visibility of the pagepart changes, or null if it never changes again.
+     */
+    public function getNextVisibilityChange(DateTimeInterface $at): ?DateTimeImmutable
+    {
+        $next = null;
+        foreach ([$this->visibleFrom, $this->visibleUntil] as $moment) {
+            if (null !== $moment && $moment > $at && (null === $next || $moment < $next)) {
+                $next = $moment;
+            }
+        }
+
+        return $next;
     }
 
     public function getCreated(): ?DateTimeImmutable

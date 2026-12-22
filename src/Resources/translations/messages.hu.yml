@@ -104,6 +104,26 @@ hg_pagepart:
         toc: 'Automatikus tartalomjegyzék az oldal fejléceiből'
         video: 'Videó beágyazása (pl. YouTube, Vimeo)'
 
+    schedule:
+        title: Megjelenés időzítése
+        from: Megjelenés kezdete
+        until: Megjelenés vége
+        hint: Az időzítés az oldal mentésekor lép életbe.
+        error: A megjelenés vége a kezdet után kell legyen.
+        clear: Törlés
+        cancel: Mégse
+        apply: Alkalmaz
+        pending: Az oldal mentésekor lép életbe
+        text:
+            none: Nincs időzítés
+            from: 'Megjelenés kezdete: %from%'
+            until: 'Megjelenés vége: %until%'
+            both: 'Megjelenik: %from% → %until%'
+        state:
+            scheduled: még nem aktív
+            active: aktív
+            expired: lejárt
+
     select:
         add:  Oldalelem hozzáadása
         search: 'Keresés…'

@@ -114,6 +114,15 @@ Az entitás és az oldalrész között a `PagePartRef` (`page_id`, `page_entityn
 
 További függvények: `getpagetemplate`, `render_pagetemplate_configuration`, `pagepartadmin_widget` (admin).
 
+### Időzített megjelenés
+
+Minden oldalrészhez (a `PagePartRef`-en) megadható egy megjelenési időszak: `visible_from` (inkluzív) és `visible_until` (exkluzív), bármelyik üresen hagyható. Az admin oldalrész-kártyáján az óra ikon nyitja a szerkesztőt; az érték az **oldal mentésekor** lép életbe.
+
+- A `render_pageparts` / `getpageparts` Twig-függvények és a headless API csak az éppen látható oldalrészeket adják. Az előnézet (`preview` kérésattribútum vagy az API `preview` tokenje) mindent mutat.
+- Kódból: `PagePartRefRepository::getPageParts($page, $context, onlyVisible: true)`, `getVisiblePagePartRefs()`, `getNextVisibilityChange()`. Az oldal másolása / verziómentés átviszi az időzítést.
+- A http-cache-bundle-lel: a következő változásig hátralévő időt a `PagePartVisibilityResolver` a `_http_cache_max_age_cap` kérésattribútumba írja, és a `CacheHeaderListener` ennél tovább nem engedi tárolni az oldalt (ehhez a `MAX_AGE_CAP` támogatással kiadott http-cache-bundle kell; nélküle a kérésattribútum hatástalan).
+- Adatbázis: két nullable oszlop a `hg_page_part_page_part_refs` táblán (`visible_from`, `visible_until`), projektenként migráció kell hozzá.
+
 ### Saját oldalrész-típus
 
 ```php

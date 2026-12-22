@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Tests\PagePartAdmin;
 
+use DateTimeImmutable;
 use InvalidArgumentException;
 use ReflectionProperty;
 use stdClass;
@@ -203,6 +204,59 @@ class PagePartAdminTest extends TestCase
         $admin->persist(new Request([], ['main_sequence' => ['1', '404']]));
 
         self::assertCount(1, $dispatched);
+    }
+
+    public function testTheScheduleOfAnExistingRefIsSavedFromTheRequest(): void
+    {
+        $admin = $this->createAdmin([1 => 11, 2 => 12]);
+
+        $admin->persist(new Request([], [
+            'main_sequence' => ['1', '2'],
+            'main_visible_from_1' => '2026-12-24T08:00',
+            'main_visible_until_1' => '2026-12-31T23:59',
+            'main_visible_from_2' => '',
+            'main_visible_until_2' => '',
+        ]));
+
+        $first = $admin->getPagePartRef(1);
+        self::assertEquals(new DateTimeImmutable('2026-12-24 08:00:00'), $first->getVisibleFrom());
+        self::assertEquals(new DateTimeImmutable('2026-12-31 23:59:00'), $first->getVisibleUntil());
+        self::assertFalse($admin->getPagePartRef(2)->hasSchedule());
+    }
+
+    public function testAnEmptyFieldClearsTheScheduleAndAMissingOneKeepsIt(): void
+    {
+        $admin = $this->createAdmin([1 => 11, 2 => 12]);
+        $admin->getPagePartRef(1)->setVisibleFrom(new DateTimeImmutable('2026-12-24 08:00:00'));
+        $admin->getPagePartRef(2)->setVisibleFrom(new DateTimeImmutable('2026-12-24 08:00:00'));
+
+        $admin->persist(new Request([], [
+            'main_sequence' => ['1', '2'],
+            'main_visible_from_1' => '',
+            'main_visible_until_1' => '',
+        ]));
+
+        self::assertFalse($admin->getPagePartRef(1)->hasSchedule());
+        self::assertTrue($admin->getPagePartRef(2)->hasSchedule());
+    }
+
+    public function testAnInvalidScheduleIsIgnored(): void
+    {
+        $admin = $this->createAdmin([1 => 11, 2 => 12, 3 => 13]);
+
+        $admin->persist(new Request([], [
+            'main_sequence' => ['1', '2', '3'],
+            'main_visible_from_1' => '2026-12-31T23:59',
+            'main_visible_until_1' => '2026-12-24T08:00',
+            'main_visible_from_2' => 'tomorrow',
+            'main_visible_until_2' => '',
+            'main_visible_from_3' => '2026-12-24T08:00',
+            'main_visible_until_3' => '2026-12-24T08:00',
+        ]));
+
+        foreach ([1, 2, 3] as $id) {
+            self::assertFalse($admin->getPagePartRef($id)->hasSchedule());
+        }
     }
 
     public function testSequenceIdWithoutAnyRefIsSkippedInsteadOfCrashing(): void

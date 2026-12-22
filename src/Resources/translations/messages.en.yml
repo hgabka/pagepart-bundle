@@ -107,6 +107,26 @@ hg_pagepart:
         toc: 'Automatic table of contents from the headings of the page'
         video: 'Embedded video (e.g. YouTube, Vimeo)'
 
+    schedule:
+        title: Schedule the pagepart
+        from: Visible from
+        until: Visible until
+        hint: The schedule takes effect when the page is saved.
+        error: The end has to be after the start.
+        clear: Clear
+        cancel: Cancel
+        apply: Apply
+        pending: Takes effect when the page is saved
+        text:
+            none: No schedule
+            from: 'Visible from: %from%'
+            until: 'Visible until: %until%'
+            both: 'Visible: %from% → %until%'
+        state:
+            scheduled: not active yet
+            active: active
+            expired: expired
+
     select:
         add:  Add a pagepart
         search: 'Search…'
