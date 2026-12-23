@@ -302,3 +302,8 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 - Az időzítő modál dátummezői az admin nyelvén írják a hónapot (formátum: `hg_pagepart.schedule.date_format`), naptár ikonnal, és az üres mező jelentését mondják placeholderként („Azonnal” / „Nem jár le”). A szerver továbbra is a rejtett `YYYY-MM-DDTHH:mm` mezőket olvassa.
 
+
+
+## 8.12.6
+
+- A kép pagepart a kép saját alt szövegét használja (`hgabka/media-bundle` ^8.17, az aktuális nyelven), ha a pagepart alt mezője üres.

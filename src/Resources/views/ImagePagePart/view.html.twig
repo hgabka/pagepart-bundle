@@ -25,12 +25,14 @@
     {% if app.request %}
         <figure class="image-pp">
             {% set imageType = resource.media.originalFilename|lower|split('.')|last %}
+            {# the text of the image itself, unless this place has its own; older media-bundle has none #}
+            {% set altText = resource.altText ?: (resource.media.alt is defined ? resource.media.alt : null) %}
 
             {% if resource.link is defined and resource.link != '' %}
             <a href="{{ resource.link | replace_url }}" {% if resource.openinnewwindow %}target="_blank"{% endif %}>
                 {% endif %}
 
-                {{ buildImage.setFilters(resource.media.url, resource.altText, imageType) }}
+                {{ buildImage.setFilters(resource.media.url, altText, imageType) }}
 
                 {% if resource.link is defined and resource.link != '' %}
             </a>
