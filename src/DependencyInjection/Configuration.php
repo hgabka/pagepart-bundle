@@ -48,6 +48,7 @@ readonly class Configuration implements ConfigurationInterface
         $types->children()->scalarNode('name')->isRequired();
         $types->children()->scalarNode('class')->isRequired();
         $types->children()->scalarNode('preview');
+        $types->children()->scalarNode('description');
         $types->children()->scalarNode('pagelimit');
 
         // *************************************************************************************************************

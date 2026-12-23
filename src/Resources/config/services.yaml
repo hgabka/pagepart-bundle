@@ -60,8 +60,12 @@ services:
         class: 'Hgabka\PagePartBundle\Twig\Extension\PagePartTwigExtension'
         arguments:
             - '@doctrine.orm.entity_manager'
+            - '@Hgabka\PagePartBundle\Helper\Services\PagePartVisibilityResolver'
         tags:
             - { name: twig.extension }
+
+    Hgabka\PagePartBundle\Helper\Services\PagePartVisibilityResolver:
+        arguments: ['@request_stack']
 
     hgabka_pagetemplate.twig.extension:
         class: 'Hgabka\PagePartBundle\Twig\Extension\PageTemplateTwigExtension'

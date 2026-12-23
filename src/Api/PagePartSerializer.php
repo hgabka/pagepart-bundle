@@ -2,6 +2,7 @@
 
 namespace Hgabka\PagePartBundle\Api;
 
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
@@ -9,6 +10,7 @@ use Hgabka\PagePartBundle\Event\PagePartNormalizeEvent;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
+use Hgabka\PagePartBundle\Helper\Services\PagePartVisibilityResolver;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationService;
 use Hgabka\PagePartBundle\PageTemplate\Region;
@@ -34,6 +36,7 @@ readonly class PagePartSerializer
         private ?EventDispatcherInterface $eventDispatcher = null,
         private ?PagePartConfigurationReaderInterface $configurationReader = null,
         private ?PageTemplateConfigurationService $pageTemplateService = null,
+        private ?PagePartVisibilityResolver $visibility = null,
     ) {
     }
 
@@ -86,7 +89,13 @@ readonly class PagePartSerializer
         $repository = $this->em->getRepository(PagePartRef::class);
 
         $result = [];
-        foreach ($repository->getPageParts($page, $context) as $pagePart) {
+        $onlyVisible = $this->visibility?->isFilteringEnabled() ?? true;
+        $now = new DateTimeImmutable();
+        if ($onlyVisible) {
+            $this->visibility?->limitCacheLifetime($repository->getNextVisibilityChange($page, $context, $now), $now);
+        }
+
+        foreach ($repository->getPageParts($page, $context, $onlyVisible, $now) as $pagePart) {
             $result[] = $this->serializePagePart($pagePart, $locale, $page);
         }
 

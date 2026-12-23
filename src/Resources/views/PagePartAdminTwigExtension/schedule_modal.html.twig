@@ -1,0 +1,47 @@
+<div class="modal fade js-pp-schedule-modal" id="ppScheduleModal{{ pagepartadmin.context }}" tabindex="-1" role="dialog" aria-hidden="true"
+     data-text-none="{{ 'hg_pagepart.schedule.text.none'|trans }}"
+     data-text-from="{{ 'hg_pagepart.schedule.text.from'|trans }}"
+     data-text-until="{{ 'hg_pagepart.schedule.text.until'|trans }}"
+     data-text-both="{{ 'hg_pagepart.schedule.text.both'|trans }}"
+     data-text-pending="{{ 'hg_pagepart.schedule.pending'|trans }}"
+     data-state-scheduled="{{ 'hg_pagepart.schedule.state.scheduled'|trans }}"
+     data-state-active="{{ 'hg_pagepart.schedule.state.active'|trans }}"
+     data-state-expired="{{ 'hg_pagepart.schedule.state.expired'|trans }}">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">{{ 'hg_pagepart.schedule.title'|trans }}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6 form-group">
+                        <label>{{ 'hg_pagepart.schedule.from'|trans }}</label>
+                        <div class="js-datepicker input-group date" data-format="{{ 'hg_pagepart.schedule.date_format'|trans }}" data-locale="{{ app.request.locale }}" data-stepping="5">
+                            <input type="text" class="form-control js-pp-schedule-from" autocomplete="off" placeholder="{{ 'hg_pagepart.schedule.placeholder_from'|trans }}">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                        <label>{{ 'hg_pagepart.schedule.until'|trans }}</label>
+                        <div class="js-datepicker input-group date" data-format="{{ 'hg_pagepart.schedule.date_format'|trans }}" data-locale="{{ app.request.locale }}" data-stepping="5">
+                            <input type="text" class="form-control js-pp-schedule-until" autocomplete="off" placeholder="{{ 'hg_pagepart.schedule.placeholder_until'|trans }}">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-danger js-pp-schedule-error" style="display: none">{{ 'hg_pagepart.schedule.error'|trans }}</p>
+                <p class="help-block pp-schedule__hint">
+                    <i class="fa fa-info-circle"></i> {{ 'hg_pagepart.schedule.hint'|trans }}
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left js-pp-schedule-clear">{{ 'hg_pagepart.schedule.clear'|trans }}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{ 'hg_pagepart.schedule.cancel'|trans }}</button>
+                <button type="button" class="btn btn-primary js-pp-schedule-apply">{{ 'hg_pagepart.schedule.apply'|trans }}</button>
+            </div>
+        </div>
+    </div>
+</div>

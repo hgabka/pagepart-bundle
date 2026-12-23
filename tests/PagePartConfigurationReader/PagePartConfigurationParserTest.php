@@ -57,7 +57,7 @@ config: { viewCss: /a.css }
 widget_template: '@App/widget.html.twig'
 types:
     - { name: Text, class: App\TextPart }
-    - { name: Video, class: App\VideoPart, preview: prev.png, pagelimit: 2 }
+    - { name: Video, class: App\VideoPart, preview: prev.png, pagelimit: 2, description: 'Egy videó' }
 YAML);
 
         $configurator = $this->parser()->parse('main');
@@ -71,7 +71,7 @@ YAML);
         $this->assertSame(
             [
                 ['name' => 'Text', 'class' => 'App\TextPart', 'preview' => ''],
-                ['name' => 'Video', 'class' => 'App\VideoPart', 'preview' => 'prev.png', 'pagelimit' => 2],
+                ['name' => 'Video', 'class' => 'App\VideoPart', 'preview' => 'prev.png', 'description' => 'Egy videó', 'pagelimit' => 2],
             ],
             $configurator->getPossiblePagePartTypes()
         );
@@ -93,6 +93,24 @@ YAML);
         $this->assertSame('bundles/hgabkapagepart/images/pageparts/text.svg', $types[0]['preview']);
         $this->assertSame('custom.png', $types[1]['preview']);
         $this->assertSame('', $types[2]['preview']);
+    }
+
+    public function testBundlePagePartsGetTheirDefaultDescription(): void
+    {
+        $this->write('config/pageparts/main.yaml', <<<'YAML'
+name: Main
+context: main
+types:
+    - { name: Text, class: Hgabka\PagePartBundle\Entity\TextPagePart }
+    - { name: Image, class: Hgabka\PagePartBundle\Entity\ImagePagePart, description: Custom }
+    - { name: Own, class: App\OwnPart }
+YAML);
+
+        $types = $this->parser()->parse('main')->getPossiblePagePartTypes();
+
+        $this->assertSame('hg_pagepart.type_description.text', $types[0]['description']);
+        $this->assertSame('Custom', $types[1]['description']);
+        $this->assertArrayNotHasKey('description', $types[2]);
     }
 
     public function testYmlExtensionIsAFallback(): void

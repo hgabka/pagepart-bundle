@@ -89,6 +89,44 @@ hg_pagepart:
             button:
                 delete: Törlés
                 cancel: Mégse
+    type_description:
+        audio: 'Hanganyag lejátszóval, pl. podcast vagy felvétel'
+        button: 'Kiemelt gomb felirattal és hivatkozással'
+        download: 'Letölthető fájl hivatkozása'
+        header: 'Cím vagy alcím (H1–H6)'
+        image: 'Kép felirattal és opcionális hivatkozással'
+        intro_text: 'Bevezető, kiemelt szövegrész az oldal elejére'
+        line: 'Vízszintes elválasztó vonal'
+        link: 'Egyszerű szöveges hivatkozás'
+        raw_html: 'Szabad HTML-kód, pl. beágyazáshoz'
+        text: 'Formázható szövegblokk'
+        to_top: '„Lap tetejére” gomb'
+        toc: 'Automatikus tartalomjegyzék az oldal fejléceiből'
+        video: 'Videó beágyazása (pl. YouTube, Vimeo)'
+
+    schedule:
+        title: Megjelenés időzítése
+        from: Megjelenés kezdete
+        until: Megjelenés vége
+        date_format: 'YYYY. MMMM D. HH:mm'
+        placeholder_from: Azonnal
+        placeholder_until: 'Nem jár le'
+        hint: Az időzítés az oldal mentésekor lép életbe.
+        error: A megjelenés vége a kezdet után kell legyen.
+        clear: Törlés
+        cancel: Mégse
+        apply: Alkalmaz
+        pending: Az oldal mentésekor lép életbe
+        text:
+            none: Nincs időzítés
+            from: 'Megjelenés kezdete: %from%'
+            until: 'Megjelenés vége: %until%'
+            both: 'Megjelenik: %from% → %until%'
+        state:
+            scheduled: még nem aktív
+            active: aktív
+            expired: lejárt
+
     select:
         add:  Oldalelem hozzáadása
         search: 'Keresés…'

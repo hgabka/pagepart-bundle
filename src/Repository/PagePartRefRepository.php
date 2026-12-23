@@ -2,6 +2,8 @@
 
 namespace Hgabka\PagePartBundle\Repository;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
@@ -70,13 +72,47 @@ class PagePartRefRepository extends EntityRepository
     }
 
     /**
-     * @param string $context The pagepart context
+     * The refs which are shown at the given moment (now by default).
+     *
+     * @return PagePartRef[]
+     */
+    public function getVisiblePagePartRefs(HasPagePartsInterface $page, string $context = 'main', ?DateTimeInterface $at = null): array
+    {
+        $at ??= new DateTimeImmutable();
+
+        return array_values(array_filter(
+            $this->getPagePartRefs($page, $context),
+            static fn (PagePartRef $ref): bool => $ref->isVisibleAt($at),
+        ));
+    }
+
+    /**
+     * The first moment after `$at` (now by default) when the pageparts of the context change: one of them appears or disappears.
+     */
+    public function getNextVisibilityChange(HasPagePartsInterface $page, string $context = 'main', ?DateTimeInterface $at = null): ?DateTimeImmutable
+    {
+        $at ??= new DateTimeImmutable();
+
+        $next = null;
+        foreach ($this->getPagePartRefs($page, $context) as $ref) {
+            $change = $ref->getNextVisibilityChange($at);
+            if (null !== $change && (null === $next || $change < $next)) {
+                $next = $change;
+            }
+        }
+
+        return $next;
+    }
+
+    /**
+     * @param string $context     The pagepart context
+     * @param bool   $onlyVisible Leave out the pageparts which are not shown at the moment `$at` (now by default)
      *
      * @return PagePartInterface[]
      */
-    public function getPageParts(HasPagePartsInterface $page, string $context = 'main'): array
+    public function getPageParts(HasPagePartsInterface $page, string $context = 'main', bool $onlyVisible = false, ?DateTimeInterface $at = null): array
     {
-        $pagepartrefs = $this->getPagePartRefs($page, $context);
+        $pagepartrefs = $onlyVisible ? $this->getVisiblePagePartRefs($page, $context, $at) : $this->getPagePartRefs($page, $context);
 
         // Group pagepartrefs per type and remember the sorting order
         $types = $order = [];
@@ -127,9 +163,13 @@ class PagePartRefRepository extends EntityRepository
      */
     public function copyPageParts(EntityManagerInterface $em, HasPagePartsInterface $fromPage, HasPagePartsInterface $toPage, string $context = 'main'): void
     {
-        $fromPageParts = $this->getPageParts($fromPage, $context);
         $sequenceNumber = 1;
-        foreach ($fromPageParts as $fromPagePart) {
+        foreach ($this->getPagePartRefs($fromPage, $context) as $fromRef) {
+            $fromPagePart = $fromRef->getPagePart($em);
+            if (null === $fromPagePart) {
+                continue;
+            }
+
             $toPagePart = clone $fromPagePart;
             $toPagePart->setId(null);
             if ($toPagePart instanceof DeepCloneInterface) {
@@ -137,15 +177,15 @@ class PagePartRefRepository extends EntityRepository
             }
             $em->persist($toPagePart);
             $em->flush();
-            $this->addPagePart($toPage, $toPagePart, $sequenceNumber, $context, false);
+            $toRef = $this->addPagePart($toPage, $toPagePart, $sequenceNumber, $context, false);
+            if ($fromRef->hasSchedule()) {
+                $toRef->setVisibleFrom($fromRef->getVisibleFrom())->setVisibleUntil($fromRef->getVisibleUntil());
+                $em->flush();
+            }
             ++$sequenceNumber;
         }
     }
 
-    /**
-     * @throws NoResultException
-     * @throws NonUniqueResultException
-     */
     public function countPagePartsOfType(HasPagePartsInterface $page, string $pagepartClassname, ?string $context = 'main'): mixed
     {
         $em = $this->getEntityManager();

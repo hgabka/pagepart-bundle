@@ -2,10 +2,13 @@
 
 namespace Hgabka\PagePartBundle\Twig\Extension;
 
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManager;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
+use Hgabka\PagePartBundle\Helper\Services\PagePartVisibilityResolver;
+use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
@@ -18,7 +21,7 @@ use Twig\TwigFunction;
  */
 class PagePartTwigExtension extends AbstractExtension
 {
-    public function __construct(protected EntityManager $em)
+    public function __construct(protected EntityManager $em, protected ?PagePartVisibilityResolver $visibility = null)
     {
     }
 
@@ -59,6 +62,14 @@ class PagePartTwigExtension extends AbstractExtension
      */
     public function getPageParts(HasPagePartsInterface $page, string $context = 'main'): array
     {
-        return $this->em->getRepository(PagePartRef::class)->getPageParts($page, $context);
+        /** @var PagePartRefRepository $repository */
+        $repository = $this->em->getRepository(PagePartRef::class);
+        $onlyVisible = $this->visibility?->isFilteringEnabled() ?? true;
+        $now = new DateTimeImmutable();
+        if ($onlyVisible) {
+            $this->visibility?->limitCacheLifetime($repository->getNextVisibilityChange($page, $context, $now), $now);
+        }
+
+        return $repository->getPageParts($page, $context, $onlyVisible, $now);
     }
 }

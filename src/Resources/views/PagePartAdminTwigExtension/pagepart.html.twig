@@ -16,6 +16,26 @@
     {% endif %}
     <input type="hidden" name="{{ context }}_sequence[]" data-suffix="_sequence[]" value="{{ id }}" class="pagepartadmin_field_updatecontextname">
 
+    <!-- Hidden fields - Schedule -->
+    {% set scheduleRef = pagepartadmin.getPagePartRef(id) %}
+    {% set scheduleFrom = scheduleRef and scheduleRef.visibleFrom ? scheduleRef.visibleFrom|date('Y-m-d\\TH:i') : '' %}
+    {% set scheduleUntil = scheduleRef and scheduleRef.visibleUntil ? scheduleRef.visibleUntil|date('Y-m-d\\TH:i') : '' %}
+    {% set scheduleState = scheduleRef ? scheduleRef.visibilityState(date()) : 'none' %}
+    <input type="hidden" name="{{ context }}_visible_from_{{ id }}" data-suffix="_visible_from_{{ id }}" value="{{ scheduleFrom }}" class="pagepartadmin_field_updatecontextname js-pp-visible-from">
+    <input type="hidden" name="{{ context }}_visible_until_{{ id }}" data-suffix="_visible_until_{{ id }}" value="{{ scheduleUntil }}" class="pagepartadmin_field_updatecontextname js-pp-visible-until">
+    {% if scheduleFrom and scheduleUntil %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.both'|trans({'%from%': scheduleFrom|replace({'T': ' '}), '%until%': scheduleUntil|replace({'T': ' '})}) %}
+    {% elseif scheduleFrom %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.from'|trans({'%from%': scheduleFrom|replace({'T': ' '})}) %}
+    {% elseif scheduleUntil %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.until'|trans({'%until%': scheduleUntil|replace({'T': ' '})}) %}
+    {% else %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.none'|trans %}
+    {% endif %}
+    {% if scheduleState != 'none' %}
+        {% set scheduleText = scheduleText ~ ' (' ~ ('hg_pagepart.schedule.state.' ~ scheduleState)|trans ~ ')' %}
+    {% endif %}
+
 
     <!-- PP -->
     {% if form_has_errors_recursive(form['pagepartadmin_'~id]) %}
@@ -46,6 +66,9 @@
                     <i class="fa fa-pencil-square-o"></i>
                 </button>
             {% endif %}
+            <button type="button" class="js-schedule-pp-btn btn--raise-on-hover pp__actions__action pp__actions__action--schedule is-{{ scheduleState }}" data-toggle="tooltip" data-placement="left" data-container="body" title="{{ scheduleText }}" data-target="#ppScheduleModal{{ context }}" data-target-id="{{ id }}">
+                <i class="fa fa-clock-o"></i>
+            </button>
             <button type="button" class="js-move-up-pp-btn btn--raise-on-hover pp__actions__action pp__actions__action--up" title="{{ 'pagepart.buttons.move_up'|trans }}" data-target-id="{{ id }}">
                 <i class="fa fa-chevron-up"></i>
             </button>

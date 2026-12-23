@@ -62,7 +62,7 @@ types:
     - { name: Fejléc,  class: Hgabka\PagePartBundle\Entity\HeaderPagePart }
     - { name: Kép,     class: Hgabka\PagePartBundle\Entity\ImagePagePart }
     - { name: Videó,   class: App\Entity\PageParts\VideoPagePart, pagelimit: 1 }
-# további kulcsok: extends (másik konfig kiterjesztése), widget_template, types[].preview, types[].pagelimit
+# további kulcsok: extends (másik konfig kiterjesztése), widget_template, types[].preview, types[].description (tooltip a pagepart-választó modálban, fordítható kulcs is lehet), types[].pagelimit
 ```
 
 A konfigurációt a projekt `config/pageparts/` mappájából, vagy `Bundle:név` hivatkozással bundle `Resources/config/pageparts/` mappájából tölti be a `PagePartConfigurationParser`.
@@ -113,6 +113,15 @@ Az entitás és az oldalrész között a `PagePartRef` (`page_id`, `page_entityn
 ```
 
 További függvények: `getpagetemplate`, `render_pagetemplate_configuration`, `pagepartadmin_widget` (admin).
+
+### Időzített megjelenés
+
+Minden oldalrészhez (a `PagePartRef`-en) megadható egy megjelenési időszak: `visible_from` (inkluzív) és `visible_until` (exkluzív), bármelyik üresen hagyható. Az admin oldalrész-kártyáján az óra ikon nyitja a szerkesztőt; az érték az **oldal mentésekor** lép életbe.
+
+- A `render_pageparts` / `getpageparts` Twig-függvények és a headless API csak az éppen látható oldalrészeket adják. Az előnézet (`preview` kérésattribútum vagy az API `preview` tokenje) mindent mutat.
+- Kódból: `PagePartRefRepository::getPageParts($page, $context, onlyVisible: true)`, `getVisiblePagePartRefs()`, `getNextVisibilityChange()`. Az oldal másolása / verziómentés átviszi az időzítést.
+- A http-cache-bundle-lel: a következő változásig hátralévő időt a `PagePartVisibilityResolver` a `_http_cache_max_age_cap` kérésattribútumba írja, és a `CacheHeaderListener` ennél tovább nem engedi tárolni az oldalt (ehhez a `MAX_AGE_CAP` támogatással kiadott http-cache-bundle kell; nélküle a kérésattribútum hatástalan).
+- Adatbázis: két nullable oszlop a `hg_page_part_page_part_refs` táblán (`visible_from`, `visible_until`), projektenként migráció kell hozzá.
 
 ### Saját oldalrész-típus
 
@@ -260,6 +269,7 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 ## 8.9.4
 
 - A bővített pagepart-választó modál (`extended_pagepart_chooser: true`) a Kunstmaan 7 kinézetét kapta: kereső a fejlécben (a JS a `hgabka/utils-bundle`-ben van), kártyás elrendezés. A „hozzáadás" gomb nem használ `data-toggle`-t (az admin több Bootstrapet is betölt), a modált a szerkesztő JS nyitja.
+- A bundle pagepartjai alapértelmezett leírást is kapnak (`hg_pagepart.type_description.*` fordítási kulcsok, az admin nyelve szerint), ha a configban nincs `description`; a configban megadott érték felülírja. Ha nincs leírás, nincs tooltip.
 - A bundle pagepartjai alapértelmezett előnézeti képet kapnak (`bundles/hgabkapagepart/images/pageparts/*.svg`), ha a configban nincs `preview`; a configban megadott `preview` felülírja.
 - Új pagepartok: `AudioPagePart`, `VideoPagePart` (feltöltött fájl lejátszó vagy távoli beágyazás), `DownloadPagePart`, `IntroTextPagePart` (WYSIWYG) és `ButtonPagePart` (link, felirat, új ablak, típus/méret/pozíció). Új táblák: `hg_page_part_{audio,video,download,intro_text,button}_page_parts` – a projektben migráció kell (`doctrine:migrations:diff`).
 - Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.
@@ -281,3 +291,19 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 - Új: `make:hgabka:pagepart` (MakerBundle): új pagepart váza (entitás, admin űrlap, sablon, opcionálisan API-normalizer és bejegyzés a pagepart-konfigurációba). Lásd fent.
 - Új: `Maker\FieldDefinition`, `Maker\FieldType`, `Maker\FieldPrompter`: a mezők megadása és kikérdezése, az oldal-maker (node-bundle) is ezt használja.
+
+## 8.12.4
+
+- Új: időzített megjelenés (`visible_from`, `visible_until` a `PagePartRef`-en), admin óra ikonnal és modállal. **Adatbázis-migráció kell** (két nullable oszlop a `hg_page_part_page_part_refs` táblán). Lásd: „Időzített megjelenés”.
+- Új: a pagepart-választó típusai kaphatnak `description`-t (hover-réteg a modálban), a bundle saját típusainak fordított alapértelmezett leírása van (`hg_pagepart.type_description.*`).
+- Új: a „hozzáadás” gomb ikont és elsődleges színt kapott.
+
+## 8.12.5
+
+- Az időzítő modál dátummezői az admin nyelvén írják a hónapot (formátum: `hg_pagepart.schedule.date_format`), naptár ikonnal, és az üres mező jelentését mondják placeholderként („Azonnal” / „Nem jár le”). A szerver továbbra is a rejtett `YYYY-MM-DDTHH:mm` mezőket olvassa.
+
+
+
+## 8.12.6
+
+- A kép pagepart a kép saját alt szövegét használja (`hgabka/media-bundle` ^8.17, az aktuális nyelven), ha a pagepart alt mezője üres.
