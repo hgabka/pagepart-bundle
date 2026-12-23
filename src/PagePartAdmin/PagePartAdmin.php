@@ -372,7 +372,7 @@ class PagePartAdmin
             return;
         }
 
-        if ($ref->getVisibleFrom() == $fromDate && $ref->getVisibleUntil() == $untilDate) {
+        if ($ref->getVisibleFrom()?->getTimestamp() === $fromDate?->getTimestamp() && $ref->getVisibleUntil()?->getTimestamp() === $untilDate?->getTimestamp()) {
             return;
         }
 
