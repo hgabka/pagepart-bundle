@@ -304,6 +304,10 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 
 
+## Kép pagepart alt szövege
+
+Az `ImagePagePart` alt mezője csak az adott beillesztésre vonatkozik. Ha üres, a kép a média saját alt szövegét kapja az aktuális nyelven (`hgabka/media-bundle` ^8.17, a média adatlapján adható meg). Egy szöveg így egyszer kell, a pagepart mezője csak akkor, ha ezen a helyen mást kell mondani.
+
 ## 8.12.6
 
 - A kép pagepart a kép saját alt szövegét használja (`hgabka/media-bundle` ^8.17, az aktuális nyelven), ha a pagepart alt mezője üres.
