@@ -24,11 +24,11 @@
     <input type="hidden" name="{{ context }}_visible_from_{{ id }}" data-suffix="_visible_from_{{ id }}" value="{{ scheduleFrom }}" class="pagepartadmin_field_updatecontextname js-pp-visible-from">
     <input type="hidden" name="{{ context }}_visible_until_{{ id }}" data-suffix="_visible_until_{{ id }}" value="{{ scheduleUntil }}" class="pagepartadmin_field_updatecontextname js-pp-visible-until">
     {% if scheduleFrom and scheduleUntil %}
-        {% set scheduleText = 'hg_pagepart.schedule.text.both'|trans({'%from%': scheduleFrom|replace({'T': ' '}), '%until%': scheduleUntil|replace({'T': ' '})}) %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.both'|trans({'%from%': scheduleRef.visibleFrom|hg_datetime, '%until%': scheduleRef.visibleUntil|hg_datetime}) %}
     {% elseif scheduleFrom %}
-        {% set scheduleText = 'hg_pagepart.schedule.text.from'|trans({'%from%': scheduleFrom|replace({'T': ' '})}) %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.from'|trans({'%from%': scheduleRef.visibleFrom|hg_datetime}) %}
     {% elseif scheduleUntil %}
-        {% set scheduleText = 'hg_pagepart.schedule.text.until'|trans({'%until%': scheduleUntil|replace({'T': ' '})}) %}
+        {% set scheduleText = 'hg_pagepart.schedule.text.until'|trans({'%until%': scheduleRef.visibleUntil|hg_datetime}) %}
     {% else %}
         {% set scheduleText = 'hg_pagepart.schedule.text.none'|trans %}
     {% endif %}
