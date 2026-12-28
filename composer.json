@@ -69,7 +69,7 @@
     "require": {
         "php": "^8.4",
         "symfony/framework-bundle": "^7.0|^8.0",
-        "hgabka/utils-bundle": "^8.10.0"
+        "hgabka/utils-bundle": "^8.21.0"
     },
     "require-dev": {
         "a2lix/translation-form-bundle": "^4.0",
