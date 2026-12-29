@@ -2,9 +2,11 @@
 
 namespace Hgabka\PagePartBundle\Tests\Maker;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Mapping\Driver\AttributeDriver;
 use Doctrine\Persistence\Mapping\RuntimeReflectionService;
+use FilesystemIterator;
 use Hgabka\MediaBundle\Entity\Media;
 use Hgabka\PagePartBundle\Api\FallbackPagePartNormalizer;
 use Hgabka\PagePartBundle\Maker\FieldDefinition;
@@ -13,13 +15,21 @@ use Hgabka\PagePartBundle\Maker\PagePartScaffolder;
 use Hgabka\PagePartBundle\Maker\PagePartSpec;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Symfony\Component\Form\FormBuilderInterface;
+
+use function dirname;
+
+use const PHP_BINARY;
 
 /**
  * The files of a new pagepart. The content is compared with the files in tests/Maker/snapshots: a failing test
  * means the generated code changed. If it is deliberate, regenerate and commit them with the change:
  *
  *     UPDATE_SNAPSHOTS=1 vendor/bin/phpunit tests/Maker
+ *
+ * @coversNothing
  */
 class PagePartScaffolderTest extends TestCase
 {
@@ -31,43 +41,11 @@ class PagePartScaffolderTest extends TestCase
     protected function tearDown(): void
     {
         foreach ($this->directories as $directory) {
-            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $file) {
+            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $file) {
                 $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
             }
             rmdir($directory);
         }
-    }
-
-    /**
-     * @return list<FieldDefinition>
-     */
-    private function fields(): array
-    {
-        return array_map(FieldDefinition::parse(...), [
-            'heading:string:required:translate',
-            'body:wysiwyg:translate',
-            'summary:text',
-            'link:url',
-            'image:media',
-            'photo:media:required',
-            'featured:boolean',
-            'publishedAt:datetime',
-            'price:decimal',
-            'count:integer:required',
-        ]);
-    }
-
-    /**
-     * @return array<string, GeneratedFile> by the end of the path
-     */
-    private function scaffold(PagePartSpec $spec): array
-    {
-        $files = [];
-        foreach (new PagePartScaffolder()->scaffold($spec) as $file) {
-            $files[basename($file->path)] = $file;
-        }
-
-        return $files;
     }
 
     public function testTheFilesAndTheirPaths(): void
@@ -139,7 +117,7 @@ class PagePartScaffolderTest extends TestCase
 
         /** @var object $pagePart */
         $pagePart = new $class();
-        $pagePart->setHeading('Hello')->setFeatured(true)->setPublishedAt(new \DateTimeImmutable('2026-01-02'));
+        $pagePart->setHeading('Hello')->setFeatured(true)->setPublishedAt(new DateTimeImmutable('2026-01-02'));
         $this->assertSame('Hello', $pagePart->getHeading());
         $this->assertTrue($pagePart->isFeatured());
         $this->assertSame('PageParts/Hero/view.html.twig', $pagePart->getDefaultView());
@@ -153,7 +131,7 @@ class PagePartScaffolderTest extends TestCase
 
         $added = [];
         $builder = $this->createStub(FormBuilderInterface::class);
-        $builder->method('add')->willReturnCallback(function (string $name, string $type, array $options) use (&$added, $builder) {
+        $builder->method('add')->willReturnCallback(static function (string $name, string $type, array $options) use (&$added, $builder) {
             $added[$name] = [basename(str_replace('\\', '/', $type)), $options];
 
             return $builder;
@@ -211,6 +189,38 @@ class PagePartScaffolderTest extends TestCase
     }
 
     /**
+     * @return list<FieldDefinition>
+     */
+    private function fields(): array
+    {
+        return array_map(FieldDefinition::parse(...), [
+            'heading:string:required:translate',
+            'body:wysiwyg:translate',
+            'summary:text',
+            'link:url',
+            'image:media',
+            'photo:media:required',
+            'featured:boolean',
+            'publishedAt:datetime',
+            'price:decimal',
+            'count:integer:required',
+        ]);
+    }
+
+    /**
+     * @return array<string, GeneratedFile> by the end of the path
+     */
+    private function scaffold(PagePartSpec $spec): array
+    {
+        $files = [];
+        foreach (new PagePartScaffolder()->scaffold($spec) as $file) {
+            $files[basename($file->path)] = $file;
+        }
+
+        return $files;
+    }
+
+    /**
      * @param array<string, mixed> $options
      *
      * @return array<string, mixed>
@@ -236,7 +246,7 @@ class PagePartScaffolderTest extends TestCase
 
         $paths = [];
         foreach (new PagePartScaffolder()->scaffold($spec) as $file) {
-            @mkdir(\dirname($directory . '/' . $file->path), 0o777, true);
+            @mkdir(dirname($directory . '/' . $file->path), 0o777, true);
             file_put_contents($directory . '/' . $file->path, $file->contents);
             if (str_ends_with($file->path, '.php')) {
                 $paths[] = $directory . '/' . $file->path;

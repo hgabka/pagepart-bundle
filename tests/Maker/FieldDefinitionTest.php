@@ -8,6 +8,9 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class FieldDefinitionTest extends TestCase
 {
     public function testParse(): void

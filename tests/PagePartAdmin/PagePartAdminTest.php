@@ -3,9 +3,6 @@
 namespace Hgabka\PagePartBundle\Tests\PagePartAdmin;
 
 use DateTimeImmutable;
-use InvalidArgumentException;
-use ReflectionProperty;
-use stdClass;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Hgabka\PagePartBundle\Entity\PagePartRef;
@@ -15,16 +12,22 @@ use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdmin;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfiguratorInterface;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
+use stdClass;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
+/**
+ * @coversNothing
+ */
 #[AllowMockObjectsWithoutExpectations]
 class PagePartAdminTest extends TestCase
 {
-    /** @var MockObject&EntityManagerInterface */
+    /** @var EntityManagerInterface&MockObject */
     private $em;
 
     /** @var MockObject&PagePartRefRepository */
@@ -38,47 +41,6 @@ class PagePartAdminTest extends TestCase
         $this->storedParts = [];
         $this->refRepo = $this->createMock(PagePartRefRepository::class);
         $this->em = $this->createMock(EntityManagerInterface::class);
-    }
-
-    /**
-     * Builds an admin for a page whose "main" context holds the given refs (ref id => pagepart id).
-     *
-     * @param array<int, int> $refs
-     */
-    private function createAdmin(array $refs, string $partClass = TextPagePart::class): TestablePagePartAdmin
-    {
-        $refEntities = [];
-        $parts = [];
-        $sequenceNumber = 1;
-        foreach ($refs as $refId => $partId) {
-            $ref = new PagePartRef()
-                ->setId($refId)
-                ->setPagePartId($partId)
-                ->setPagePartEntityname($partClass)
-                ->setContext('main')
-                ->setSequencenumber($sequenceNumber++);
-            $refEntities[] = $ref;
-
-            $part = new $partClass();
-            $part->setId($partId);
-            $parts[] = $part;
-            $this->storedParts[$partId] = $part;
-        }
-
-        $this->refRepo->method('getPagePartRefs')->willReturn($refEntities);
-
-        $partRepo = $this->createStub(EntityRepository::class);
-        $partRepo->method('findBy')->willReturn($parts);
-        $partRepo->method('find')->willReturnCallback(fn ($id) => $this->storedParts[(int) $id] ?? null);
-
-        $this->em->method('getRepository')->willReturnCallback(
-            fn (string $class) => PagePartRef::class === $class ? $this->refRepo : $partRepo
-        );
-
-        $configurator = $this->createStub(PagePartAdminConfiguratorInterface::class);
-        $configurator->method('getContext')->willReturn('main');
-
-        return new TestablePagePartAdmin($configurator, $this->em, new FakePage(), 'main', $this->createStub(EventDispatcherInterface::class));
     }
 
     public function testLoadsExistingPagePartsKeyedByRefId(): void
@@ -103,7 +65,7 @@ class PagePartAdminTest extends TestCase
         $admin = $this->createAdmin([1 => 11, 2 => 12, 3 => 13]);
 
         $removed = [];
-        $this->em->method('remove')->willReturnCallback(function (object $entity) use (&$removed) {
+        $this->em->method('remove')->willReturnCallback(static function (object $entity) use (&$removed) {
             $removed[] = $entity;
         });
         $this->em->expects(self::once())->method('flush');
@@ -167,7 +129,7 @@ class PagePartAdminTest extends TestCase
         $this->storedParts[11]->tags = [$tag, $other];
 
         $removed = [];
-        $this->em->method('remove')->willReturnCallback(function (object $entity) use (&$removed): void {
+        $this->em->method('remove')->willReturnCallback(static function (object $entity) use (&$removed): void {
             $removed[] = $entity;
         });
 
@@ -191,7 +153,7 @@ class PagePartAdminTest extends TestCase
     {
         $dispatched = [];
         $dispatcher = $this->createMock(EventDispatcherInterface::class);
-        $dispatcher->method('dispatch')->willReturnCallback(function (object $event) use (&$dispatched): object {
+        $dispatcher->method('dispatch')->willReturnCallback(static function (object $event) use (&$dispatched): object {
             $dispatched[] = $event;
 
             return $event;
@@ -219,8 +181,8 @@ class PagePartAdminTest extends TestCase
         ]));
 
         $first = $admin->getPagePartRef(1);
-        self::assertEquals(new DateTimeImmutable('2026-12-24 08:00:00'), $first->getVisibleFrom());
-        self::assertEquals(new DateTimeImmutable('2026-12-31 23:59:00'), $first->getVisibleUntil());
+        self::assertThat($first->getVisibleFrom(), self::equalTo(new DateTimeImmutable('2026-12-24 08:00:00')));
+        self::assertThat($first->getVisibleUntil(), self::equalTo(new DateTimeImmutable('2026-12-31 23:59:00')));
         self::assertFalse($admin->getPagePartRef(2)->hasSchedule());
     }
 
@@ -319,6 +281,47 @@ class PagePartAdminTest extends TestCase
             'main',
             $this->createStub(EventDispatcherInterface::class)
         );
+    }
+
+    /**
+     * Builds an admin for a page whose "main" context holds the given refs (ref id => pagepart id).
+     *
+     * @param array<int, int> $refs
+     */
+    private function createAdmin(array $refs, string $partClass = TextPagePart::class): TestablePagePartAdmin
+    {
+        $refEntities = [];
+        $parts = [];
+        $sequenceNumber = 1;
+        foreach ($refs as $refId => $partId) {
+            $ref = new PagePartRef()
+                ->setId($refId)
+                ->setPagePartId($partId)
+                ->setPagePartEntityname($partClass)
+                ->setContext('main')
+                ->setSequencenumber($sequenceNumber++);
+            $refEntities[] = $ref;
+
+            $part = new $partClass();
+            $part->setId($partId);
+            $parts[] = $part;
+            $this->storedParts[$partId] = $part;
+        }
+
+        $this->refRepo->method('getPagePartRefs')->willReturn($refEntities);
+
+        $partRepo = $this->createStub(EntityRepository::class);
+        $partRepo->method('findBy')->willReturn($parts);
+        $partRepo->method('find')->willReturnCallback(fn ($id) => $this->storedParts[(int) $id] ?? null);
+
+        $this->em->method('getRepository')->willReturnCallback(
+            fn (string $class) => PagePartRef::class === $class ? $this->refRepo : $partRepo
+        );
+
+        $configurator = $this->createStub(PagePartAdminConfiguratorInterface::class);
+        $configurator->method('getContext')->willReturn('main');
+
+        return new TestablePagePartAdmin($configurator, $this->em, new FakePage(), 'main', $this->createStub(EventDispatcherInterface::class));
     }
 }
 

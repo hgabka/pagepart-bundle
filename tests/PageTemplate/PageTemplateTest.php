@@ -3,7 +3,6 @@
 namespace Hgabka\PagePartBundle\Tests\PageTemplate;
 
 use Exception;
-use stdClass;
 use Hgabka\PagePartBundle\Helper\HasPageTemplateInterface;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplate;
 use Hgabka\PagePartBundle\PageTemplate\PageTemplateConfigurationParser;
@@ -13,8 +12,12 @@ use Hgabka\PagePartBundle\PageTemplate\Region;
 use Hgabka\PagePartBundle\PageTemplate\Row;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 use Symfony\Component\HttpKernel\KernelInterface;
 
+/**
+ * @coversNothing
+ */
 class PageTemplateTest extends TestCase
 {
     private string $dir;
@@ -22,7 +25,7 @@ class PageTemplateTest extends TestCase
     protected function setUp(): void
     {
         $this->dir = sys_get_temp_dir() . '/hg_pt_' . bin2hex(random_bytes(4));
-        mkdir($this->dir . '/config/pagetemplates', 0777, true);
+        mkdir($this->dir . '/config/pagetemplates', 0o777, true);
     }
 
     protected function tearDown(): void
@@ -33,14 +36,6 @@ class PageTemplateTest extends TestCase
         rmdir($this->dir . '/config/pagetemplates');
         rmdir($this->dir . '/config');
         rmdir($this->dir);
-    }
-
-    private function parser(array $presets = []): PageTemplateConfigurationParser
-    {
-        $kernel = $this->createStub(KernelInterface::class);
-        $kernel->method('getProjectDir')->willReturn($this->dir);
-
-        return new PageTemplateConfigurationParser($kernel, $this->createStub(HgabkaUtils::class), $presets);
     }
 
     public function testValueObjects(): void
@@ -60,17 +55,17 @@ class PageTemplateTest extends TestCase
     public function testParsesYamlWithDefaultsAndNesting(): void
     {
         file_put_contents($this->dir . '/config/pagetemplates/two.yaml', <<<'YAML'
-name: Two columns
-template: 'Pages\two.html.twig'
-rows:
-    - regions:
-        - { name: left, span: 4 }
-        - name: right
-          regions:
-              - { name: inner }
-          rows:
-              - [ { name: nested, span: 6 } ]
-YAML);
+            name: Two columns
+            template: 'Pages\two.html.twig'
+            rows:
+                - regions:
+                    - { name: left, span: 4 }
+                    - name: right
+                      regions:
+                          - { name: inner }
+                      rows:
+                          - [ { name: nested, span: 6 } ]
+            YAML);
 
         $template = $this->parser()->parse('two');
 
@@ -90,6 +85,34 @@ YAML);
 
         $this->assertSame('Preset', $template->getName());
         $this->assertSame('main', $template->getRows()[0]->getRegions()[0]->getName());
+    }
+
+    public function testReaderIndexesTemplatesByName(): void
+    {
+        $object = new PageTemplate();
+        $object->setName('Custom');
+        $parsed = new PageTemplate();
+        $parsed->setName('Parsed');
+        $parser = $this->createStub(PageTemplateConfigurationParserInterface::class);
+        $parser->method('parse')->willReturn($parsed);
+
+        $result = new PageTemplateConfigurationReader($parser)->getPageTemplates($this->page(['contentpage', $object]));
+
+        $this->assertSame(['Parsed' => $parsed, 'Custom' => $object], $result);
+    }
+
+    public function testReaderRejectsUnknownTemplateTypes(): void
+    {
+        $this->expectException(Exception::class);
+        new PageTemplateConfigurationReader($this->createStub(PageTemplateConfigurationParserInterface::class))->getPageTemplates($this->page([new stdClass()]));
+    }
+
+    private function parser(array $presets = []): PageTemplateConfigurationParser
+    {
+        $kernel = $this->createStub(KernelInterface::class);
+        $kernel->method('getProjectDir')->willReturn($this->dir);
+
+        return new PageTemplateConfigurationParser($kernel, $this->createStub(HgabkaUtils::class), $presets);
     }
 
     private function page(array $templates): HasPageTemplateInterface
@@ -114,25 +137,5 @@ YAML);
                 return $this->templates;
             }
         };
-    }
-
-    public function testReaderIndexesTemplatesByName(): void
-    {
-        $object = new PageTemplate();
-        $object->setName('Custom');
-        $parsed = new PageTemplate();
-        $parsed->setName('Parsed');
-        $parser = $this->createStub(PageTemplateConfigurationParserInterface::class);
-        $parser->method('parse')->willReturn($parsed);
-
-        $result = new PageTemplateConfigurationReader($parser)->getPageTemplates($this->page(['contentpage', $object]));
-
-        $this->assertSame(['Parsed' => $parsed, 'Custom' => $object], $result);
-    }
-
-    public function testReaderRejectsUnknownTemplateTypes(): void
-    {
-        $this->expectException(Exception::class);
-        new PageTemplateConfigurationReader($this->createStub(PageTemplateConfigurationParserInterface::class))->getPageTemplates($this->page([new stdClass()]));
     }
 }

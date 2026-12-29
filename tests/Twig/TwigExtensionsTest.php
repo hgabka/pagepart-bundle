@@ -14,6 +14,9 @@ use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\TwigFunction;
 
+/**
+ * @coversNothing
+ */
 class TwigExtensionsTest extends TestCase
 {
     public function testEveryTwigFunctionHasACallableThatTwigCanUse(): void

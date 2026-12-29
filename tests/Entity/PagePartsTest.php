@@ -2,7 +2,6 @@
 
 namespace Hgabka\PagePartBundle\Tests\Entity;
 
-use InvalidArgumentException;
 use Hgabka\MediaBundle\Entity\Media;
 use Hgabka\PagePartBundle\Entity\AbstractPagePart;
 use Hgabka\PagePartBundle\Entity\AudioPagePart;
@@ -32,10 +31,14 @@ use Hgabka\PagePartBundle\Form\TocPagePartAdminType;
 use Hgabka\PagePartBundle\Form\ToTopPagePartAdminType;
 use Hgabka\PagePartBundle\Form\VideoPagePartAdminType;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Validation;
 
+/**
+ * @coversNothing
+ */
 class PagePartsTest extends TestCase
 {
     public static function pageParts(): array

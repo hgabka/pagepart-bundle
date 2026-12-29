@@ -2,20 +2,22 @@
 
 namespace Hgabka\PagePartBundle\Tests\Api;
 
-use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\PagePartBundle\Api\FallbackPagePartNormalizer;
 use Hgabka\PagePartBundle\Api\PagePartNormalizerInterface;
 use Hgabka\PagePartBundle\Api\PagePartSerializer;
-use Hgabka\PagePartBundle\Entity\PagePartRef;
 use Hgabka\PagePartBundle\Entity\TextPagePart;
 use Hgabka\PagePartBundle\Event\PagePartNormalizeEvent;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\Helper\PagePartInterface;
+use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReaderInterface;
 use Hgabka\PagePartBundle\Repository\PagePartRefRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 
+/**
+ * @coversNothing
+ */
 class PagePartSerializerTest extends TestCase
 {
     public function testFallbackExposesScalarGettersAndDerivesType(): void
@@ -95,8 +97,8 @@ class PagePartSerializerTest extends TestCase
     }
 
     /**
-     * @param list<PagePartInterface>             $pageParts
-     * @param list<PagePartNormalizerInterface>   $normalizers
+     * @param list<PagePartInterface>           $pageParts
+     * @param list<PagePartNormalizerInterface> $normalizers
      */
     private function serializer(array $pageParts, array $normalizers, ?EventDispatcher $dispatcher = null): PagePartSerializer
     {
