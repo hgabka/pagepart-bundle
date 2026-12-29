@@ -5,21 +5,24 @@ namespace Hgabka\PagePartBundle\Tests\Maker;
 use Hgabka\PagePartBundle\Maker\PagePartConfigEditor;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class PagePartConfigEditorTest extends TestCase
 {
     private const string INLINE = <<<'YAML'
-name: Main
-context: main
-config: {viewCss: ['build/main.css'], editor_mode: parfum }
-types:
-    - { name: 'Hero blokk', class: App\Entity\PageParts\HeroPagePart, preview: images/pageparts/hero.svg }
-    - { name: Szöveg, class: Hgabka\PagePartBundle\Entity\TextPagePart }
-    # the last one
-    - { name: Videó, class: Hgabka\PagePartBundle\Entity\VideoPagePart }
+        name: Main
+        context: main
+        config: {viewCss: ['build/main.css'], editor_mode: parfum }
+        types:
+            - { name: 'Hero blokk', class: App\Entity\PageParts\HeroPagePart, preview: images/pageparts/hero.svg }
+            - { name: Szöveg, class: Hgabka\PagePartBundle\Entity\TextPagePart }
+            # the last one
+            - { name: Videó, class: Hgabka\PagePartBundle\Entity\VideoPagePart }
 
-presets:
-    - keep
-YAML;
+        presets:
+            - keep
+        YAML;
 
     public function testAnItemIsAddedAfterTheLastOneInTheStyleOfTheFile(): void
     {

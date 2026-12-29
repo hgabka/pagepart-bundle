@@ -12,14 +12,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
 
+/**
+ * @coversNothing
+ */
 #[AllowMockObjectsWithoutExpectations]
 class WysiwygPagePartAdminTypesTest extends TypeTestCase
 {
-    protected function getExtensions(): array
-    {
-        return [new PreloadedExtension([new WysiwygType(), new TextPagePartAdminType(), new IntroTextPagePartAdminType()], [])];
-    }
-
     /**
      * @return array<string, array{class-string, class-string, string, string}>
      */
@@ -62,5 +60,10 @@ class WysiwygPagePartAdminTypesTest extends TypeTestCase
         $content = $form->get('content')->getConfig();
         $this->assertSame(['contentsCss' => '/css/editor.css'], $content->getOption('config'));
         $this->assertSame(['class' => 'form-control', 'type' => 'simple'], $content->getOption('attr'));
+    }
+
+    protected function getExtensions(): array
+    {
+        return [new PreloadedExtension([new WysiwygType(), new TextPagePartAdminType(), new IntroTextPagePartAdminType()], [])];
     }
 }

@@ -3,42 +3,18 @@
 namespace Hgabka\PagePartBundle\Tests\PagePartConfigurationReader;
 
 use Exception;
-use stdClass;
 use Hgabka\PagePartBundle\Helper\HasPagePartsInterface;
 use Hgabka\PagePartBundle\PagePartAdmin\PagePartAdminConfigurator;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationParserInterface;
 use Hgabka\PagePartBundle\PagePartConfigurationReader\PagePartConfigurationReader;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
+/**
+ * @coversNothing
+ */
 class PagePartConfigurationReaderTest extends TestCase
 {
-    private function page(array $configurations): HasPagePartsInterface
-    {
-        return new class($configurations) implements HasPagePartsInterface {
-            public function __construct(private array $configurations)
-            {
-            }
-
-            public function getId(): ?int
-            {
-                return 1;
-            }
-
-            public function getPagePartAdminConfigurations(): array
-            {
-                return $this->configurations;
-            }
-        };
-    }
-
-    private function configurator(string $context): PagePartAdminConfigurator
-    {
-        $configurator = new PagePartAdminConfigurator();
-        $configurator->setContext($context);
-
-        return $configurator;
-    }
-
     public function testStringConfigurationsAreParsedOnceAndCached(): void
     {
         $main = $this->configurator('main');
@@ -76,5 +52,32 @@ class PagePartConfigurationReaderTest extends TestCase
         $contexts = $reader->getPagePartContexts($this->page(['main', 'footer', $this->configurator('main')]));
 
         $this->assertSame(['main', 'footer'], $contexts);
+    }
+
+    private function page(array $configurations): HasPagePartsInterface
+    {
+        return new class($configurations) implements HasPagePartsInterface {
+            public function __construct(private array $configurations)
+            {
+            }
+
+            public function getId(): ?int
+            {
+                return 1;
+            }
+
+            public function getPagePartAdminConfigurations(): array
+            {
+                return $this->configurations;
+            }
+        };
+    }
+
+    private function configurator(string $context): PagePartAdminConfigurator
+    {
+        $configurator = new PagePartAdminConfigurator();
+        $configurator->setContext($context);
+
+        return $configurator;
     }
 }

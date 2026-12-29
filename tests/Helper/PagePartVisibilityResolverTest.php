@@ -8,18 +8,11 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
+/**
+ * @coversNothing
+ */
 class PagePartVisibilityResolverTest extends TestCase
 {
-    private function resolver(?Request $request): PagePartVisibilityResolver
-    {
-        $stack = new RequestStack();
-        if (null !== $request) {
-            $stack->push($request);
-        }
-
-        return new PagePartVisibilityResolver($stack);
-    }
-
     public function testFilteringIsOnWithoutARequestAndOnNormalRequests(): void
     {
         self::assertTrue($this->resolver(null)->isFilteringEnabled());
@@ -68,5 +61,15 @@ class PagePartVisibilityResolverTest extends TestCase
         $this->resolver($request)->limitCacheLifetime(new DateTimeImmutable('2026-12-24 07:00:00'), new DateTimeImmutable('2026-12-24 08:00:00'));
 
         self::assertSame(0, $request->attributes->get(PagePartVisibilityResolver::CACHE_MAX_AGE_CAP_ATTRIBUTE));
+    }
+
+    private function resolver(?Request $request): PagePartVisibilityResolver
+    {
+        $stack = new RequestStack();
+        if (null !== $request) {
+            $stack->push($request);
+        }
+
+        return new PagePartVisibilityResolver($stack);
     }
 }

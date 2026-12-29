@@ -6,6 +6,9 @@ use Closure;
 use Hgabka\PagePartBundle\Helper\Services\PagePartCreatorService;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class PagePartCreatorServiceTest extends TestCase
 {
     public function testTheCreatorArgumentsAreAClosureThatBuildsThePagePart(): void

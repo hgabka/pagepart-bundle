@@ -2,8 +2,12 @@
 
 namespace Hgabka\PagePartBundle\Tests\Maker;
 
+use DateTimeImmutable;
+use FilesystemIterator;
 use Hgabka\PagePartBundle\Maker\MakePagePart;
 use PHPUnit\Framework\TestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Symfony\Bundle\MakerBundle\ConsoleStyle;
 use Symfony\Bundle\MakerBundle\Exception\RuntimeCommandException;
 use Symfony\Bundle\MakerBundle\Generator;
@@ -14,6 +18,9 @@ use Symfony\Component\Console\Output\BufferedOutput;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
+/**
+ * @coversNothing
+ */
 class MakePagePartTest extends TestCase
 {
     private string $root;
@@ -26,51 +33,10 @@ class MakePagePartTest extends TestCase
 
     protected function tearDown(): void
     {
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->root, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $file) {
             $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
         }
         rmdir($this->root);
-    }
-
-    /**
-     * Runs the maker as the make command does (interact, then generate) with a generator that only records.
-     *
-     * @param array<string, mixed> $arguments the arguments and options, as for the command line
-     * @param null|list<string>    $answers   the answers to the questions; null: not interactive
-     *
-     * @return array{files: array<string, string>, output: string}
-     */
-    private function make(array $arguments, ?array $answers = null): array
-    {
-        $maker = new MakePagePart();
-        $command = new Command(MakePagePart::getCommandName());
-        $maker->configureCommand($command, new InputConfiguration());
-
-        $input = new ArrayInput($arguments, $command->getDefinition());
-        $output = new BufferedOutput();
-        if (null !== $answers) {
-            $stream = fopen('php://memory', 'r+');
-            fwrite($stream, implode("\n", $answers) . "\n");
-            rewind($stream);
-            $input->setStream($stream);
-        }
-        $input->setInteractive(null !== $answers);
-        $io = new ConsoleStyle($input, $output);
-
-        $files = [];
-        $generator = $this->createStub(Generator::class);
-        $generator->method('getRootNamespace')->willReturn('App');
-        $generator->method('getRootDirectory')->willReturn($this->root);
-        $generator->method('dumpFile')->willReturnCallback(static function (string $path, string $contents) use (&$files): void {
-            $files[$path] = $contents;
-        });
-
-        if (null !== $answers) {
-            $maker->interact($input, $io, $command);
-        }
-        $maker->generate($input, $io, $generator);
-
-        return ['files' => $files, 'output' => $output->fetch()];
     }
 
     public function testItMakesTheFilesFromTheOptions(): void
@@ -170,19 +136,66 @@ class MakePagePartTest extends TestCase
         $result = $this->make(['name' => 'Hero', '--field' => ['heading:string:required', 'body:wysiwyg', 'summary:text', 'link:url', 'image:media', 'featured:boolean', 'at:datetime']]);
         $twig = new Environment(new ArrayLoader(['view' => $result['files']['templates/PageParts/Hero/view.html.twig']]));
 
-        $html = $twig->render('view', ['resource' => new class() {
+        $html = $twig->render('view', ['resource' => new class {
             public string $heading = 'Hi <b>';
+
             public string $body = '<p>Body</p>';
+
             public string $summary = "a\nb";
+
             public string $link = '/x';
+
             public ?object $image = null;
+
             public bool $featured = true;
-            public ?\DateTimeImmutable $at = null;
+
+            public ?DateTimeImmutable $at = null;
         }]);
 
         $this->assertStringContainsString('<p class="hero__heading">Hi &lt;b&gt;</p>', $html, 'text is escaped');
         $this->assertStringContainsString('<div class="hero__body"><p>Body</p></div>', $html, 'the wysiwyg is not');
         $this->assertStringContainsString('a<br />' . "\nb", $html);
         $this->assertStringNotContainsString('<img', $html, 'no image, no tag');
+    }
+
+    /**
+     * Runs the maker as the make command does (interact, then generate) with a generator that only records.
+     *
+     * @param array<string, mixed> $arguments the arguments and options, as for the command line
+     * @param null|list<string>    $answers   the answers to the questions; null: not interactive
+     *
+     * @return array{files: array<string, string>, output: string}
+     */
+    private function make(array $arguments, ?array $answers = null): array
+    {
+        $maker = new MakePagePart();
+        $command = new Command(MakePagePart::getCommandName());
+        $maker->configureCommand($command, new InputConfiguration());
+
+        $input = new ArrayInput($arguments, $command->getDefinition());
+        $output = new BufferedOutput();
+        if (null !== $answers) {
+            $stream = fopen('php://memory', 'r+');
+            fwrite($stream, implode("\n", $answers) . "\n");
+            rewind($stream);
+            $input->setStream($stream);
+        }
+        $input->setInteractive(null !== $answers);
+        $io = new ConsoleStyle($input, $output);
+
+        $files = [];
+        $generator = $this->createStub(Generator::class);
+        $generator->method('getRootNamespace')->willReturn('App');
+        $generator->method('getRootDirectory')->willReturn($this->root);
+        $generator->method('dumpFile')->willReturnCallback(static function (string $path, string $contents) use (&$files): void {
+            $files[$path] = $contents;
+        });
+
+        if (null !== $answers) {
+            $maker->interact($input, $io, $command);
+        }
+        $maker->generate($input, $io, $generator);
+
+        return ['files' => $files, 'output' => $output->fetch()];
     }
 }

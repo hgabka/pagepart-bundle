@@ -14,10 +14,13 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 #[AllowMockObjectsWithoutExpectations]
 class PagePartRefRepositoryTest extends TestCase
 {
-    /** @var MockObject&EntityManagerInterface */
+    /** @var EntityManagerInterface&MockObject */
     private $em;
 
     private PagePartRefRepository $repository;
@@ -59,36 +62,6 @@ class PagePartRefRepositoryTest extends TestCase
         self::assertSame(4, $ref->getSequencenumber());
     }
 
-    /**
-     * @param list<PagePartRef> $refs
-     */
-    private function repositoryWith(array $refs): PagePartRefRepository
-    {
-        return new class($this->em, new ClassMetadata(PagePartRef::class), $refs) extends PagePartRefRepository {
-            /**
-             * @param list<PagePartRef> $refs
-             */
-            public function __construct(EntityManagerInterface $em, ClassMetadata $class, private readonly array $refs)
-            {
-                parent::__construct($em, $class);
-            }
-
-            public function getPagePartRefs(HasPagePartsInterface $page, string $context = 'main'): array
-            {
-                return $this->refs;
-            }
-        };
-    }
-
-    private function textRef(int $id, ?string $from = null, ?string $until = null): PagePartRef
-    {
-        return new PagePartRef()
-            ->setPagePartId($id)
-            ->setPagePartEntityname(TextPagePart::class)
-            ->setVisibleFrom(null === $from ? null : new DateTimeImmutable($from))
-            ->setVisibleUntil(null === $until ? null : new DateTimeImmutable($until));
-    }
-
     public function testOnlyTheVisibleRefsAreReturnedAtTheGivenMoment(): void
     {
         $always = $this->textRef(1);
@@ -112,8 +85,8 @@ class PagePartRefRepositoryTest extends TestCase
             $this->textRef(3, null, '2026-12-26 12:00:00'),
         ]);
 
-        self::assertEquals(new DateTimeImmutable('2026-12-24 08:00:00'), $repository->getNextVisibilityChange($page, 'main', new DateTimeImmutable('2026-12-01')));
-        self::assertEquals(new DateTimeImmutable('2026-12-26 12:00:00'), $repository->getNextVisibilityChange($page, 'main', new DateTimeImmutable('2026-12-25')));
+        self::assertThat($repository->getNextVisibilityChange($page, 'main', new DateTimeImmutable('2026-12-01')), self::equalTo(new DateTimeImmutable('2026-12-24 08:00:00')));
+        self::assertThat($repository->getNextVisibilityChange($page, 'main', new DateTimeImmutable('2026-12-25')), self::equalTo(new DateTimeImmutable('2026-12-26 12:00:00')));
         self::assertNull($repository->getNextVisibilityChange($page, 'main', new DateTimeImmutable('2027-01-01')));
     }
 
@@ -172,8 +145,38 @@ class PagePartRefRepositoryTest extends TestCase
         $this->repositoryWith([$ref])->copyPageParts($this->em, $from, $to);
 
         self::assertCount(1, $created);
-        self::assertEquals(new DateTimeImmutable('2026-12-24 08:00:00'), $created[0]->getVisibleFrom());
-        self::assertEquals(new DateTimeImmutable('2026-12-31 23:59:00'), $created[0]->getVisibleUntil());
+        self::assertThat($created[0]->getVisibleFrom(), self::equalTo(new DateTimeImmutable('2026-12-24 08:00:00')));
+        self::assertThat($created[0]->getVisibleUntil(), self::equalTo(new DateTimeImmutable('2026-12-31 23:59:00')));
         self::assertSame(1, $created[0]->getSequencenumber());
+    }
+
+    /**
+     * @param list<PagePartRef> $refs
+     */
+    private function repositoryWith(array $refs): PagePartRefRepository
+    {
+        return new class($this->em, new ClassMetadata(PagePartRef::class), $refs) extends PagePartRefRepository {
+            /**
+             * @param list<PagePartRef> $refs
+             */
+            public function __construct(EntityManagerInterface $em, ClassMetadata $class, private readonly array $refs)
+            {
+                parent::__construct($em, $class);
+            }
+
+            public function getPagePartRefs(HasPagePartsInterface $page, string $context = 'main'): array
+            {
+                return $this->refs;
+            }
+        };
+    }
+
+    private function textRef(int $id, ?string $from = null, ?string $until = null): PagePartRef
+    {
+        return new PagePartRef()
+            ->setPagePartId($id)
+            ->setPagePartEntityname(TextPagePart::class)
+            ->setVisibleFrom(null === $from ? null : new DateTimeImmutable($from))
+            ->setVisibleUntil(null === $until ? null : new DateTimeImmutable($until));
     }
 }
