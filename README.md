@@ -1,6 +1,6 @@
 # hgabka/pagepart-bundle
 
-Oldalrész- (pagepart) alapú tartalomszerkesztés: egy oldal tartalma előre definiált típusú, tetszőlegesen sorrendezhető blokkokból áll (szöveg, fejléc, kép, link, nyers HTML, …), amelyeket a szerkesztők az admin felületen adhatnak hozzá. Az oldalsablonok (page template) sorokra/régiókra osztják az oldalt, és minden régióhoz külön lehet megadni, milyen oldalrészek vehetők fel. A Kunstmaan PagePartBundle koncepcióján alapul; a [`hgabka/node-bundle`](../node-bundle) oldalaihoz készült, de bármely entitáshoz használható, ami megvalósítja a `HasPagePartsInterface`-t.
+Oldalrész- (pagepart) alapú tartalomszerkesztés: egy oldal tartalma előre definiált típusú, tetszőlegesen sorrendezhető blokkokból áll (szöveg, fejléc, kép, link, nyers HTML, …), amelyeket a szerkesztők az admin felületen adhatnak hozzá. Az oldalsablonok (page template) sorokra/régiókra osztják az oldalt, és minden régióhoz külön lehet megadni, milyen oldalrészek vehetők fel. A Kunstmaan PagePartBundle koncepcióján alapul; a [`hgabka/node-bundle`](https://github.com/hgabka/node-bundle) oldalaihoz készült, de bármely entitáshoz használható, ami megvalósítja a `HasPagePartsInterface`-t.
 
 Régebbi, angol nyelvű leírás: [src/Resources/doc/PagePartBundle.md](src/Resources/doc/PagePartBundle.md).
 
@@ -195,21 +195,6 @@ A parancs végén kiírja a teendőket: a migráció (`make:migration`), és a c
 - `Event\Events::POST_PERSIST` (`hgabka_pagepart.postPersist`, `PagePartEvent`) – oldalrész mentése után.
 - `EventListener\NodeListener` – a node-bundle `AdaptFormEvent`-jére kiegészíti az oldal szerkesztő űrlapját az oldalrész- és oldalsablon-widgetekkel; `EventListener\CloneListener` – az utils-bundle `DeepCloneAndSaveEvent`-jére klónozáskor lemásolja az oldalrészeket is.
 
-## Tesztek
-
-A bundle tesztjei PHPUnittal futnak. A `require-dev` tartalmazza a szükséges csomagokat, a többi hgabka bundle VCS repóit pedig a `composer.json` `repositories` szekciója adja, így önmagában is telepíthető. A repók nyilvánosak; a `git@github.com:hgabka/...` url-ek SSH kulcsot kérnek (ez elkerüli az anonim GitHub API kérés-limitet). Kulcs nélkül a `repositories` url-jeit `https://github.com/hgabka/...`-ra kell cserélni:
-
-```bash
-composer install
-vendor/bin/phpunit
-```
-
-A PHPUnit verziója a PHP verziótól függ (a 12–13-as ág PHP 8.4-et kér). A tesztek a `PagePartAdmin` oldalrész-sorrendezését és törlését (`tests/PagePartAdmin`), a `PagePartRefRepository`-t (`tests/Repository`), az entitásokat, a konfiguráció-olvasót és a DI kiterjesztést fedik le.
-
-## Licenc
-
-MIT, lásd: [LICENSE](LICENSE).
-
 ## Headless API
 
 A `Hgabka\PagePartBundle\Api\PagePartSerializer` egy oldal oldalrészeit JSON-ba szerializálható tömbökké alakítja
@@ -222,6 +207,21 @@ csoportosítva; az oldalsablon régiói is benne vannak.
 * Saját normalizer a `PagePartNormalizerInterface`-t valósítja meg (autoconfigure, `hgabka_pagepart.normalizer` tag); az első, amelyik
   `supports()`-olja a pagepartot, nyer. A normalizer megkapja az oldalt is, így a listázó pagepartok az oldalból olvashatják az adataikat.
 * A `PagePartNormalizeEvent` (`hgabka_pagepart.normalize`) bármelyik eredményt módosíthatja.
+
+## Kép pagepart alt szövege
+
+Az `ImagePagePart` alt mezője csak az adott beillesztésre vonatkozik. Ha üres, a kép a média saját alt szövegét kapja az aktuális nyelven (`hgabka/media-bundle` ^8.17, a média adatlapján adható meg). Egy szöveg így egyszer kell, a pagepart mezője csak akkor, ha ezen a helyen mást kell mondani.
+
+## Tesztek
+
+A bundle tesztjei PHPUnittal futnak. A `require-dev` tartalmazza a szükséges csomagokat, a többi hgabka bundle VCS repóit pedig a `composer.json` `repositories` szekciója adja, így önmagában is telepíthető. A repók nyilvánosak; a `git@github.com:hgabka/...` url-ek SSH kulcsot kérnek (ez elkerüli az anonim GitHub API kérés-limitet). Kulcs nélkül a `repositories` url-jeit `https://github.com/hgabka/...`-ra kell cserélni:
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+A PHPUnit verziója a PHP verziótól függ (a 12–13-as ág PHP 8.4-et kér). A tesztek a `PagePartAdmin` oldalrész-sorrendezését és törlését (`tests/PagePartAdmin`), a `PagePartRefRepository`-t (`tests/Repository`), az entitásokat, a konfiguráció-olvasót és a DI kiterjesztést fedik le.
 
 ## 8.2.0: `\DateTimeImmutable` (nem visszafelé kompatibilis)
 
@@ -302,12 +302,14 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 
 - Az időzítő modál dátummezői az admin nyelvén írják a hónapot (formátum: `hg_pagepart.schedule.date_format`), naptár ikonnal, és az üres mező jelentését mondják placeholderként („Azonnal” / „Nem jár le”). A szerver továbbra is a rejtett `YYYY-MM-DDTHH:mm` mezőket olvassa.
 
-
-
-## Kép pagepart alt szövege
-
-Az `ImagePagePart` alt mezője csak az adott beillesztésre vonatkozik. Ha üres, a kép a média saját alt szövegét kapja az aktuális nyelven (`hgabka/media-bundle` ^8.17, a média adatlapján adható meg). Egy szöveg így egyszer kell, a pagepart mezője csak akkor, ha ezen a helyen mást kell mondani.
-
 ## 8.12.6
 
 - A kép pagepart a kép saját alt szövegét használja (`hgabka/media-bundle` ^8.17, az aktuális nyelven), ha a pagepart alt mezője üres.
+
+## 8.13.0
+
+- Az oldalrészek időzítésének dátumai a `hgabka/utils-bundle` 8.21 közös formátumában (a nyelv hosszú dátuma) jelennek meg.
+
+## Licenc
+
+MIT, lásd: [LICENSE](LICENSE).
