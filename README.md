@@ -223,48 +223,41 @@ vendor/bin/phpunit
 
 A PHPUnit verziója a PHP verziótól függ (a 12–13-as ág PHP 8.4-et kér). A tesztek a `PagePartAdmin` oldalrész-sorrendezését és törlését (`tests/PagePartAdmin`), a `PagePartRefRepository`-t (`tests/Repository`), az entitásokat, a konfiguráció-olvasót és a DI kiterjesztést fedik le.
 
-## 8.2.0: `\DateTimeImmutable` (nem visszafelé kompatibilis)
+## 8.13.0
 
-A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ezért a mezők `datetime_immutable` típusúak lettek (az SQL oszloptípus ugyanaz, migráció nem kell). Az `Entity\PagePartRef` `getCreated()`/`setCreated()` és `getUpdated()`/`setUpdated()` metódusa `\DateTimeImmutable`-t ad, illetve vár. A `hgabka/utils-bundle` és a `hgabka/media-bundle` minimum verziója `^8.2`.
+- Az oldalrészek időzítésének dátumai a `hgabka/utils-bundle` 8.21 közös formátumában (a nyelv hosszú dátuma) jelennek meg.
 
-## 8.3.0: visszatérési típusok (az interfészeken is)
+## 8.12.6
 
-- A korábban típus nélküli metódusok közül 50 natív visszatérési típust kapott (63 → 13 típus nélküli), az interfészeken is. **Aki ezeket az interfészeket implementálja vagy az osztályokat örökli és felülírja, annak a metódusnak kompatibilis visszatérési típust kell adnia.** A hgabka projektekben ilyen implementáció csak a `HasPageTemplateInterface::getPageTemplates()` és a `HasPagePartsInterface::getPagePartAdminConfigurations()` oldal-osztályokban van, ezek mind `: array`-t adnak (48 osztály a portfolio-ban, bap-sf8-ban, autowallis-sf8-ban, tranzit-sf8-ban és sf8scratch-ben).
-- Új interfész-típusok: `HasPageTemplateInterface::getPageTemplates(): array`, `HasPagePartsInterface::getPagePartAdminConfigurations(): array`, `PageTemplateConfigurationReaderInterface::getPageTemplates(): array`, `PageTemplateConfigurationParserInterface::parse(): PageTemplateInterface`, `PagePartConfigurationParserInterface::parse(): PagePartAdminConfiguratorInterface`, `PagePartConfigurationReaderInterface::getPagePartAdminConfigurators()` és `getPagePartContexts(): array`.
-- Nullable, mert a mögöttes tulajdonság beállításig `null`: `PageTemplateInterface::getName(): ?string`, `getRows(): ?array`, `getTemplate(): ?string`, `PagePartAdminConfiguratorInterface::getPossiblePagePartTypes(): ?array`, `getName(): ?string`, `getContext(): ?string`, `getConfig(): ?array` (a docblock tévesen `string`-et írt), `getWidgetTemplate(): ?string`, ugyanígy `PagePartAdmin::getName(): ?string` és `getConfig(): ?array`.
-- `PagePartAdmin::getPage()` mostantól `HasPagePartsInterface`-t ad (a docblock `EntityInterface`-t írt, a tulajdonság viszont `HasPagePartsInterface`).
-- A típusok a docblockokból jönnek, de csak ahol a PHPStan (9-es szint, Doctrine-bővítménnyel) nem talált ellentmondást a kóddal.
+- A kép pagepart a kép saját alt szövegét használja (`hgabka/media-bundle` ^8.17, az aktuális nyelven), ha a pagepart alt mezője üres.
 
-## 8.4.0: PHP 8.4 és típusos property-k
+## 8.12.5
 
-- Minimum PHP 8.4.
-- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
-- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
+- Az időzítő modál dátummezői az admin nyelvén írják a hónapot (formátum: `hg_pagepart.schedule.date_format`), naptár ikonnal, és az üres mező jelentését mondják placeholderként („Azonnal” / „Nem jár le”). A szerver továbbra is a rejtett `YYYY-MM-DDTHH:mm` mezőket olvassa.
 
-## 8.5.0: natív típusok a visszatérési értékeken, paramétereken, property-ken
+## 8.12.4
 
-- Újabb natív visszatérési típusok (a kódból, PHPStan-nal levezetve), paramétertípusok (a nem felülírt metódusokon) és property-típusok.
-- BC: ha egy osztály felülír egy ilyen metódust vagy property-t, a deklarációnak kompatibilisnek kell lennie (a property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.6.
+- Új: időzített megjelenés (`visible_from`, `visible_until` a `PagePartRef`-en), admin óra ikonnal és modállal. **Adatbázis-migráció kell** (két nullable oszlop a `hg_page_part_page_part_refs` táblán). Lásd: „Időzített megjelenés”.
+- Új: a pagepart-választó típusai kaphatnak `description`-t (hover-réteg a modálban), a bundle saját típusainak fordított alapértelmezett leírása van (`hg_pagepart.type_description.*`).
+- Új: a „hozzáadás” gomb ikont és elsődleges színt kapott.
 
-## 8.6.0: paramétertípusok az öröklési családokon
+## 8.12.0
 
-- A bundle-ek belső felülírási családjainak paraméterei egyszerre kaptak natív típust (a tagok docblockjából), néhány metódus visszatérési típusa is (`LayoutVarInterface::getValue(): ?string`, `getI18nPrefix(): string`).
-- BC: a felülíró osztályok paraméterei nem lehetnek szűkebbek a szülőnél. Minimum `hgabka/utils-bundle` ^8.7.
+- Új: `make:hgabka:pagepart` (MakerBundle): új pagepart váza (entitás, admin űrlap, sablon, opcionálisan API-normalizer és bejegyzés a pagepart-konfigurációba). Lásd fent.
+- Új: `Maker\FieldDefinition`, `Maker\FieldType`, `Maker\FieldPrompter`: a mezők megadása és kikérdezése, az oldal-maker (node-bundle) is ezt használja.
 
-## 8.7.0: típusos osztálykonstansok és további típusok
+## 8.11.1
 
-- Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
-- További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
-- BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
+- Javítás: a `DiscardDraftListener` felesleges null-vizsgálata kikerült (PHPStan 7-es szint).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
 
-## 8.8.0: további típusok, hibajavítások
+## 8.11.0
 
-- Docblock- és típusjavítások (`setPageTemplate(Node|string)`).
-- BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.9.
+- Új: `DiscardDraftListener`: ha a `node-bundle` (8.15-től) elvet egy piszkozatot, törli az oldal pagepartjait, a hivatkozásaikat és az oldalsablon-beállítást.
 
-## 8.8.1
+## 8.10.0
 
-- Hét osztály `readonly class` lett.
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractWysiwygPagePartAdminType`, a kérésből csak `PagePartInterface` példányosítható.
 
 ## 8.9.4
 
@@ -274,41 +267,48 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 - Új pagepartok: `AudioPagePart`, `VideoPagePart` (feltöltött fájl lejátszó vagy távoli beágyazás), `DownloadPagePart`, `IntroTextPagePart` (WYSIWYG) és `ButtonPagePart` (link, felirat, új ablak, típus/méret/pozíció). Új táblák: `hg_page_part_{audio,video,download,intro_text,button}_page_parts` – a projektben migráció kell (`doctrine:migrations:diff`).
 - Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.
 
-## 8.10.0
+## 8.8.1
 
-- Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractWysiwygPagePartAdminType`, a kérésből csak `PagePartInterface` példányosítható.
+- Hét osztály `readonly class` lett.
 
-## 8.11.0
+## 8.8.0: további típusok, hibajavítások
 
-- Új: `DiscardDraftListener`: ha a `node-bundle` (8.15-től) elvet egy piszkozatot, törli az oldal pagepartjait, a hivatkozásaikat és az oldalsablon-beállítást.
+- Docblock- és típusjavítások (`setPageTemplate(Node|string)`).
+- BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.9.
 
-## 8.11.1
+## 8.7.0: típusos osztálykonstansok és további típusok
 
-- Javítás: a `DiscardDraftListener` felesleges null-vizsgálata kikerült (PHPStan 7-es szint).
-- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+- Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
+- További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
+- BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
 
-## 8.12.0
+## 8.6.0: paramétertípusok az öröklési családokon
 
-- Új: `make:hgabka:pagepart` (MakerBundle): új pagepart váza (entitás, admin űrlap, sablon, opcionálisan API-normalizer és bejegyzés a pagepart-konfigurációba). Lásd fent.
-- Új: `Maker\FieldDefinition`, `Maker\FieldType`, `Maker\FieldPrompter`: a mezők megadása és kikérdezése, az oldal-maker (node-bundle) is ezt használja.
+- A bundle-ek belső felülírási családjainak paraméterei egyszerre kaptak natív típust (a tagok docblockjából), néhány metódus visszatérési típusa is (`LayoutVarInterface::getValue(): ?string`, `getI18nPrefix(): string`).
+- BC: a felülíró osztályok paraméterei nem lehetnek szűkebbek a szülőnél. Minimum `hgabka/utils-bundle` ^8.7.
 
-## 8.12.4
+## 8.5.0: natív típusok a visszatérési értékeken, paramétereken, property-ken
 
-- Új: időzített megjelenés (`visible_from`, `visible_until` a `PagePartRef`-en), admin óra ikonnal és modállal. **Adatbázis-migráció kell** (két nullable oszlop a `hg_page_part_page_part_refs` táblán). Lásd: „Időzített megjelenés”.
-- Új: a pagepart-választó típusai kaphatnak `description`-t (hover-réteg a modálban), a bundle saját típusainak fordított alapértelmezett leírása van (`hg_pagepart.type_description.*`).
-- Új: a „hozzáadás” gomb ikont és elsődleges színt kapott.
+- Újabb natív visszatérési típusok (a kódból, PHPStan-nal levezetve), paramétertípusok (a nem felülírt metódusokon) és property-típusok.
+- BC: ha egy osztály felülír egy ilyen metódust vagy property-t, a deklarációnak kompatibilisnek kell lennie (a property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.6.
 
-## 8.12.5
+## 8.4.0: PHP 8.4 és típusos property-k
 
-- Az időzítő modál dátummezői az admin nyelvén írják a hónapot (formátum: `hg_pagepart.schedule.date_format`), naptár ikonnal, és az üres mező jelentését mondják placeholderként („Azonnal” / „Nem jár le”). A szerver továbbra is a rejtett `YYYY-MM-DDTHH:mm` mezőket olvassa.
+- Minimum PHP 8.4.
+- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
+- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
 
-## 8.12.6
+## 8.3.0: visszatérési típusok (az interfészeken is)
 
-- A kép pagepart a kép saját alt szövegét használja (`hgabka/media-bundle` ^8.17, az aktuális nyelven), ha a pagepart alt mezője üres.
+- A korábban típus nélküli metódusok közül 50 natív visszatérési típust kapott (63 → 13 típus nélküli), az interfészeken is. **Aki ezeket az interfészeket implementálja vagy az osztályokat örökli és felülírja, annak a metódusnak kompatibilis visszatérési típust kell adnia.** A hgabka projektekben ilyen implementáció csak a `HasPageTemplateInterface::getPageTemplates()` és a `HasPagePartsInterface::getPagePartAdminConfigurations()` oldal-osztályokban van, ezek mind `: array`-t adnak (48 osztály a portfolio-ban, bap-sf8-ban, autowallis-sf8-ban, tranzit-sf8-ban és sf8scratch-ben).
+- Új interfész-típusok: `HasPageTemplateInterface::getPageTemplates(): array`, `HasPagePartsInterface::getPagePartAdminConfigurations(): array`, `PageTemplateConfigurationReaderInterface::getPageTemplates(): array`, `PageTemplateConfigurationParserInterface::parse(): PageTemplateInterface`, `PagePartConfigurationParserInterface::parse(): PagePartAdminConfiguratorInterface`, `PagePartConfigurationReaderInterface::getPagePartAdminConfigurators()` és `getPagePartContexts(): array`.
+- Nullable, mert a mögöttes tulajdonság beállításig `null`: `PageTemplateInterface::getName(): ?string`, `getRows(): ?array`, `getTemplate(): ?string`, `PagePartAdminConfiguratorInterface::getPossiblePagePartTypes(): ?array`, `getName(): ?string`, `getContext(): ?string`, `getConfig(): ?array` (a docblock tévesen `string`-et írt), `getWidgetTemplate(): ?string`, ugyanígy `PagePartAdmin::getName(): ?string` és `getConfig(): ?array`.
+- `PagePartAdmin::getPage()` mostantól `HasPagePartsInterface`-t ad (a docblock `EntityInterface`-t írt, a tulajdonság viszont `HasPagePartsInterface`).
+- A típusok a docblockokból jönnek, de csak ahol a PHPStan (9-es szint, Doctrine-bővítménnyel) nem talált ellentmondást a kóddal.
 
-## 8.13.0
+## 8.2.0: `\DateTimeImmutable` (nem visszafelé kompatibilis)
 
-- Az oldalrészek időzítésének dátumai a `hgabka/utils-bundle` 8.21 közös formátumában (a nyelv hosszú dátuma) jelennek meg.
+A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ezért a mezők `datetime_immutable` típusúak lettek (az SQL oszloptípus ugyanaz, migráció nem kell). Az `Entity\PagePartRef` `getCreated()`/`setCreated()` és `getUpdated()`/`setUpdated()` metódusa `\DateTimeImmutable`-t ad, illetve vár. A `hgabka/utils-bundle` és a `hgabka/media-bundle` minimum verziója `^8.2`.
 
 ## Licenc
 
